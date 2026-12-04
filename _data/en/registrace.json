@@ -1,0 +1,54 @@
+[
+ {
+  "id": "sportovec",
+  "nazev": "Athlete",
+  "text": "You get an account and a public profile. Inside: a training diary, a health record and a regular report for ESM.",
+  "foto": "zapasnik-1.jpg",
+  "alt": "Portrait of a wrestler",
+  "pole": [
+   "Sport",
+   "Country",
+   "Club",
+   "Level"
+  ]
+ },
+ {
+  "id": "firma",
+  "nazev": "Sponsor / company",
+  "text": "An advertising account: ad orders, sponsorship, invoices and campaign status.",
+  "foto": "investor.jpg",
+  "alt": "Handshake at a business meeting",
+  "pole": [
+   "Company name",
+   "Company ID",
+   "Industry",
+   "Interested in"
+  ]
+ },
+ {
+  "id": "organizace",
+  "nazev": "Sports organisation",
+  "text": "A profile for your club or promotion, your athletes, events and the advertising space you offer.",
+  "foto": "stadion-cerveny.jpg",
+  "alt": "Stadium with red stands",
+  "pole": [
+   "Organisation name",
+   "Sport",
+   "Country",
+   "Website"
+  ]
+ },
+ {
+  "id": "investor",
+  "nazev": "Investor",
+  "text": "Investment preferences, selected projects and requests for access to non-public information.",
+  "foto": "stadion.jpg",
+  "alt": "Aerial view of a stadium at night",
+  "pole": [
+   "Individual / company",
+   "Preferred sports",
+   "Type of opportunity",
+   "Country"
+  ]
+ }
+]

@@ -1,0 +1,132 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava, ik %}
+{% from '_konfigurator.html' import konfigurator %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Sports advertising – European Sports Management' %}
+{% set popis = 'The ESM advertising platform: your logo on the website, on athletes\' social media, in podcasts, on kit and at events. Basic advertising 9,990 CZK per year.' %}
+{% set cesta = 'reklama/' %}
+{% set aktivni = 'reklama' %}
+{% block obsah %}
+{% call hlava('Where will your logo go?', 'Advertising space on the website, on athletes\' social media, in podcasts, on kit and at events. Pick a spot, see the price and availability, and place your order.', 'Advertising platform', foto='uder.jpg', alt='Fighter throwing a punch in the ring') %}
+<div class="tlacitka"><a class="btn" href="#vyber">Choose advertising</a><a class="btn btn--obrys" href="{{ url('kontakt') }}?typ=reklama">Enquire about an advertising partnership</a></div>
+{% endcall %}
+
+<section class="sekce" id="vyber">
+  <div class="wrap">
+    <div class="zaklad-pas odhal">
+      <div><p class="uzke muted" style="margin-bottom:.4rem">Basic advertising</p><div class="zaklad-cena">9,990&nbsp;CZK<small> / year</small></div></div>
+      <p>Your company logo in the partners section of the ESM website for 12&nbsp;months. This is a clearly defined scope, not a logo anywhere on the site. Other placements are priced separately according to the table below.</p>
+      <button type="button" class="btn" data-pridat="zaklad">Add to selection</button>
+    </div>
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Configurator</p><h2>Pick a spot and see the price</h2></div>
+      <p class="muted">Five categories, A–E. For every placement you can see the price, availability and, if it is taken, until when. Some placements are priced by individual arrangement.</p>
+    </div>
+    {{ konfigurator('konf', odkaz=False) }}
+  </div>
+</section>
+
+<section class="sekce prach" id="balicky">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Advertising packages</p><h2>A whole season <span class="zlaty-text">in one package</span></h2></div>
+      <p class="muted">If you would rather not build your advertising spot by spot, choose a package for the whole season. Basic advertising on the website stays at 9,990&nbsp;CZK a year.</p>
+    </div>
+    <div class="balicky">
+      <div class="balicek balicek--bronze odhal"><h3>Bronze</h3><p class="balicek-cena">50,000&nbsp;CZK<small>price per season (illustrative)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Logo on the ESM website</li><li>{{ ik('check') }}Mention on social media</li><li>{{ ik('check') }}Logo on an athlete profile</li></ul>
+        <a class="btn btn--obrys" href="#objednavka">Choose package</a></div>
+      <div class="balicek balicek--silver odhal"><h3>Silver</h3><p class="balicek-cena">120,000&nbsp;CZK<small>price per season (illustrative)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Everything in Bronze</li><li>{{ ik('check') }}Logo on a jersey or fight shorts</li><li>{{ ik('check') }}Athlete posts featuring your product</li></ul>
+        <a class="btn btn--obrys" href="#objednavka">Choose package</a></div>
+      <div class="balicek balicek--gold odhal"><span class="balicek-stuha">Recommended</span><h3>Gold</h3><p class="balicek-cena">300,000&nbsp;CZK<small>price per season (illustrative)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Logo on athletes' kit</li><li>{{ ik('check') }}Advertising at events and gala nights</li><li>{{ ik('check') }}Social media and podcast campaign</li><li>{{ ik('check') }}Prime placement on the ESM website</li></ul>
+        <a class="btn" href="#objednavka">Choose package</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Overview</p><h2>All types of advertising</h2></div>
+      <p class="muted">Beyond the placements in the configurator, ESM offers other formats too. Each can be enquired about separately.</p>
+    </div>
+    <div class="typy typy--pet">
+      <div class="typ odhal"><h3><span class="zlata">A</span> Website</h3><ul role="list"><li>logo in the partners section</li><li>advertising banner</li><li>homepage space</li><li>logo in an athlete category</li><li>logo on an athlete profile</li><li>ad in the media section</li><li>company showcase</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">B</span> Social media</h3><ul role="list"><li>posts</li><li>partner mentions</li><li>short videos</li><li>brand promotion</li><li>joint campaigns</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">C</span> Podcasts</h3><ul role="list"><li>podcast mention</li><li>logo in the video</li><li>ad spot</li><li>product placement</li><li>partner of the whole podcast</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">D</span> Equipment</h3><ul role="list"><li>MMA gloves</li><li>shin guards</li><li>fight shorts</li><li>T-shirts and hoodies</li><li>football and hockey jerseys</li><li>training kits</li><li>other equipment</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">E</span> Events</h3><ul role="list"><li>advertising banners</li><li>logo on branded walls</li><li>on-site brand activations</li><li>advertising spaces</li><li>partner presentations</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">How pricing works</p>
+      <h2 class="h2">Every spot has its own value</h2>
+      <p>A logo on a professional's gloves in a live broadcast is priced differently from a banner in the junior category. ESM sets prices against eight criteria and agrees them individually for larger partnerships.</p>
+      <p class="pozn-navrh">Prices in this proposal (except basic advertising at 9,990&nbsp;CZK/year) are illustrative. ESM will set the actual price list in its admin.</p>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Logo size</li><li>Placement</li><li>Visibility</li><li>Campaign length</li><li>Number of people reached</li><li>Athlete's popularity</li><li>Channel reach</li><li>Exclusivity</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava">
+      <p class="nadpis-maly">How buying works</p>
+      <h2>From selection to campaign launch</h2>
+    </div>
+    <ol class="postup" role="list">
+      <li class="odhal"><span>The company chooses an advertising <strong>category</strong>.</span></li>
+      <li class="odhal"><span>It picks a specific <strong>placement</strong>.</span></li>
+      <li class="odhal"><span>It sees the <strong>price and availability</strong>.</span></li>
+      <li class="odhal"><span>It chooses the campaign <strong>length</strong>.</span></li>
+      <li class="odhal"><span>It uploads its <strong>logo</strong> and materials.</span></li>
+      <li class="odhal"><span>It fills in its <strong>billing details</strong>.</span></li>
+      <li class="odhal"><span>It submits the <strong>order</strong>.</span></li>
+      <li class="odhal"><span>It pays online or by <strong>invoice</strong>.</span></li>
+      <li class="odhal"><span>ESM <strong>reviews</strong> the materials.</span></li>
+      <li class="odhal"><span>ESM <strong>approves</strong> the advertising.</span></li>
+      <li class="odhal dulezite"><span>The campaign <strong>goes live</strong> and the company can see its results.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekce" id="objednavka">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="sekce-hlava" style="margin-bottom:1.6rem">
+        <p class="nadpis-maly">Order</p>
+        <h2>Submit your selection for approval</h2>
+      </div>
+      {{ formular('objednavka', tlacitko='Submit order', typ='Advertising order', predmet='ESM – advertising order', zprava='Order notes', zprava_ph='Launch date, athlete, event…', polozky=True, logo=True, platba=True, firma=True) }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>What happens next</dt><dd>ESM checks your materials and availability, confirms the price and sends an invoice or a payment link.</dd></div>
+      <div><dt>Not sure?</dt><dd>For sponsorship and larger campaigns, a short enquiry works better. <a href="{{ url('kontakt') }}?typ=reklama">Enquire about an advertising partnership</a></dd></div>
+      <div><dt>Proposal</dt><dd class="muted">The form does not send anything yet and no payment is taken.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">After ordering</p><h2>Company advertising account and management in ESM</h2></div>
+      <p class="muted">Statistics are calculated from real campaign data. No estimated figures.</p>
+    </div>
+    <div class="typy">
+      <div class="typ odhal"><h3>Company account</h3><ul role="list"><li>company profile</li><li>uploaded logos and materials</li><li>enquiries and orders</li><li>payments and invoices</li><li>campaign status and history</li><li>communication with ESM</li></ul></div>
+      <div class="typ odhal"><h3>ESM admin</h3><ul role="list"><li>placements, prices and availability</li><li>duration and approvals</li><li>orders and payments</li><li>assigning ads to athletes</li><li>booked spots and until when</li><li>alerts before a contract ends</li></ul></div>
+      <div class="typ odhal"><h3>Campaign statistics</h3><ul role="list"><li>impressions</li><li>clicks</li><li>reach</li><li>view time</li><li>ad performance</li></ul></div>
+    </div>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn btn--obrys" href="{{ url('portal') }}?ucet=firma">Company account preview</a></div>
+  </div>
+</section>
+{% endblock %}

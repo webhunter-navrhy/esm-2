@@ -1,0 +1,32 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Sign up – European Sports Management' %}
+{% set popis = 'Sign up to the ESM platform as an athlete, a company or sponsor, a sports organisation or an investor. Each account type has its own workspace.' %}
+{% set cesta = 'registrace/' %}
+{% set aktivni = 'registrace' %}
+{% block obsah %}
+{{ hlava('Create your account', 'Tell us who you are. Each account type has its own form and its own workspace once you log in. ESM reviews and approves every registration.', 'Sign up') }}
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap">
+    <div class="reg-typy" data-vyber="#registrace">
+      {% for r in data.registrace %}
+      <button type="button" class="reg-typ" data-hodnota="{{ r.id }}" data-nazev="{{ r.nazev }}" data-info="{{ r.text }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+        {{ img(r.foto, '', sizes='(max-width: 900px) 50vw, 25vw') }}
+        <strong>{{ r.nazev }}</strong><span>{{ r.text }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="kontakt-grid">
+      {{ formular('registrace', tlacitko='Submit registration', typy=data.registrace, zprava='Notes', zprava_ph='Anything else we should know', info=' ') }}
+      <dl class="kontakt-boky">
+        <div><dt>What happens next</dt><dd>ESM reviews your registration and sends you access to your account. Public details appear on the website only after approval.</dd></div>
+        <div><dt>Partners</dt><dd>Partners (physiotherapy, nutrition, equipment and so on) get a dedicated account type, or a company account with partner permissions. Get in touch via the <a href="{{ url('kontakt') }}?typ=partner">contact page</a>.</dd></div>
+        <div><dt>Already have an account?</dt><dd><a href="{{ url('prihlaseni') }}">Log in</a></dd></div>
+      </dl>
+    </div>
+    <p class="pozn-navrh" style="margin-top:2rem">In this proposal, registrations are not sent. Once live, each one will create an account awaiting approval in the ESM admin.</p>
+  </div>
+</section>
+{% endblock %}

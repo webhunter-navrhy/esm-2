@@ -1,0 +1,82 @@
+{
+ "kategorie": [
+  "Sportswear",
+  "T-shirts",
+  "Hoodies",
+  "Tracksuits",
+  "Shorts",
+  "Caps",
+  "Sports equipment",
+  "Supplements",
+  "Accessories"
+ ],
+ "produkty": [
+  {
+   "id": "mikina",
+   "nazev": "Premium Hoodie",
+   "kat": "Hoodies",
+   "cena": 1690,
+   "foto": "mikina.jpg",
+   "alt": "Black hooded sweatshirt",
+   "velikosti": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ]
+  },
+  {
+   "id": "tricko",
+   "nazev": "Performance T-shirt",
+   "kat": "T-shirts",
+   "cena": 890,
+   "foto": null,
+   "velikosti": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "id": "ksiltovka",
+   "nazev": "Classic Cap",
+   "kat": "Caps",
+   "cena": 590,
+   "foto": null,
+   "velikosti": [
+    "One size"
+   ]
+  },
+  {
+   "id": "bunda",
+   "nazev": "Sport Jacket",
+   "kat": "Sportswear",
+   "cena": 1990,
+   "foto": null,
+   "velikosti": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "id": "shaker",
+   "nazev": "Shaker 700 ml",
+   "kat": "Accessories",
+   "cena": 390,
+   "foto": null,
+   "velikosti": []
+  },
+  {
+   "id": "taska",
+   "nazev": "Sports Bag",
+   "kat": "Accessories",
+   "cena": 1490,
+   "foto": null,
+   "velikosti": []
+  }
+ ]
+}

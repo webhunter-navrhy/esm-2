@@ -1,0 +1,42 @@
+[
+ {
+  "id": "sportovec",
+  "nazev": "Athlete",
+  "text": "I want to showcase myself and find support."
+ },
+ {
+  "id": "organizace",
+  "nazev": "Sports organisation",
+  "text": "Club, promoter, league."
+ },
+ {
+  "id": "reklama",
+  "nazev": "Advertising",
+  "text": "I want to buy advertising space."
+ },
+ {
+  "id": "sponzoring",
+  "nazev": "Sponsorship",
+  "text": "I want to support an athlete or a club."
+ },
+ {
+  "id": "investor",
+  "nazev": "Investor",
+  "text": "I am looking for opportunities in sport."
+ },
+ {
+  "id": "partner",
+  "nazev": "Business partner",
+  "text": "I offer services or products."
+ },
+ {
+  "id": "media",
+  "nazev": "Media",
+  "text": "Interview, report, collaboration."
+ },
+ {
+  "id": "ostatni",
+  "nazev": "Other",
+  "text": "Anything else."
+ }
+]

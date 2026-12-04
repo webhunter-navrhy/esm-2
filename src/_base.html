@@ -1,4 +1,5 @@
 {%- set en = jazyk|default('cs') == 'en' -%}
+{%- set adresa = cesta_en(stranka) if en else cesta_cs(stranka) -%}
 <!doctype html>
 <html lang="{{ 'en' if en else site.lang }}">
 <head>
@@ -8,12 +9,15 @@
 <meta name="description" content="{{ popis or site.popis }}">
 {% if site.navrh or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <meta name="theme-color" content="{{ site.theme_color }}">
-<link rel="canonical" href="{{ site.url }}{{ cesta or '' }}">
+<link rel="canonical" href="{{ site.url }}{{ adresa }}">
+{% if stranka != '404' %}<link rel="alternate" hreflang="cs" href="{{ site.url }}{{ cesta_cs(stranka) }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ cesta_en(stranka) }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ cesta_cs(stranka) }}">{% endif %}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ 'en_GB' if en else 'cs_CZ' }}">
 <meta property="og:title" content="{{ titulek or site.nazev }}">
 <meta property="og:description" content="{{ popis or site.popis }}">
-<meta property="og:url" content="{{ site.url }}{{ cesta or '' }}">
+<meta property="og:url" content="{{ site.url }}{{ adresa }}">
 {% if og_url %}<meta property="og:image" content="{{ og_url }}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">{% endif %}
@@ -31,24 +35,24 @@
 <header class="hlavicka">
   <div class="lista-hlavni">
     <div class="wrap">
-      <a href="{{ url('en' if en else '') }}" class="logo"><img src="{{ asset('img/logo-hlavicka.webp') }}" alt="{{ site.nazev }}" width="220" height="80"></a>
+      <a href="{{ url('') }}" class="logo"><img src="{{ asset('img/logo-hlavicka.webp') }}" alt="{{ site.nazev }}" width="220" height="80"></a>
       <nav class="menu" id="menu" aria-label="{{ 'Main' if en else 'Hlavní' }}">
-        {% for n in site.nav %}<a href="{{ url(n.href) }}"{% if n.href == aktivni|default('') and not en %} aria-current="page"{% endif %}>{{ n.en if en else n.text }}</a>
+        {% for n in site.nav %}<a href="{{ url(n.href) }}"{% if n.href == aktivni|default('') %} aria-current="page"{% endif %}>{{ n.en if en else n.text }}</a>
         {% endfor %}
         <div class="menu-mobil-extra">
-          <a class="btn" href="{{ url('reklama') }}">Nakoupit reklamu</a>
-          <a class="btn btn--obrys" href="{{ url('registrace') }}">Registrace</a>
+          <a class="btn" href="{{ url('reklama') }}">{{ 'Buy advertising' if en else 'Nakoupit reklamu' }}</a>
+          <a class="btn btn--obrys" href="{{ url('registrace') }}">{{ 'Sign up' if en else 'Registrace' }}</a>
         </div>
       </nav>
       <details class="jazyk-vyber">
         <summary aria-label="{{ 'Language' if en else 'Jazyk' }}"><svg class="ik" aria-hidden="true"><use href="#i-globe"/></svg>{{ 'EN' if en else 'CZ' }}<svg class="ik" aria-hidden="true"><use href="#i-dolu"/></svg></summary>
         <div>
-          <a href="{{ url('') }}" lang="cs"{% if not en %} aria-current="true"{% endif %}>Čeština</a>
-          <a href="{{ url('en') }}" lang="en"{% if en %} aria-current="true"{% endif %}>English</a>
+          <a href="{{ url_cs(stranka) }}" lang="cs" hreflang="cs"{% if not en %} aria-current="true"{% endif %}>Čeština</a>
+          <a href="{{ url_en(stranka) }}" lang="en" hreflang="en"{% if en %} aria-current="true"{% endif %}>English</a>
         </div>
       </details>
       <a class="btn btn--portal" href="{{ url('prihlaseni') }}" aria-label="{{ 'Log in to the portal' if en else 'Přihlásit se do portálu' }}"><svg class="ik" aria-hidden="true"><use href="#i-user"/></svg><span class="kratke">{{ 'Log in' if en else 'Přihlásit se' }}<span class="dlouhe"> {{ 'to the portal' if en else 'do portálu' }}</span></span></a>
-      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Otevřít menu"><span></span></button>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="{{ 'Open menu' if en else 'Otevřít menu' }}"><span></span></button>
     </div>
   </div>
 </header>
@@ -63,38 +67,38 @@
         <p>{{ site.claim }}<br>{{ 'Connecting athletes, sports organisations and business across Europe.' if en else 'Propojujeme sportovce, sportovní organizace a podnikatelský svět.' }}</p>
       </div>
       <div>
-        <h2>Platforma</h2>
+        <h2>{{ 'Platform' if en else 'Platforma' }}</h2>
         <ul>
-          <li><a href="{{ url('o-nas') }}">O nás</a></li>
-          <li><a href="{{ url('sportovci') }}">Sportovci</a></li>
-          <li><a href="{{ url('organizace') }}">Sportovní organizace</a></li>
-          <li><a href="{{ url('media') }}">Média a podcasty</a></li>
-          <li><a href="{{ url('eshop') }}">E-shop</a></li>
+          <li><a href="{{ url('o-nas') }}">{{ 'About us' if en else 'O nás' }}</a></li>
+          <li><a href="{{ url('sportovci') }}">{{ 'Athletes' if en else 'Sportovci' }}</a></li>
+          <li><a href="{{ url('organizace') }}">{{ 'Sports organisations' if en else 'Sportovní organizace' }}</a></li>
+          <li><a href="{{ url('media') }}">{{ 'Media and podcasts' if en else 'Média a podcasty' }}</a></li>
+          <li><a href="{{ url('eshop') }}">{{ 'Shop' if en else 'E-shop' }}</a></li>
         </ul>
       </div>
       <div>
-        <h2>Pro firmy</h2>
+        <h2>{{ 'For business' if en else 'Pro firmy' }}</h2>
         <ul>
-          <li><a href="{{ url('reklama') }}">Reklama a ceník</a></li>
-          <li><a href="{{ url('sponzoring') }}">Sponzoring</a></li>
-          <li><a href="{{ url('investori') }}">Investoři</a></li>
-          <li><a href="{{ url('partneri') }}">Partneři</a></li>
+          <li><a href="{{ url('reklama') }}">{{ 'Advertising and prices' if en else 'Reklama a ceník' }}</a></li>
+          <li><a href="{{ url('sponzoring') }}">{{ 'Sponsorship' if en else 'Sponzoring' }}</a></li>
+          <li><a href="{{ url('investori') }}">{{ 'Investors' if en else 'Investoři' }}</a></li>
+          <li><a href="{{ url('partneri') }}">{{ 'Partners' if en else 'Partneři' }}</a></li>
         </ul>
       </div>
       <div>
-        <h2>Účet</h2>
+        <h2>{{ 'Account' if en else 'Účet' }}</h2>
         <ul>
-          <li><a href="{{ url('registrace') }}">Registrace</a></li>
-          <li><a href="{{ url('prihlaseni') }}">Přihlášení</a></li>
-          <li><a href="{{ url('portal') }}">Ukázka portálu</a></li>
-          <li><a href="{{ url('kontakt') }}">Kontakt</a></li>
-          <li><a href="{{ url('en') }}">English</a></li>
+          <li><a href="{{ url('registrace') }}">{{ 'Sign up' if en else 'Registrace' }}</a></li>
+          <li><a href="{{ url('prihlaseni') }}">{{ 'Log in' if en else 'Přihlášení' }}</a></li>
+          <li><a href="{{ url('portal') }}">{{ 'Portal preview' if en else 'Ukázka portálu' }}</a></li>
+          <li><a href="{{ url('kontakt') }}">{{ 'Contact' if en else 'Kontakt' }}</a></li>
+          {% if en %}<li><a href="{{ url_cs(stranka) }}" lang="cs">Čeština</a></li>{% else %}<li><a href="{{ url_en(stranka) }}" lang="en">English</a></li>{% endif %}
         </ul>
       </div>
     </div>
     <div class="paticka-dolni">
       <span>© 2026 {{ site.nazev }}{% if site.get('ico') %} · IČO {{ site.ico }}{% endif %}</span>
-      <span>Návrh webu – ceny kromě základní reklamy jsou ilustrační</span>
+      <span>{{ 'Website proposal – prices other than basic advertising are illustrative' if en else 'Návrh webu – ceny kromě základní reklamy jsou ilustrační' }}</span>
     </div>
   </div>
 </footer>

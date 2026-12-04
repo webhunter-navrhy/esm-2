@@ -1,0 +1,74 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava, sportovec_karta %}
+{% set titulek = 'Athletes – European Sports Management' %}
+{% set popis = 'The ESM athlete database: MMA, boxing, kickboxing, Muay Thai, football, ice hockey, athletics, fitness and more. Filter by sport, country and level.' %}
+{% set cesta = 'sportovci/' %}
+{% set aktivni = 'sportovci' %}
+{% block obsah %}
+{% call hlava('Athletes looking for partners', 'Professionals, amateurs and juniors. Each has a public profile with their results, career and available advertising opportunities.', 'Athlete database', foto='rukavice.jpg', alt='Close-up of boxing gloves') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}?typ=sportovec">Register as an athlete</a><a class="btn btn--obrys" href="{{ url('sponzoring') }}">Back an athlete</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="filtry" data-pro="#seznam">
+      <div class="filtr-rada" data-klic="sport">
+        <span>Sport</span>
+        <button type="button" class="chip" data-hodnota="vse">All</button>
+        {% for s in data.sporty %}<button type="button" class="chip" data-hodnota="{{ s.id }}">{{ s.nazev }}</button>{% endfor %}
+      </div>
+      <div class="filtr-rada" data-klic="zeme">
+        <span>Country</span>
+        <button type="button" class="chip" data-hodnota="vse">All</button>
+        <button type="button" class="chip" data-hodnota="CZ">Czechia</button>
+        <button type="button" class="chip" data-hodnota="SK">Slovakia</button>
+        <button type="button" class="chip" data-hodnota="PL">Poland</button>
+        <button type="button" class="chip" data-hodnota="AT">Austria</button>
+      </div>
+      <div class="filtr-rada" data-klic="uroven">
+        <span>Level</span>
+        <button type="button" class="chip" data-hodnota="vse">All</button>
+        <button type="button" class="chip" data-hodnota="professional">Professional</button>
+        <button type="button" class="chip" data-hodnota="amateur">Amateur</button>
+        <button type="button" class="chip" data-hodnota="junior">Junior</button>
+      </div>
+      <p class="muted">Athletes shown: <strong data-pocet>{{ data.sportovci|length }}</strong></p>
+    </div>
+    <div class="sportovci" id="seznam">
+      {% for s in data.sportovci %}{{ sportovec_karta(s, loop.index) }}{% endfor %}
+    </div>
+    <p class="prazdne" id="seznam-prazdne" hidden>We do not have anyone in this combination yet. Try a different filter, or <a href="{{ url('kontakt') }}?typ=sponzoring">write to us</a> and tell us who you are looking for.</p>
+    <p class="pozn-navrh" style="margin-top:2rem">The profiles in this proposal are samples. Names, results and photos of real athletes will be added once they have given their consent.</p>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">What is on the profile</p>
+      <h2 class="h2">The athlete’s public profile</h2>
+      <p>A company or sponsor sees everything on the profile they need to make a decision. Sensitive information (health, contracts, training log) stays in the internal account and is visible only to the athlete and authorised people at ESM.</p>
+      <div class="tlacitka"><a class="btn btn--obrys" href="{{ url('sportovec') }}">Sample profile</a></div>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Photos</li><li>First name and surname</li><li>Age</li><li>Country</li><li>Discipline</li><li>Club</li><li>Results</li><li>Sporting career</li><li>Professional experience</li><li>Video presentation</li><li>Social media</li><li>Sporting goals</li><li>Sponsor information</li><li>Available advertising opportunities</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">The athlete’s internal account</p><h2>Support you will not get anywhere else</h2></div>
+      <p class="muted">Once logged in, athletes have their own space. It lets ESM know how they are doing and step in early when needed.</p>
+    </div>
+    <div class="urovne">
+      <div class="uroven odhal"><h3>Personal profile</h3><ul role="list"><li>personal and contact details</li><li>sporting information</li><li>documents and contracts</li></ul></div>
+      <div class="uroven odhal"><h3>Training log</h3><ul role="list"><li>sessions, type and duration</li><li>performance and notes</li><li>training goals</li></ul></div>
+      <div class="uroven odhal"><h3>Health information</h3><ul role="list"><li>injuries and rehabilitation</li><li>medical check-ups</li><li>training restrictions, current condition</li></ul></div>
+      <div class="uroven odhal"><h3>Report for ESM</h3><ul role="list"><li>10 YES / NO questions</li><li>a comment, document or photo</li><li>a reminder when a report is missing</li></ul></div>
+    </div>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn" href="{{ url('portal') }}">View the portal preview</a></div>
+  </div>
+</section>
+{% endblock %}

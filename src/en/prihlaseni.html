@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+{% set titulek = 'Log in – European Sports Management' %}
+{% set popis = 'Log in to your ESM account – for athletes, companies, organisations and investors.' %}
+{% set cesta = 'prihlaseni/' %}
+{% set aktivni = 'prihlaseni' %}
+{% block obsah %}
+<section class="sekce prihlaseni">
+  <div class="wrap prihlaseni-grid">
+    <div class="foto-sikma prihlaseni-foto">{{ img('drep.jpg', 'Athlete doing a barbell squat', sizes='(max-width: 900px) 100vw, 45vw', eager=True) }}</div>
+    <div class="blok">
+      <p class="nadpis-maly">ESM account</p>
+      <h1 class="h2">Log in</h1>
+      <form class="formular prihlaseni-form" id="prihlaseni" data-demo="1" data-demo-text="Preview: logging in is not available in this proposal. Take a look at the sample portal instead.">
+        <label class="cela">E-mail <input name="email" type="email" autocomplete="email" required></label>
+        <label class="cela">Password <input name="heslo" type="password" autocomplete="current-password" required></label>
+        <label class="cela zatrzitko"><input type="checkbox" name="pamatovat"> Keep me logged in</label>
+        <button class="btn" type="submit">Log in</button>
+        <p class="formular-stav" role="status" aria-live="polite"></p>
+      </form>
+      <p class="muted">No account yet? <a href="{{ url('registrace') }}">Sign up</a>. Forgotten your password? You can reset it via a link sent by e-mail.</p>
+      <div class="tlacitka"><a class="btn btn--obrys" href="{{ url('portal') }}">View the sample portal without logging in</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

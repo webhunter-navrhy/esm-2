@@ -25,6 +25,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, DATA, IMG, STATIC, DIST, CACHE = (os.path.join(ROOT, p) for p in ("src", "_data", "img", "static", "dist", ".cache/img"))
 SIRKY = (640, 1280, 1920)
 RASTER = (".jpg", ".jpeg", ".png", ".webp")
+SRC_EN, DATA_EN = os.path.join(ROOT, "src", "en"), os.path.join(ROOT, "_data", "en")
+# anglická verze: české klíče stránek -> anglické adresy pod /en/
+SLUGY_EN = {"": "", "index": "", "sponzoring": "sponsorship", "reklama": "advertising", "sportovci": "athletes",
+            "sportovec": "athlete", "o-nas": "about", "organizace": "organisations", "kontakt": "contact",
+            "investori": "investors", "partneri": "partners", "media": "media", "registrace": "sign-up",
+            "prihlaseni": "log-in", "portal": "portal", "eshop": "shop"}
 
 
 class BuildError(Exception):
@@ -179,9 +185,29 @@ def main():
         cesta = cesta.strip("/")
         return base + (cesta + "/" if cesta else "")
 
+    def cesta_cs(stranka):
+        stranka = "" if stranka in ("index", "en", "404") else stranka
+        return stranka + "/" if stranka else ""
+
+    def cesta_en(stranka):
+        k = stranka.strip("/")
+        if k in ("en", "404"):
+            k = ""
+        if k not in SLUGY_EN:
+            raise BuildError(f"anglická adresa pro stránku '{k}' chybí v SLUGY_EN")
+        return "en/" + (SLUGY_EN[k] + "/" if SLUGY_EN[k] else "")
+
+    def url_cs(stranka):
+        return base + cesta_cs(stranka)
+
+    def url_en(stranka):
+        return base + cesta_en(stranka)
+
     env = Environment(loader=FileSystemLoader(SRC), autoescape=select_autoescape(["html"]), undefined=StrictUndefined)
-    env.globals.update(site=site, data=data, base=base, asset=asset, url=url, img=obr.img, img_url=obr.img_url,
-                       og_url=og_url, jsonld=jsonld(site), titulek="", popis="", cesta="", noindex=False)
+    spolecne = dict(site=site, base=base, asset=asset, img=obr.img, img_url=obr.img_url, og_url=og_url,
+                    jsonld=jsonld(site), titulek="", popis="", cesta="", noindex=False, url_cs=url_cs, url_en=url_en,
+                    cesta_cs=cesta_cs, cesta_en=cesta_en)
+    env.globals.update(spolecne, data=data, url=url, jazyk="cs")
     stranky = []
     for f in sorted(os.listdir(SRC)):
         if not f.endswith(".html") or f.startswith("_"):
@@ -189,7 +215,7 @@ def main():
         jmeno = f[:-5]
         obr.reset()
         tpl = env.get_template(f)
-        kod = tpl.render()
+        kod = tpl.render(stranka=jmeno)
         if jmeno == "404":
             vystup = os.path.join(DIST, "404.html")
         elif jmeno == "index":
@@ -201,6 +227,35 @@ def main():
             stranky.append(jmeno + "/")
         with open(vystup, "w", encoding="utf-8") as fh:
             fh.write(kod)
+
+    # anglická verze: src/en/<česká stránka>.html -> dist/en/<anglická adresa>/, data z _data/en/ přepisují _data/
+    if os.path.isdir(SRC_EN):
+        data_en = dict(data)
+        if os.path.isdir(DATA_EN):
+            for f in sorted(os.listdir(DATA_EN)):
+                if f.endswith(".json"):
+                    with open(os.path.join(DATA_EN, f), encoding="utf-8") as fh:
+                        data_en[f[:-5]] = json.load(fh)
+        env_en = Environment(loader=FileSystemLoader([SRC_EN, SRC]), autoescape=select_autoescape(["html"]),
+                             undefined=StrictUndefined)
+        site_en = dict(site, popis=site.get("popis_en", site["popis"]))
+        env_en.globals.update(spolecne, data=data_en, url=url_en, jazyk="en", site=site_en, jsonld=jsonld(site_en))
+        os.makedirs(os.path.join(DIST, "en"), exist_ok=True)
+        for f in sorted(os.listdir(SRC_EN)):
+            if not f.endswith(".html") or f.startswith("_"):
+                continue
+            jmeno = f[:-5]
+            obr.reset()
+            kod = env_en.get_template(f).render(stranka=jmeno)
+            if jmeno == "404":
+                with open(os.path.join(DIST, "en", "404.html"), "w", encoding="utf-8") as fh:
+                    fh.write(kod)
+                continue
+            rel = cesta_en(jmeno)
+            os.makedirs(os.path.join(DIST, rel), exist_ok=True)
+            with open(os.path.join(DIST, rel, "index.html"), "w", encoding="utf-8") as fh:
+                fh.write(kod)
+            stranky.append(rel)
 
     # robots, sitemap, CNAME
     navrh = bool(site.get("navrh"))

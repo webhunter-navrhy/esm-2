@@ -1,0 +1,35 @@
+{# Form. In the proposal it runs in preview mode: nothing is sent (site.formular.demo). After launch: webhunter-admin formStore endpoint. #}
+{% macro formular(id, tlacitko='Send', typ='', predmet='', zprava='Message', zprava_ph='', typy=None, polozky=False, logo=False, platba=False, firma=False, demo_text='', info='') -%}
+<form class="formular" id="{{ id }}" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}"{% if demo_text %} data-demo-text="{{ demo_text }}"{% endif %}>
+  <input type="hidden" name="typ" value="{{ typ }}">
+  <input type="hidden" name="_subject" value="{{ predmet or site.formular.predmet }}">
+  {% if info %}<p class="cela formular-info" data-info>{{ info }}</p>{% endif %}
+  <label>Full name <input name="jmeno" autocomplete="name" required></label>
+  <label>E-mail <input name="email" type="email" autocomplete="email" required></label>
+  <label>Phone <input name="telefon" type="tel" autocomplete="tel"></label>
+  {% if firma %}<label>Company / Company ID <input name="firma" autocomplete="organization"></label>{% else %}<label>Country <input name="zeme" autocomplete="country-name" placeholder="Czechia"></label>{% endif %}
+  {% if typy %}{% for t in typy %}
+  <fieldset data-typ="{{ t.id }}"{% if not loop.first %} hidden disabled{% endif %}>
+    <legend class="sr">{{ t.nazev }}</legend>
+    {% for p in t.pole %}<label>{{ p }} <input name="{{ t.id }}_{{ loop.index }}"></label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}{% endif %}
+  {% if polozky %}<input type="hidden" name="polozky" value="">{% endif %}
+  {% if logo %}<label class="cela">Logo (SVG, PNG or PDF) <input name="logo" type="file" accept=".svg,.png,.pdf,.ai,.eps"></label>{% endif %}
+  <label class="cela">{{ zprava }} <textarea name="zprava" rows="5"{% if zprava_ph %} placeholder="{{ zprava_ph }}"{% endif %}></textarea></label>
+  {% if platba %}
+  <div class="cela platba">
+    <span class="pole-nazev">Payment method</span>
+    <div class="tlacitka">
+      <label class="chip"><input type="radio" name="platba" value="online" checked> Online by card</label>
+      <label class="chip"><input type="radio" name="platba" value="faktura"> By invoice</label>
+    </div>
+  </div>
+  {% endif %}
+  <div class="past" aria-hidden="true"><label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <label class="cela zatrzitko"><input type="checkbox" name="souhlas" required> I agree to the processing of my personal data for the purpose of handling this enquiry.</label>
+  <button class="btn" type="submit">{{ tlacitko }}</button>
+  <p class="formular-stav" role="status" aria-live="polite"></p>
+</form>
+{%- endmacro %}

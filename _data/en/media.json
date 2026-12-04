@@ -1,0 +1,62 @@
+{
+ "kategorie": [
+  "Podcasts",
+  "Athlete interviews",
+  "Business interviews",
+  "Sports stories",
+  "Reports",
+  "News",
+  "Photo galleries",
+  "Video galleries"
+ ],
+ "polozky": [
+  {
+   "typ": "Podcast",
+   "kat": "Podcasts",
+   "nazev": "ESM Podcast – episode 1",
+   "text": "The opening episode: why ESM was founded and who we are looking for.",
+   "foto": "podcast.jpg",
+   "alt": "Gold vintage microphone in a dark studio"
+  },
+  {
+   "typ": "Interview",
+   "kat": "Athlete interviews",
+   "nazev": "The road to the professional ring",
+   "text": "An interview with an athlete from our database.",
+   "foto": "vitez.jpg",
+   "alt": "Winner raising both arms in the ring"
+  },
+  {
+   "typ": "Interview",
+   "kat": "Business interviews",
+   "nazev": "Why a company invests in sport",
+   "text": "An ESM partner on what sport has done for his business.",
+   "foto": "investor.jpg",
+   "alt": "Handshake over a contract at a business meeting"
+  },
+  {
+   "typ": "Report",
+   "kat": "Reports",
+   "nazev": "The night the arena filled up",
+   "text": "A report from a sports event with ESM partners.",
+   "foto": "stadion.jpg",
+   "alt": "Aerial view of a football stadium at night"
+  },
+  {
+   "typ": "Video",
+   "kat": "Video galleries",
+   "nazev": "Behind the match camera",
+   "text": "How a broadcast comes together and where the advertising shows.",
+   "foto": "kamera.jpg",
+   "alt": "Camera operator at a stadium"
+  },
+  {
+   "typ": "Photo gallery",
+   "kat": "Photo galleries",
+   "nazev": "Before the fight",
+   "text": "Hand wraps, gloves, the walk-out.",
+   "foto": "rukavice-rada.jpg",
+   "alt": "Row of hanging boxing gloves"
+  }
+ ]
+}

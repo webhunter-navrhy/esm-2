@@ -1,0 +1,31 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Contact – European Sports Management' %}
+{% set popis = 'Get in touch with ESM. Choose your topic – athlete, organisation, advertising, sponsorship, investment, partnership or media – and your message goes straight to the right person.' %}
+{% set cesta = 'kontakt/' %}
+{% set aktivni = 'kontakt' %}
+{% block obsah %}
+{{ hlava('Get in touch', 'Choose your topic. Your message is routed automatically to the person at ESM who looks after it.', 'Contact') }}
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="duvody" data-vyber="#kontakt">
+        {% for d in data.kontakt %}
+        <button type="button" class="duvod" data-hodnota="{{ d.id }}" data-nazev="{{ d.nazev }}" data-info="{{ d.text }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><strong>{{ d.nazev }}</strong><span>{{ d.text }}</span></button>
+        {% endfor %}
+      </div>
+      {{ formular('kontakt', tlacitko='Send message', info=' ') }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Company</dt><dd>{{ site.nazev }}</dd></div>
+      <div><dt>E-mail</dt><dd class="muted">To follow</dd></div>
+      <div><dt>Phone</dt><dd class="muted">To follow</dd></div>
+      <div><dt>Billing details</dt><dd class="muted">To follow once the company is incorporated</dd></div>
+      <div><dt>Where we operate</dt><dd>Starting in the Czech Republic, with more countries in preparation</dd></div>
+      <div><dt>Where your message goes</dt><dd>Based on the topic you choose, the system passes it to the right person. You will receive a reply by e-mail.</dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

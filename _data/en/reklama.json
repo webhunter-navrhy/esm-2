@@ -1,0 +1,374 @@
+[
+ {
+  "id": "web",
+  "pismeno": "A",
+  "nazev": "ESM website",
+  "en": "Website",
+  "vizual": "web",
+  "text": "Logos, banners and company showcases right on the platform – on the homepage, in sport categories and on athlete profiles.",
+  "pozice": [
+   {
+    "id": "zaklad",
+    "nazev": "ESM basic advertising",
+    "popis": "entry product with a fixed scope",
+    "cena": 9990,
+    "jednotka": "year",
+    "stav": "volne",
+    "ilustracni": false,
+    "hot": "partneri"
+   },
+   {
+    "id": "logo-partneri",
+    "nazev": "Logo in the partners section",
+    "popis": "a permanent place among ESM partners",
+    "cena": 12900,
+    "jednotka": "year",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "partneri"
+   },
+   {
+    "id": "banner",
+    "nazev": "Advertising banner",
+    "popis": "banner between sections of the site",
+    "cena": 24000,
+    "jednotka": "year",
+    "stav": "posledni",
+    "zbyva": 2,
+    "ilustracni": true,
+    "hot": "banner"
+   },
+   {
+    "id": "uvod",
+    "nazev": "Homepage space",
+    "popis": "the most visible spot on the platform",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true,
+    "hot": "uvod"
+   },
+   {
+    "id": "kategorie",
+    "nazev": "Logo in a sport category",
+    "popis": "e.g. MMA category partner",
+    "cena": 14900,
+    "jednotka": "year",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "kategorie"
+   },
+   {
+    "id": "profil",
+    "nazev": "Ad on an athlete profile",
+    "popis": "on a specific athlete's page",
+    "cena": 6500,
+    "jednotka": "year",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "profil"
+   },
+   {
+    "id": "media-sekce",
+    "nazev": "Ad in the media section",
+    "popis": "alongside articles, interviews and galleries",
+    "cena": 12000,
+    "jednotka": "year",
+    "stav": "obsazeno",
+    "do": "06/2027",
+    "ilustracni": true,
+    "hot": "media"
+   },
+   {
+    "id": "prezentace",
+    "nazev": "Company showcase",
+    "popis": "your own company page on ESM",
+    "cena": 19900,
+    "jednotka": "year",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "prezentace"
+   }
+  ]
+ },
+ {
+  "id": "site",
+  "pismeno": "B",
+  "nazev": "Social media",
+  "en": "Social media",
+  "vizual": "telefon",
+  "text": "Posts, mentions and short videos on ESM and athlete channels. Joint campaigns are tailored to you.",
+  "pozice": [
+   {
+    "id": "prispevek",
+    "nazev": "Post",
+    "popis": "sponsored post on the ESM profile",
+    "cena": 5000,
+    "jednotka": "post",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "prispevek"
+   },
+   {
+    "id": "zminka",
+    "nazev": "Brand mention",
+    "popis": "brand tag in stories",
+    "cena": 2500,
+    "jednotka": "mention",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "story"
+   },
+   {
+    "id": "video",
+    "nazev": "Short video",
+    "popis": "a reel featuring an athlete and your brand",
+    "cena": 9000,
+    "jednotka": "video",
+    "stav": "posledni",
+    "zbyva": 3,
+    "ilustracni": true,
+    "hot": "reel"
+   },
+   {
+    "id": "propagace",
+    "nazev": "Brand promotion",
+    "popis": "monthly content series",
+    "cena": 15000,
+    "jednotka": "month",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "profilovka"
+   },
+   {
+    "id": "kampan",
+    "nazev": "Joint marketing campaign",
+    "popis": "concept, filming, athletes",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true,
+    "hot": "reel"
+   }
+  ]
+ },
+ {
+  "id": "podcasty",
+  "pismeno": "C",
+  "nazev": "Podcasts",
+  "en": "Podcasts",
+  "vizual": "podcast.jpg",
+  "alt": "Host at a microphone in the studio",
+  "text": "A mention, your logo in the video or a whole show under your brand. Interviews with athletes and entrepreneurs.",
+  "pozice": [
+   {
+    "id": "pod-zminka",
+    "nazev": "Partner mention",
+    "popis": "at the start and end of the episode",
+    "cena": 3000,
+    "jednotka": "episode",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 56,
+    "y": 38
+   },
+   {
+    "id": "pod-logo",
+    "nazev": "Logo in the video",
+    "popis": "throughout the episode",
+    "cena": 6000,
+    "jednotka": "episode",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 9,
+    "y": 12
+   },
+   {
+    "id": "pod-spot",
+    "nazev": "Ad spot",
+    "popis": "30–60 s mid-episode",
+    "cena": 8000,
+    "jednotka": "episode",
+    "stav": "posledni",
+    "zbyva": 1,
+    "ilustracni": true,
+    "x": 88,
+    "y": 70
+   },
+   {
+    "id": "pod-produkt",
+    "nazev": "Product placement",
+    "popis": "your product on the desk and in shot",
+    "cena": 7500,
+    "jednotka": "episode",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 38,
+    "y": 56
+   },
+   {
+    "id": "pod-partner",
+    "nazev": "Show partner",
+    "popis": "the whole series under your brand",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true
+   }
+  ]
+ },
+ {
+  "id": "vybaveni",
+  "pismeno": "D",
+  "nazev": "Sports equipment",
+  "en": "Sports equipment",
+  "vizual": "ring.jpg",
+  "alt": "Professional fight in the ring under the lights",
+  "text": "Your logo on athletes' gloves, shorts, jerseys and kit. Pricing depends on the athlete, logo size and season.",
+  "pozice": [
+   {
+    "id": "rukavice",
+    "nazev": "MMA and boxing gloves",
+    "popis": "logo on the cuff",
+    "cena": 40000,
+    "jednotka": "season",
+    "stav": "posledni",
+    "zbyva": 2,
+    "ilustracni": true,
+    "x": 44,
+    "y": 41
+   },
+   {
+    "id": "trenyrky",
+    "nazev": "Fight shorts",
+    "popis": "front or side panel",
+    "cena": 60000,
+    "jednotka": "season",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 41,
+    "y": 79
+   },
+   {
+    "id": "chranice",
+    "nazev": "Shin guards",
+    "popis": "both legs",
+    "cena": 25000,
+    "jednotka": "season",
+    "stav": "volne",
+    "ilustracni": true
+   },
+   {
+    "id": "tricko",
+    "nazev": "T-shirts and hoodies",
+    "popis": "walkout wear",
+    "cena": 30000,
+    "jednotka": "season",
+    "stav": "volne",
+    "ilustracni": true
+   },
+   {
+    "id": "dres-fotbal",
+    "nazev": "Football jersey",
+    "popis": "logo on the chest",
+    "cena": 200000,
+    "jednotka": "season",
+    "stav": "obsazeno",
+    "do": "05/2027",
+    "ilustracni": true
+   },
+   {
+    "id": "dres-hokej",
+    "nazev": "Hockey jersey",
+    "popis": "chest, sleeve or helmet",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true
+   },
+   {
+    "id": "souprava",
+    "nazev": "Training kit",
+    "popis": "team or individual athlete",
+    "cena": 35000,
+    "jednotka": "season",
+    "stav": "volne",
+    "ilustracni": true
+   }
+  ]
+ },
+ {
+  "id": "akce",
+  "pismeno": "E",
+  "nazev": "Sports events",
+  "en": "Events",
+  "vizual": "arena.jpg",
+  "alt": "Packed arena during an evening fight",
+  "text": "Banners, branded walls and brand activations at gala nights, tournaments and matches.",
+  "pozice": [
+   {
+    "id": "akce-banner",
+    "nazev": "Arena advertising banner",
+    "popis": "for the whole event",
+    "cena": 20000,
+    "jednotka": "event",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 25,
+    "y": 45
+   },
+   {
+    "id": "akce-stena",
+    "nazev": "Logo on the branded wall",
+    "popis": "interview and photo backdrop",
+    "cena": 15000,
+    "jednotka": "event",
+    "stav": "posledni",
+    "zbyva": 2,
+    "ilustracni": true,
+    "x": 80,
+    "y": 50
+   },
+   {
+    "id": "akce-plocha",
+    "nazev": "Ringside advertising space",
+    "popis": "banner, board, LED",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true,
+    "x": 52,
+    "y": 66
+   },
+   {
+    "id": "akce-partner",
+    "nazev": "Fight partner",
+    "popis": "mention, logo, presentation ceremony",
+    "cena": 30000,
+    "jednotka": "fight",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 50,
+    "y": 33
+   },
+   {
+    "id": "akce-prezentace",
+    "nazev": "Brand activation at the event",
+    "popis": "stand or product sampling",
+    "cena": 25000,
+    "jednotka": "event",
+    "stav": "volne",
+    "ilustracni": true
+   },
+   {
+    "id": "akce-vip",
+    "nazev": "VIP tickets",
+    "popis": "for your clients",
+    "cena": 1500,
+    "jednotka": "ticket",
+    "stav": "volne",
+    "ilustracni": true
+   }
+  ]
+ }
+]

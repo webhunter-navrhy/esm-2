@@ -1,0 +1,56 @@
+{% extends "_base.html" %}
+{% set titulek = 'Sample athlete profile – European Sports Management' %}
+{% set popis = 'A preview of a public athlete profile on the ESM platform: results, career, social media, sponsors and available advertising opportunities.' %}
+{% set cesta = 'sportovec/' %}
+{% set aktivni = 'sportovci' %}
+{% set s = data.sportovci[0] %}
+{% block obsah %}
+<section class="sekce">
+  <div class="wrap">
+    <p class="nadpis-maly"><a href="{{ url('sportovci') }}">Athletes</a> / Sample profile</p>
+    <div class="profil" style="margin-top:1.5rem">
+      <div class="profil-foto">
+        <div class="foto-ram">{{ img(s.foto, s.alt, sizes='(max-width: 900px) 100vw, 40vw', eager=True) }}</div>
+        <p class="pozn-navrh" style="margin-top:1rem">Sample profile. The real details will be added by the athlete after registering, and ESM will check them before they go live.</p>
+      </div>
+      <div class="blok">
+        <span class="odznak" style="position:static;justify-self:start">Sample profile</span>
+        <h1>{{ s.sport_text }} · {{ s.uroven }}</h1>
+        <p class="lead">Name to follow. This is where a short introduction to the athlete will go: who they are, what drives them and why they are worth backing.</p>
+        <dl class="udaje">
+          <div><dt>First name and surname</dt><dd class="doplnime">added by the athlete</dd></div>
+          <div><dt>Age</dt><dd class="doplnime">added by the athlete</dd></div>
+          <div><dt>Country</dt><dd>{{ s.zeme_text }}</dd></div>
+          <div><dt>Discipline</dt><dd>{{ s.sport_text }}</dd></div>
+          <div><dt>Club</dt><dd class="doplnime">added by the athlete</dd></div>
+          <div><dt>Level</dt><dd>{{ s.uroven }}</dd></div>
+          <div class="cela"><dt>Results</dt><dd class="doplnime">list of fights, tournaments and placings</dd></div>
+          <div class="cela"><dt>Sporting career</dt><dd class="doplnime">early days, clubs, coaches, key milestones</dd></div>
+          <div class="cela"><dt>Professional experience</dt><dd class="doplnime">competitions, national team, partnerships</dd></div>
+          <div><dt>Video presentation</dt><dd class="doplnime">embedded video</dd></div>
+          <div><dt>Social media</dt><dd class="doplnime">Instagram, TikTok, YouTube</dd></div>
+          <div class="cela"><dt>Sporting goals</dt><dd class="doplnime">what the athlete wants to achieve in the coming seasons</dd></div>
+          <div class="cela"><dt>Sponsor information</dt><dd class="doplnime">current partners and type of partnership</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Available advertising opportunities</p><h2>Where your logo could go</h2></div>
+      <p class="muted">ESM sets prices based on the athlete’s popularity, reach and the length of the partnership. For kit and long-term partnerships, the price is agreed individually.</p>
+    </div>
+    <div class="urovne">
+      <div class="uroven odhal"><h3>Kit</h3><p>Logo on fight shorts, gloves, protective gear or T-shirt.</p><ul role="list"><li>shorts – available</li><li>gloves – available</li><li>T-shirt – taken</li></ul></div>
+      <div class="uroven odhal"><h3>Social media</h3><p>Posts, mentions and short videos on the athlete’s profiles.</p><ul role="list"><li>post featuring your product</li><li>short video</li><li>joint campaign</li></ul></div>
+      <div class="uroven odhal"><h3>Profile on the ESM website</h3><p>The partner’s logo right on this profile.</p><ul role="list"><li>logo on the athlete’s profile</li></ul></div>
+      <div class="uroven odhal"><h3>Personal sponsorship</h3><p>Long-term support for the athlete, with everything that goes with it.</p><ul role="list"><li>By arrangement</li></ul></div>
+    </div>
+    <p class="pozn-navrh" style="margin-top:1.5rem">The status of placements (available / taken) in this proposal is illustrative.</p>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn" href="{{ url('kontakt') }}?typ=sponzoring">Back this athlete</a><a class="btn btn--obrys" href="{{ url('reklama') }}">Choose an ad</a></div>
+  </div>
+</section>
+{% endblock %}

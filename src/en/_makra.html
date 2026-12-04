@@ -1,0 +1,31 @@
+{% macro ik(n, cls='') %}<svg class="ik {{cls}}" aria-hidden="true"><use href="#i-{{n}}"/></svg>{% endmacro %}
+{% macro hlava(titul, lead, drobek, foto=None, alt='') -%}
+<section class="hlava{% if foto %} hlava--foto{% endif %}">
+  {% if foto %}<div class="hlava-foto">{{ img(foto, alt, sizes='(max-width: 900px) 100vw, 48vw', eager=True) }}</div>{% endif %}
+  <div class="wrap">
+    <p class="nadpis-maly">{{ drobek }}</p>
+    <h1>{{ titul }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+    {% if caller is defined %}{{ caller() }}{% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro cena(p) -%}
+{% if p.cena %}{{ '{:,}'.format(p.cena) }}&nbsp;CZK{% else %}By arrangement{% endif %}
+{%- endmacro %}
+
+{% macro sportovec_karta(s, i) -%}
+<a class="sportovec odhal" href="{{ url('sportovec') }}" data-filtrovat data-sport="{{ s.sport }}" data-zeme="{{ s.zeme }}" data-uroven="{{ s.uroven|lower }}">
+  <div class="sportovec-foto">
+    <span class="odznak">Sample profile</span>
+    {{ img(s.foto, s.alt, sizes='(max-width: 720px) 50vw, (max-width: 1000px) 33vw, 22vw', eager=False) }}
+  </div>
+  <div class="sportovec-info">
+    <span class="sport-nazev">{{ s.sport_text }}</span>
+    <span class="meta"><span>{{ s.zeme_text }}</span><span>{{ s.uroven }}</span></span>
+    <span class="doplnime">Name to follow</span>
+    <span class="prilezitosti">{{ s.nabidka }} partnership {{ 'opportunity' if s.nabidka == 1 else 'opportunities' }}</span>
+  </div>
+</a>
+{%- endmacro %}

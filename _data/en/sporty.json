@@ -1,0 +1,74 @@
+[
+ {
+  "id": "mma",
+  "nazev": "MMA",
+  "en": "MMA",
+  "foto": "nastup.jpg",
+  "alt": "Fighter walking towards a floodlit ring",
+  "text": "Professionals and up-and-coming talent from the cage and the tournament circuit."
+ },
+ {
+  "id": "box",
+  "nazev": "Boxing",
+  "en": "Boxing",
+  "foto": "uder.jpg",
+  "alt": "Gloved boxer mid-punch",
+  "text": "Boxers from amateur leagues to professional fight nights."
+ },
+ {
+  "id": "kickbox",
+  "nazev": "Kickboxing",
+  "en": "Kickboxing",
+  "foto": "kickbox.jpg",
+  "alt": "Two kickboxers in head guards during a bout",
+  "text": "Kickboxers with a plan for their career and their sponsors."
+ },
+ {
+  "id": "muay-thai",
+  "nazev": "Muay Thai",
+  "en": "Muay Thai",
+  "foto": "bandaze.jpg",
+  "alt": "Red hand wraps and a gum shield",
+  "text": "Thai boxing – coaches, clubs and fighters."
+ },
+ {
+  "id": "fotbal",
+  "nazev": "Football",
+  "en": "Football",
+  "foto": "fotbal-noc.jpg",
+  "alt": "Shot on goal during an evening match",
+  "text": "Players, academies and clubs, from regional level to the league."
+ },
+ {
+  "id": "hokej",
+  "nazev": "Ice hockey",
+  "en": "Ice hockey",
+  "foto": "hokej.jpg",
+  "alt": "Ice hockey player in a helmet on the ice",
+  "text": "Hockey players and clubs looking for partners."
+ },
+ {
+  "id": "atletika",
+  "nazev": "Athletics",
+  "en": "Athletics",
+  "foto": "bloky.jpg",
+  "alt": "Sprinter in the starting blocks on a red track",
+  "text": "Sprints, endurance and technical events."
+ },
+ {
+  "id": "fitness",
+  "nazev": "Fitness",
+  "en": "Fitness",
+  "foto": "drep.jpg",
+  "alt": "Athlete lifting a barbell in a dark gym",
+  "text": "Fitness, strength sports and conditioning coaches."
+ },
+ {
+  "id": "dalsi",
+  "nazev": "Other sports",
+  "en": "Other sports",
+  "foto": "kos.jpg",
+  "alt": "Basketball hoop in golden light",
+  "text": "Basketball, tennis, cycling and other disciplines."
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "generalni",
+  "nazev": "Title partner",
+  "text": "The top tier. Your brand stands alongside the name of the athlete, club or entire event – exclusively.",
+  "rozsah": [
+   "exclusivity in your sector",
+   "logo on the main kit area",
+   "every ESM channel"
+  ]
+ },
+ {
+  "id": "hlavni",
+  "nazev": "Main partner",
+  "text": "Strong visibility throughout the season: kit, website, social media and events.",
+  "rozsah": [
+   "logo on kit",
+   "presence on the website",
+   "mentions and joint content"
+  ]
+ },
+ {
+  "id": "oficialni",
+  "nazev": "Official partner",
+  "text": "The official partner designation and a permanent place in communications.",
+  "rozsah": [
+   "official partner title",
+   "logo on the website and at events",
+   "social media posts"
+  ]
+ },
+ {
+  "id": "osobni",
+  "nazev": "Personal partner",
+  "text": "Backing a single athlete. A personal relationship, a story, filming together.",
+  "rozsah": [
+   "partnership with the athlete",
+   "content featuring the athlete",
+   "promotion on podcasts"
+  ]
+ },
+ {
+  "id": "produktovy",
+  "nazev": "Product partner",
+  "text": "You supply equipment, supplements or services. The athlete uses them and shows them off.",
+  "rozsah": [
+   "product used in training and competition",
+   "reviews and mentions",
+   "barter or a mixed arrangement"
+  ]
+ }
+]

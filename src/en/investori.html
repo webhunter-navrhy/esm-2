@@ -1,0 +1,79 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Investors – European Sports Management' %}
+{% set popis = 'Investors on ESM: your own account, investment preferences and access to selected athletes and projects. Non-public profiles only with the consent of those concerned.' %}
+{% set cesta = 'investori/' %}
+{% set aktivni = 'investori' %}
+{% block obsah %}
+{% call hlava('New opportunities in sport', 'ESM creates business and sporting opportunities. Investors register, set out what interests them and gain access to selected projects.', 'Investors', foto='investor.jpg', alt='Handshake over a contract at a business meeting') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}?typ=investor">Register as an investor</a><a class="btn btn--obrys" href="#pristup">How access works</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Opportunities</p><h2>Where you can get involved</h2></div>
+      <p class="muted">ESM offers projects once they have been vetted. Investors only see what matches their preferences and access rights.</p>
+    </div>
+    <ul class="prilez" role="list">
+      <li class="odhal">Backing athletes</li><li class="odhal">Backing organisations</li><li class="odhal">Sponsorship</li><li class="odhal">Sports projects</li><li class="odhal">Business partnerships</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Investor account</p>
+      <h2 class="h2">Everything in one place</h2>
+      <p>Each investor has their own account – personal or corporate. They set their preferences and ESM only offers them projects that make sense for them. All communication and the history of enquiries stay in the account.</p>
+      <div class="tlacitka"><a class="btn btn--obrys" href="{{ url('portal') }}?ucet=investor">Preview the investor account</a></div>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Personal or company profile</li><li>Contact details</li><li>Investment preferences</li><li>Preferred sports</li><li>Selected projects</li><li>Enquiry history</li><li>Communication with ESM</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce" id="pristup">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Access to information</p><h2>What an investor can see</h2></div>
+      <p class="muted">Sensitive data about athletes and organisations is protected by access rights. ESM decides on access, and always with the consent of the person concerned.</p>
+    </div>
+    <div class="srovnani odhal">
+      <div>
+        <p class="uzke muted">Straight after registering</p>
+        <h3>Public profiles</h3>
+        <p>Athletes, organisations and projects that are publicly listed on the website. Results, careers, sports, advertising and sponsorship options.</p>
+      </div>
+      <div class="proti" aria-hidden="true">→</div>
+      <div class="zvyr">
+        <p class="uzke zlata">On request</p>
+        <h3>Non-public profiles</h3>
+        <p>More detailed information on selected athletes and projects. The investor requests access, and ESM grants it according to their access rights and with the consent of those concerned.</p>
+      </div>
+    </div>
+    <ol class="postup" role="list" style="margin-top:2.5rem">
+      <li class="odhal"><span>The investor <strong>registers</strong> and fills in their preferences.</span></li>
+      <li class="odhal"><span>They choose a project or athlete and <strong>request access</strong>.</span></li>
+      <li class="odhal"><span>ESM reviews the request and <strong>seeks consent</strong> from those concerned.</span></li>
+      <li class="odhal dulezite"><span>Once approved, the investor sees the <strong>non-public details</strong> and can take things forward.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="sekce-hlava" style="margin-bottom:1.6rem"><p class="nadpis-maly">Get in touch</p><h2>Interested in sport as an investment?</h2></div>
+      {{ formular('investor', tlacitko='Send', typ='Investor', predmet='ESM – investor enquiry', zprava='What are you interested in', zprava_ph='Sports, type of projects, the scale you have in mind…', firma=True) }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Discretion</dt><dd>Investor details are not public. Only authorised people at ESM can see them.</dd></div>
+      <div><dt>Registration</dt><dd><a href="{{ url('registrace') }}?typ=investor">Create an investor account</a></dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

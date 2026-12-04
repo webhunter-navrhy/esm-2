@@ -1,0 +1,38 @@
+[
+ {
+  "nazev": "Sports equipment",
+  "en": "Equipment"
+ },
+ {
+  "nazev": "Supplements",
+  "en": "Nutrition"
+ },
+ {
+  "nazev": "Clothing manufacturers",
+  "en": "Apparel"
+ },
+ {
+  "nazev": "Physiotherapy",
+  "en": "Physio"
+ },
+ {
+  "nazev": "Medical facilities",
+  "en": "Medical"
+ },
+ {
+  "nazev": "Marketing companies",
+  "en": "Marketing"
+ },
+ {
+  "nazev": "Financial services",
+  "en": "Finance"
+ },
+ {
+  "nazev": "Technology companies",
+  "en": "Technology"
+ },
+ {
+  "nazev": "Media partners",
+  "en": "Media"
+ }
+]

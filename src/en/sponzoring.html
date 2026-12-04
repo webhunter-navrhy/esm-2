@@ -1,0 +1,133 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava, ik %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Sponsorship – European Sports Management' %}
+{% set popis = 'Long-term support for athletes, clubs and events. Your logo on kit, on the website, across social media, on podcasts and at events. Every partnership has its own terms.' %}
+{% set cesta = 'sponzoring/' %}
+{% set aktivni = 'sponzoring' %}
+{% block obsah %}
+{% call hlava('Back an athlete on the way up', 'Sponsorship on ESM is not a one-off logo. It is a long-term relationship with an athlete, club or event that benefits both sides.', 'Sponsorship', foto='bandaze.jpg', alt='Hands being wrapped before training') %}
+<div class="tlacitka"><a class="btn" href="#poptavka">Enquire about sponsorship</a><a class="btn btn--obrys" href="{{ url('sportovci') }}">Choose an athlete</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="srovnani odhal">
+      <div>
+        <p class="uzke muted">Advertising</p>
+        <h3>A specific placement</h3>
+        <p>You buy a clearly defined spot – a banner, a logo on fight shorts, a mention on a podcast – for a set period at a set price.</p>
+        <a class="btn btn--text" href="{{ url('reklama') }}">Choose an ad →</a>
+      </div>
+      <div class="proti" aria-hidden="true">vs</div>
+      <div class="zvyr">
+        <p class="uzke zlata">Sponsorship</p>
+        <h3>Long-term support</h3>
+        <p>You back an athlete, club or event over the long term. Visibility, joint content, events and a relationship that grows with the athlete.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce prach" id="clenstvi">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Sponsor membership</p><h2>One membership. <span class="zlaty-text">The entire athlete portfolio.</span></h2></div>
+      <p class="muted">Membership opens up access to every athlete on the platform. Choose as many athletes as you like and we will agree the form of partnership with each of them.</p>
+    </div>
+    <div class="balicky">
+      <div class="balicek odhal"><h3>Basic</h3><p class="balicek-cena">35,000&nbsp;CZK<small>for 6 months (illustrative price)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Access to the athlete portfolio</li><li>{{ ik('check') }}Partnerships with selected athletes</li><li>{{ ik('check') }}Reporting at the end of the period</li></ul>
+        <a class="btn btn--obrys" href="#poptavka">Choose Basic</a></div>
+      <div class="balicek balicek--gold odhal"><span class="balicek-stuha">Recommended</span><h3>Professional</h3><p class="balicek-cena">60,000&nbsp;CZK<small>for 12 months (illustrative price)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Unlimited choice of athletes</li><li>{{ ik('check') }}Your own campaigns, photo and video</li><li>{{ ik('check') }}Corporate events and meet-the-athlete sessions</li><li>{{ ik('check') }}Regular reporting</li></ul>
+        <a class="btn" href="#poptavka">Choose Professional</a></div>
+      <div class="balicek odhal"><h3>Elite</h3><p class="balicek-cena">120,000&nbsp;CZK<small>for 12 months (illustrative price)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Everything in Professional</li><li>{{ ik('check') }}Exclusivity in your sector</li><li>{{ ik('check') }}An ambassador for your brand</li><li>{{ ik('check') }}Gala nights and VIP access</li></ul>
+        <a class="btn btn--obrys" href="#poptavka">Choose Elite</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cesta" aria-label="How the partnership works">
+  <div class="wrap cesta-grid">
+    <p class="slogan"><span>You are not just a sponsor.</span><span class="zlaty-text">You are part of their journey.</span></p>
+    <div>
+      <h2 class="kroky-nadpis">How does the partnership work?</h2>
+      <ol class="kroky" role="list">
+        <li>{{ ik('clen') }}<strong>Membership</strong><span>Choose a package and activate your access.</span></li>
+        <li>{{ ik('lupa') }}<strong>Choosing athletes</strong><span>Pick as many athletes as you like.</span></li>
+        <li>{{ ik('ruce') }}<strong>Partnership agreement</strong><span>We set the form, scope and terms.</span></li>
+        <li>{{ ik('rust') }}<strong>Delivery and growth</strong><span>Together we run campaigns and evaluate the results.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">What a sponsor gets</p><h2>Your brand wherever the athlete goes</h2></div>
+      <p class="muted">The scope of visibility depends on the athlete, the sport and the length of the partnership.</p>
+    </div>
+    <div class="typy">
+      <div class="typ odhal"><h3>Logo on kit</h3><p>Fight shorts, gloves, jerseys, training wear. Your brand is visible in every match and every photo.</p></div>
+      <div class="typ odhal"><h3>Logo on the website</h3><p>On the athlete’s profile, in the partners section and on the events they take part in.</p></div>
+      <div class="typ odhal"><h3>Social media</h3><p>Mentions, posts and short videos on the athlete’s and ESM’s profiles.</p></div>
+      <div class="typ odhal"><h3>Podcasts</h3><p>A mention in an episode, a logo in the video or a partnership across a whole series.</p></div>
+      <div class="typ odhal"><h3>Events</h3><p>Banners, branded areas and presentations at matches, tournaments and gala nights.</p></div>
+      <div class="typ odhal"><h3>Campaigns</h3><p>Joint marketing campaigns with the athlete as the face of your brand.</p></div>
+      <div class="typ odhal"><h3>Bespoke partnerships</h3><p>Anything else you agree with the athlete. ESM puts it in writing and makes sure it happens.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Partnership tiers</p><h2>From a single match to a full season</h2></div>
+      <p class="muted">Every sponsorship has its own terms. The tiers are a starting point for the conversation, not a price list.</p>
+    </div>
+    <div class="urovne">
+      {% for u in data.sponzoring %}
+      <div class="uroven odhal">
+        <h3>{{ u.nazev }}</h3>
+        <p>{{ u.text }}</p>
+        <ul role="list">{% for r in u.rozsah %}<li>{{ r }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva dva--foto">
+    <div class="foto-sikma odhal">{{ img('rukavice-rada.jpg', 'A row of boxing gloves hanging in a gym', sizes='(max-width: 900px) 100vw, 45vw') }}</div>
+    <div class="blok odhal">
+      <p class="nadpis-maly">How it works</p>
+      <h2 class="h2">From enquiry to contract</h2>
+      <ol class="postup" role="list" style="grid-template-columns:1fr">
+        <li><span>Choose an athlete, club or event – or tell us who you are looking for.</span></li>
+        <li><span>ESM prepares a partnership proposal and terms.</span></li>
+        <li><span>We agree the scope, duration and price with all parties.</span></li>
+        <li><span>You will find the contract and invoices in your company account.</span></li>
+        <li class="dulezite"><span>ESM monitors delivery and lets you know before the partnership ends.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sekce" id="poptavka">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="sekce-hlava" style="margin-bottom:1.6rem"><p class="nadpis-maly">Enquiry</p><h2>Who would you like to back?</h2></div>
+      {{ formular('sponzor', tlacitko='Send enquiry', typ='Sponsorship', predmet='ESM – sponsorship enquiry', zprava='Who or what would you like to support', zprava_ph='Sport, a specific athlete, club or event, the scope you have in mind…', firma=True) }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Terms</dt><dd>Every partnership has its own contract and terms.</dd></div>
+      <div><dt>We will be in touch</dt><dd>Your enquiry goes to the person at ESM who looks after sponsorship.</dd></div>
+      <div><dt>Prefer just advertising?</dt><dd><a href="{{ url('reklama') }}">Choose an ad placement</a></dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

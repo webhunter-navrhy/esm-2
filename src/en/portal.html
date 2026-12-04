@@ -1,0 +1,205 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'Sample portal – European Sports Management' %}
+{% set popis = 'What athlete, company, organisation and investor accounts look like on the ESM platform, and what the admin includes. A preview with illustrative data.' %}
+{% set cesta = 'portal/' %}
+{% set aktivni = 'portal' %}
+{% macro menu(nadpis, polozky, odznak={}) %}
+<div class="portal-menu" aria-hidden="true">
+  <p class="uzke">{{ nadpis }}</p>
+  {% for p in polozky %}<span class="pol{% if loop.first %} akt{% endif %}">{{ p }}{% if odznak.get(p) %}<em>{{ odznak[p] }}</em>{% endif %}</span>{% endfor %}
+</div>
+{% endmacro %}
+{% block obsah %}
+{% call hlava('What you see after logging in', 'Each account type has its own workspace. Here is a preview of all five – athlete, company, organisation, investor and the ESM admin. The data is illustrative.', 'Sample portal') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}">Create an account</a><a class="btn btn--obrys" href="#faze">How we will build the platform</a></div>
+{% endcall %}
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap">
+    <div class="role-taby portal-taby" data-taby data-param="ucet" role="tablist" aria-label="Account type">
+      {% for t in [('sportovec','Athlete'),('firma','Company and sponsor'),('organizace','Organisation'),('investor','Investor'),('admin','ESM admin')] %}
+      <button type="button" role="tab" id="u-{{ t[0] }}" data-hodnota="{{ t[0] }}" aria-controls="up-{{ t[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span>{{ t[1] }}</span></button>
+      {% endfor %}
+    </div>
+
+    {# ---------- ATHLETE ---------- #}
+    <div class="portal" id="up-sportovec" role="tabpanel" aria-labelledby="u-sportovec">
+      {{ menu('Athlete account', ['Overview','Profile','Training diary','Reports','Health information','Goals','Sponsors','Documents','Notifications'], {'Reports': 1, 'Notifications': 2}) }}
+      <div class="portal-telo">
+        <div class="upozorneni upozorneni--chyba"><strong>This week’s report is missing.</strong> Please complete it by 8 pm on Sunday. Without your report, ESM cannot tell whether you need anything.</div>
+        <div class="dlazdice">
+          <div><span class="uzke">Training sessions this week</span><strong>4 of 5</strong></div>
+          <div><span class="uzke">Current status</span><strong>Fit to train</strong></div>
+          <div><span class="uzke">Next competition</span><strong>in 23 days</strong></div>
+          <div><span class="uzke">Active sponsors</span><strong>2</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Weekly report for ESM</h2>
+          <form class="report" onsubmit="return false">
+            {% for o in data.report %}
+            <div class="report-ot">
+              <span>{{ loop.index }}</span>
+              <span>{{ o }}</span>
+              <div class="ano-ne" role="radiogroup" aria-label="{{ o }}">
+                <label class="chip"><input type="radio" name="r{{ loop.index }}" value="ano"> Yes</label>
+                <label class="chip"><input type="radio" name="r{{ loop.index }}" value="ne"> No</label>
+              </div>
+            </div>
+            {% endfor %}
+            <div class="report-dalsi">
+              <label class="pole">Comment <textarea rows="3" placeholder="What should ESM know?"></textarea></label>
+              <label class="pole">Document or photo <input type="file"></label>
+            </div>
+          </form>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Training diary</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Day</th><th>Session type</th><th>Duration</th><th>Performance</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Mon</td><td>Sparring</td><td>90 min</td><td>8 / 10</td><td>6 rounds, good conditioning</td></tr>
+                <tr><td>Tue</td><td>Strength training</td><td>60 min</td><td>7 / 10</td><td>squat, deadlift</td></tr>
+                <tr><td>Thu</td><td>Technique – stance</td><td>75 min</td><td>8 / 10</td><td>work with coach</td></tr>
+                <tr><td>Sat</td><td>Recovery</td><td>45 min</td><td>–</td><td>physiotherapy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="pozn-navrh">Health information and the diary are visible only to the athlete and to the ESM staff the athlete authorises. They never appear on the public profile.</p>
+      </div>
+    </div>
+
+    {# ---------- COMPANY ---------- #}
+    <div class="portal" id="up-firma" role="tabpanel" aria-labelledby="u-firma" hidden>
+      {{ menu('Company account', ['Overview','Company profile','Orders','Advertising campaigns','Advertising spaces','Sponsorships','Invoices','Payments','Messages'], {'Invoices': 1}) }}
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Live campaigns</span><strong>2</strong></div>
+          <div><span class="uzke">Orders</span><strong>3</strong></div>
+          <div><span class="uzke">Athletes supported</span><strong>1</strong></div>
+          <div><span class="uzke">Awaiting payment</span><strong>1 invoice</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Orders and campaigns</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Order</th><th>Advertising</th><th>Period</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>OBJ-0012</td><td>Standard advertising on the ESM website</td><td>1 year</td><td>live</td></tr>
+                <tr><td>OBJ-0015</td><td>Logo on an athlete’s shorts</td><td>season</td><td>awaiting production</td></tr>
+                <tr><td>OBJ-0018</td><td>Podcast episode partner</td><td>1 episode</td><td>pending ESM approval</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dva" style="gap:1.5rem">
+          <div><h2 class="portal-nadpis">Invoices</h2><p class="muted">Invoices and payment confirmations to download as PDFs. Pay online by card or by bank transfer.</p></div>
+          <div><h2 class="portal-nadpis">Messages</h2><p class="muted">Messages with ESM about each order, plus all materials (logo, copy, dates) in one place.</p></div>
+        </div>
+      </div>
+    </div>
+
+    {# ---------- ORGANISATION ---------- #}
+    <div class="portal" id="up-organizace" role="tabpanel" aria-labelledby="u-organizace" hidden>
+      {{ menu('Organisation account', ['Overview','Organisation profile','Athletes','Events and competitions','Advertising offers','Sponsorship offers','Contacts']) }}
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Athletes on profile</span><strong>14</strong></div>
+          <div><span class="uzke">Upcoming events</span><strong>2</strong></div>
+          <div><span class="uzke">Spaces on offer</span><strong>6</strong></div>
+          <div><span class="uzke">Company enquiries</span><strong>1 new</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Events and competitions</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Event</th><th>Date</th><th>Advertising spaces</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Spring fight night</td><td>to be set by the organisation</td><td>ring, banner, changing room</td><td>2 spaces available</td></tr>
+                <tr><td>Junior tournament</td><td>to be set by the organisation</td><td>shirts, perimeter boards</td><td>all available</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# ---------- INVESTOR ---------- #}
+    <div class="portal" id="up-investor" role="tabpanel" aria-labelledby="u-investor" hidden>
+      {{ menu('Investor account', ['Overview','Profile','Investment preferences','Projects','Selected athletes','Access requests','Messages'], {'Access requests': 1}) }}
+      <div class="portal-telo">
+        <div class="upozorneni">Your request for access to the <strong>Combat Sports Academy</strong> project is awaiting ESM approval and the organisation’s consent.</div>
+        <div>
+          <h2 class="portal-nadpis">Projects matching your preferences</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Project</th><th>Sport</th><th>Opportunity type</th><th>Access</th></tr></thead>
+              <tbody>
+                <tr><td>Combat Sports Academy</td><td>MMA, boxing</td><td>organisation growth</td><td>on request</td></tr>
+                <tr><td>Junior ice hockey team</td><td>ice hockey</td><td>long-term support</td><td>public summary</td></tr>
+                <tr><td>Athletics talent</td><td>athletics</td><td>athlete support</td><td>on request</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="pozn-navrh">Non-public profiles and documents become visible to an investor only after ESM approval and with the consent of the athlete or organisation.</p>
+      </div>
+    </div>
+
+    {# ---------- ADMIN ---------- #}
+    <div class="portal" id="up-admin" role="tabpanel" aria-labelledby="u-admin" hidden>
+      {{ menu('ESM admin', ['Overview','Approvals','Sales','Athletes','Content','Settings'], {'Approvals': 4}) }}
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Awaiting approval</span><strong>4 profiles</strong></div>
+          <div><span class="uzke">Missing reports</span><strong>3 athletes</strong></div>
+          <div><span class="uzke">New enquiries</span><strong>5</strong></div>
+          <div><span class="uzke">Unpaid invoices</span><strong>2</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Admin modules</h2>
+          <ol class="moduly" role="list">
+            {% for m in ['Athletes','Sports organisations','Companies','Sponsors','Investors','Partners','Advertising offers','Advertising spaces','Advertising campaigns','Sponsorship contracts','Orders','Payments','Invoices','Membership accounts','Media and podcasts','Shop','Contact enquiries','Documents','Athlete reports','Statistics','User permissions','Language versions','Website settings'] %}<li>{{ m }}</li>{% endfor %}
+          </ol>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Activity log</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead>
+              <tbody>
+                <tr><td>today 9:12</td><td>ESM administrator</td><td>approved an athlete profile (boxing, junior)</td></tr>
+                <tr><td>today 8:40</td><td>system</td><td>alert: weekly report missing – 3 athletes</td></tr>
+                <tr><td>yesterday 17:05</td><td>company</td><td>order OBJ-0018, podcast episode partner</td></tr>
+                <tr><td>yesterday 11:30</td><td>investor</td><td>project access request</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pozn-navrh" style="margin-top:1.5rem">A preview with illustrative data. We will build the real portal – with login, permissions and a database – in the phases below.</p>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha" id="faze">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Development roadmap</p><h2>Five platform phases</h2></div>
+      <p class="muted">The platform is large. We are building it in stages so that each phase works on its own and ESM can start selling as early as possible.</p>
+    </div>
+    <ol class="faze" role="list">
+      {% for f in [
+        ('Platform foundations', ['home and about us','athletes and organisations','sign-up and login','core admin']),
+        ('Commercial features', ['advertising platform and price list','orders and payments','sponsorship','company account']),
+        ('Investors and partners', ['investor and partner sections','non-public profiles','access requests']),
+        ('Athlete management', ['internal athlete accounts','diaries and reports','health records','documents and contracts']),
+        ('Media and shop', ['podcasts and media','shop','analytics','automation'])] %}
+      <li class="odhal"><span class="c">{{ loop.index }}</span><strong>{{ f[0] }}</strong><ul role="list">{% for x in f[1] %}<li>{{ x }}</li>{% endfor %}</ul></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

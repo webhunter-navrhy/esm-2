@@ -1,0 +1,9 @@
+{% extends "_base.html" %}
+{% set titulek = 'Page not found – ' ~ site.nazev %}
+{% set noindex = true %}
+{% block obsah %}
+<section class="sekce"><div class="wrap">
+  <h1>We couldn’t find this page</h1>
+  <p>The address may have moved. <a href="{{ url('') }}">Back to the homepage</a>.</p>
+</div></section>
+{% endblock %}
