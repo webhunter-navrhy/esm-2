@@ -180,7 +180,8 @@ h3 { font-size: var(--step-1); font-weight: 600; line-height: 1.25; }
   .logo img { height: 2.8rem; }
   .lista-hlavni .wrap { min-height: 4rem; }
 }
-body.menu-otevreno { overflow: hidden; }
+/* zámek scrollu na html, ne body – overflow na body by z něj udělal scroll kontejner a sticky hlavička by odjela */
+html.menu-otevreno { overflow: hidden; }
 
 /* ---------- sekce ---------- */
 .sekce { padding-block: var(--sekce); position: relative; }
@@ -868,6 +869,8 @@ h1 { font-size: clamp(2.2rem, 1.2rem + 3.3vw, 4.2rem); }
 .hlavicka .btn--portal .ik { width: 1.15rem; height: 1.15rem; stroke-width: 1.6; }
 @media (max-width: 1439px) { .btn--portal .dlouhe { display: none; } .menu a { font-size: .9rem; } }
 @media (max-width: 1279px) {
+  /* backdrop-filter dělá z hlavičky containing block pro fixed menu → menu by se ořízlo na výšku hlavičky */
+  .hlavicka { backdrop-filter: none; -webkit-backdrop-filter: none; background: #070605; }
   .menu a { font-size: 1.3rem; font-style: normal; font-weight: 600; font-stretch: 104%; text-transform: none; padding: .75rem 0; }
   .menu a[aria-current] { color: #f2cf6b; }
   .jazyk-vyber { margin-left: auto; }

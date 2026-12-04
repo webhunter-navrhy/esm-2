@@ -21,7 +21,7 @@ function kc(n) { return EN ? n.toLocaleString('en-GB') + ' CZK' : n.toLocaleStr
     burger.setAttribute('aria-expanded', otevrit ? 'true' : 'false');
     burger.setAttribute('aria-label', otevrit ? t('Zavřít menu', 'Close menu') : t('Otevřít menu', 'Open menu'));
     menu.classList.toggle('otevreno', otevrit);
-    document.body.classList.toggle('menu-otevreno', otevrit);
+    document.body.classList.toggle('menu-otevreno', otevrit); document.documentElement.classList.toggle('menu-otevreno', otevrit);
   }
   burger.addEventListener('click', function () { nastav(burger.getAttribute('aria-expanded') !== 'true'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('otevreno')) { nastav(false); burger.focus(); } });
