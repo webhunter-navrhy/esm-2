@@ -921,6 +921,10 @@ h1 { font-size: clamp(2.2rem, 1.2rem + 3.3vw, 4.2rem); }
 .panel:nth-child(1) { height: 74%; }
 .panel:nth-child(3) { height: 92%; z-index: 1; }
 .panel:nth-child(4) { height: 78%; }
+.panel:nth-child(1) img { object-position: 24% 35%; }
+.panel:nth-child(2) img { object-position: 58% 30%; }
+.panel:nth-child(3) img { object-position: 45% 60%; }
+.panel:nth-child(4) img { object-position: 48% 30%; }
 .panel-stitek { position: absolute; z-index: 3; left: 22%; bottom: 1.1rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #f2cf6b; font-weight: 600; }
 
 /* pás ikon */
