@@ -1,0 +1,374 @@
+[
+ {
+  "id": "web",
+  "pismeno": "A",
+  "nazev": "Web ESM",
+  "en": "Website",
+  "vizual": "web",
+  "text": "Logo, bannery a prezentace firmy přímo na platformě – na úvodní stránce, v kategoriích sportů i v profilech sportovců.",
+  "pozice": [
+   {
+    "id": "zaklad",
+    "nazev": "Základní reklama ESM",
+    "popis": "vstupní produkt s pevným rozsahem plnění",
+    "cena": 9990,
+    "jednotka": "rok",
+    "stav": "volne",
+    "ilustracni": false,
+    "hot": "partneri"
+   },
+   {
+    "id": "logo-partneri",
+    "nazev": "Logo v partnerské sekci",
+    "popis": "trvalé místo mezi partnery ESM",
+    "cena": 12900,
+    "jednotka": "rok",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "partneri"
+   },
+   {
+    "id": "banner",
+    "nazev": "Reklamní banner",
+    "popis": "banner mezi sekcemi webu",
+    "cena": 24000,
+    "jednotka": "rok",
+    "stav": "posledni",
+    "zbyva": 2,
+    "ilustracni": true,
+    "hot": "banner"
+   },
+   {
+    "id": "uvod",
+    "nazev": "Prostor na úvodní stránce",
+    "popis": "nejviditelnější místo platformy",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true,
+    "hot": "uvod"
+   },
+   {
+    "id": "kategorie",
+    "nazev": "Logo v kategorii sportu",
+    "popis": "např. partner kategorie MMA",
+    "cena": 14900,
+    "jednotka": "rok",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "kategorie"
+   },
+   {
+    "id": "profil",
+    "nazev": "Reklama v profilu sportovce",
+    "popis": "u konkrétního sportovce",
+    "cena": 6500,
+    "jednotka": "rok",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "profil"
+   },
+   {
+    "id": "media-sekce",
+    "nazev": "Reklama v mediální sekci",
+    "popis": "u článků, rozhovorů a galerií",
+    "cena": 12000,
+    "jednotka": "rok",
+    "stav": "obsazeno",
+    "do": "06/2027",
+    "ilustracni": true,
+    "hot": "media"
+   },
+   {
+    "id": "prezentace",
+    "nazev": "Prezentace firmy",
+    "popis": "vlastní stránka firmy na ESM",
+    "cena": 19900,
+    "jednotka": "rok",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "prezentace"
+   }
+  ]
+ },
+ {
+  "id": "site",
+  "pismeno": "B",
+  "nazev": "Sociální sítě",
+  "en": "Social media",
+  "vizual": "telefon",
+  "text": "Příspěvky, zmínky a krátká videa na kanálech ESM a sportovců. Společné kampaně připravíme na míru.",
+  "pozice": [
+   {
+    "id": "prispevek",
+    "nazev": "Příspěvek",
+    "popis": "sponzorovaný příspěvek na profilu ESM",
+    "cena": 5000,
+    "jednotka": "příspěvek",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "prispevek"
+   },
+   {
+    "id": "zminka",
+    "nazev": "Reklamní zmínka",
+    "popis": "označení značky ve stories",
+    "cena": 2500,
+    "jednotka": "zmínka",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "story"
+   },
+   {
+    "id": "video",
+    "nazev": "Krátké video",
+    "popis": "reel se sportovcem a vaší značkou",
+    "cena": 9000,
+    "jednotka": "video",
+    "stav": "posledni",
+    "zbyva": 3,
+    "ilustracni": true,
+    "hot": "reel"
+   },
+   {
+    "id": "propagace",
+    "nazev": "Propagace značky",
+    "popis": "měsíční série obsahu",
+    "cena": 15000,
+    "jednotka": "měsíc",
+    "stav": "volne",
+    "ilustracni": true,
+    "hot": "profilovka"
+   },
+   {
+    "id": "kampan",
+    "nazev": "Společná marketingová kampaň",
+    "popis": "koncept, natáčení, sportovci",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true,
+    "hot": "reel"
+   }
+  ]
+ },
+ {
+  "id": "podcasty",
+  "pismeno": "C",
+  "nazev": "Podcasty",
+  "en": "Podcasts",
+  "vizual": "podcast.jpg",
+  "alt": "Moderátor ve studiu u mikrofonu",
+  "text": "Zmínka, logo ve videu nebo celý pořad pod vaší značkou. Rozhovory se sportovci a podnikateli.",
+  "pozice": [
+   {
+    "id": "pod-zminka",
+    "nazev": "Zmínka partnera",
+    "popis": "na začátku a konci dílu",
+    "cena": 3000,
+    "jednotka": "díl",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 56,
+    "y": 38
+   },
+   {
+    "id": "pod-logo",
+    "nazev": "Logo ve videu",
+    "popis": "po celou dobu dílu",
+    "cena": 6000,
+    "jednotka": "díl",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 9,
+    "y": 12
+   },
+   {
+    "id": "pod-spot",
+    "nazev": "Reklamní spot",
+    "popis": "30–60 s uprostřed dílu",
+    "cena": 8000,
+    "jednotka": "díl",
+    "stav": "posledni",
+    "zbyva": 1,
+    "ilustracni": true,
+    "x": 88,
+    "y": 70
+   },
+   {
+    "id": "pod-produkt",
+    "nazev": "Produktové umístění",
+    "popis": "váš produkt na stole i v záběru",
+    "cena": 7500,
+    "jednotka": "díl",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 38,
+    "y": 56
+   },
+   {
+    "id": "pod-partner",
+    "nazev": "Partner pořadu",
+    "popis": "celá řada pod vaší značkou",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true
+   }
+  ]
+ },
+ {
+  "id": "vybaveni",
+  "pismeno": "D",
+  "nazev": "Sportovní vybavení",
+  "en": "Sports equipment",
+  "vizual": "ring.jpg",
+  "alt": "Profesionální zápas v ringu pod reflektory",
+  "text": "Logo na rukavicích, trenýrkách, dresech a soupravách sportovců. Cena podle sportovce, velikosti loga a sezóny.",
+  "pozice": [
+   {
+    "id": "rukavice",
+    "nazev": "MMA a boxerské rukavice",
+    "popis": "logo na manžetě",
+    "cena": 40000,
+    "jednotka": "sezóna",
+    "stav": "posledni",
+    "zbyva": 2,
+    "ilustracni": true,
+    "x": 44,
+    "y": 41
+   },
+   {
+    "id": "trenyrky",
+    "nazev": "Zápasové trenýrky",
+    "popis": "přední nebo boční panel",
+    "cena": 60000,
+    "jednotka": "sezóna",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 41,
+    "y": 79
+   },
+   {
+    "id": "chranice",
+    "nazev": "Chrániče holení",
+    "popis": "obě nohy",
+    "cena": 25000,
+    "jednotka": "sezóna",
+    "stav": "volne",
+    "ilustracni": true
+   },
+   {
+    "id": "tricko",
+    "nazev": "Trička a mikiny",
+    "popis": "nástupové oblečení",
+    "cena": 30000,
+    "jednotka": "sezóna",
+    "stav": "volne",
+    "ilustracni": true
+   },
+   {
+    "id": "dres-fotbal",
+    "nazev": "Fotbalový dres",
+    "popis": "logo na hrudi",
+    "cena": 200000,
+    "jednotka": "sezóna",
+    "stav": "obsazeno",
+    "do": "05/2027",
+    "ilustracni": true
+   },
+   {
+    "id": "dres-hokej",
+    "nazev": "Hokejový dres",
+    "popis": "hruď, rukáv nebo helma",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true
+   },
+   {
+    "id": "souprava",
+    "nazev": "Sportovní souprava",
+    "popis": "tým nebo sportovec",
+    "cena": 35000,
+    "jednotka": "sezóna",
+    "stav": "volne",
+    "ilustracni": true
+   }
+  ]
+ },
+ {
+  "id": "akce",
+  "pismeno": "E",
+  "nazev": "Sportovní akce",
+  "en": "Events",
+  "vizual": "arena.jpg",
+  "alt": "Plná hala při večerním zápase",
+  "text": "Bannery, reklamní stěny a prezentace na galavečerech, turnajích a zápasech.",
+  "pozice": [
+   {
+    "id": "akce-banner",
+    "nazev": "Reklamní banner v hale",
+    "popis": "po celou akci",
+    "cena": 20000,
+    "jednotka": "akce",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 25,
+    "y": 45
+   },
+   {
+    "id": "akce-stena",
+    "nazev": "Logo na reklamní stěně",
+    "popis": "stěna pro rozhovory a fotky",
+    "cena": 15000,
+    "jednotka": "akce",
+    "stav": "posledni",
+    "zbyva": 2,
+    "ilustracni": true,
+    "x": 80,
+    "y": 50
+   },
+   {
+    "id": "akce-plocha",
+    "nazev": "Reklamní plocha u ringu",
+    "popis": "plachta, mantinel, LED",
+    "cena": null,
+    "jednotka": "",
+    "stav": "dohoda",
+    "ilustracni": true,
+    "x": 52,
+    "y": 66
+   },
+   {
+    "id": "akce-partner",
+    "nazev": "Partner zápasu",
+    "popis": "zmínka, logo, předávání",
+    "cena": 30000,
+    "jednotka": "zápas",
+    "stav": "volne",
+    "ilustracni": true,
+    "x": 50,
+    "y": 33
+   },
+   {
+    "id": "akce-prezentace",
+    "nazev": "Prezentace na akci",
+    "popis": "stánek nebo vzorkování",
+    "cena": 25000,
+    "jednotka": "akce",
+    "stav": "volne",
+    "ilustracni": true
+   },
+   {
+    "id": "akce-vip",
+    "nazev": "VIP vstupenky",
+    "popis": "pro vaše klienty",
+    "cena": 1500,
+    "jednotka": "ks",
+    "stav": "volne",
+    "ilustracni": true
+   }
+  ]
+ }
+]

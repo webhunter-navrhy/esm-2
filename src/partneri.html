@@ -1,0 +1,48 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'Partneři – European Sports Management' %}
+{% set popis = 'Partneři ESM: sportovní vybavení, výživa, fyzioterapie, zdravotní péče, marketing, média, sportovní akce, finance a právní služby.' %}
+{% set cesta = 'partneri/' %}
+{% set aktivni = 'partneri' %}
+{% block obsah %}
+{% call hlava('Partneři, se kterými sport funguje', 'Kolem sportovce je celý tým služeb. Partneři ESM mají na webu vlastní prezentaci, logo a kontakty a sportovci i firmy je najdou na jednom místě.', 'Partneři', foto='magnezium.jpg', alt='Ruce v magneziu před výkonem') %}
+<div class="tlacitka"><a class="btn" href="{{ url('kontakt') }}?typ=partner">Stát se partnerem</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Obory partnerů</p><h2>Hledáme partnery v&nbsp;těchto oborech</h2></div>
+      <p class="muted">Místa jsou zatím volná. První partneři budou mít v&nbsp;každém oboru přednostní postavení.</p>
+    </div>
+    <div class="partneri">
+      {% for p in data.partneri %}
+      <a class="partner-misto odhal" href="{{ url('kontakt') }}?typ=partner"><span class="uzke">{{ p.en }}</span><strong>{{ p.nazev }}</strong><span class="volne">Volné místo pro partnera →</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Prezentace partnera</p>
+      <h2 class="h2">Co partner na ESM dostane</h2>
+      <p>Každý partner má vlastní stránku s&nbsp;představením, logem a&nbsp;kontakty. Sportovci a&nbsp;organizace se na něj obrátí přímo z&nbsp;webu nebo přes ESM.</p>
+      <p class="muted">Partner může mít samostatný typ účtu, nebo firemní účet s&nbsp;partnerským oprávněním.</p>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Vlastní prezentace</li><li>Logo v&nbsp;sekci Partneři</li><li>Kontakty a&nbsp;web</li><li>Nabídka pro sportovce</li><li>Zmínky v&nbsp;médiích ESM</li><li>Přístup k&nbsp;akcím</li>
+    </ul>
+  </div>
+</section>
+
+<section class="vyzva">
+  <div class="vyzva-foto">{{ img('arena.jpg', '', sizes='100vw') }}</div>
+  <div class="wrap">
+    <p class="nadpis-maly">Pro firmy kolem sportu</p>
+    <h2 class="h2">Buďte u&nbsp;sportovců od prvního dne</h2>
+    <div class="tlacitka"><a class="btn" href="{{ url('kontakt') }}?typ=partner">Stát se partnerem</a><a class="btn btn--obrys" href="{{ url('registrace') }}?typ=firma">Registrace firmy</a></div>
+  </div>
+</section>
+{% endblock %}

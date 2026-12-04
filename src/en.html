@@ -1,0 +1,56 @@
+{% extends "_base.html" %}
+{% set jazyk = 'en' %}
+{% set titulek = 'European Sports Management – athletes, advertising and sponsorship on one platform' %}
+{% set popis = 'ESM connects athletes, sports organisations, companies, sponsors and investors. Athlete profiles, advertising on the web, social media, equipment and events.' %}
+{% set cesta = 'en/' %}
+{% set aktivni = 'en' %}
+{% block obsah %}
+<section class="hero">
+  <div class="hero-foto">{{ img('hero-silueta.jpg', 'Silhouette of an athlete against stadium lights', sizes='(max-width: 900px) 100vw, 62vw', eager=True) }}</div>
+  <div class="hero-hrana" aria-hidden="true"></div>
+  <div class="wrap hero-obsah">
+    <p class="nadpis-maly">European Sports Management</p>
+    <h1><span>Sport.</span><span>Athletes.</span><span class="zl">Business.</span></h1>
+    <p class="hero-claim">Connecting Sports, Athletes and Business.</p>
+    <p>One platform where athletes, clubs, promoters, companies, sponsors and investors meet and work together.</p>
+    <div class="tlacitka" style="margin-top:1.5rem"><a class="btn" href="{{ url('kontakt') }}">Work with ESM</a><a class="btn btn--obrys" href="{{ url('sportovci') }}">Browse athletes</a></div>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Who it is for</p><h2>One place for the whole sports business</h2></div>
+      <p class="muted">ESM starts in the Czech Republic. Further European countries are being prepared.</p>
+    </div>
+    <div class="urovne">
+      <div class="uroven odhal"><h3>Athletes</h3><p>A professional profile with results, career and goals. Support from ESM: training diary, health records and weekly reports.</p></div>
+      <div class="uroven odhal"><h3>Sports organisations</h3><p>MMA and boxing promotions, football and hockey clubs, athletics. Present your athletes and events and offer advertising space.</p></div>
+      <div class="uroven odhal"><h3>Companies and sponsors</h3><p>Advertising on the ESM website, athletes’ social media, podcasts, equipment and events. Long-term sponsorship of athletes and clubs.</p></div>
+      <div class="uroven odhal"><h3>Investors and partners</h3><p>Access to selected sports projects. Non-public data only with the athlete’s or organisation’s consent.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva dva--foto">
+    <div class="foto-sikma odhal">{{ img('rukavice.jpg', 'Boxing gloves close up', sizes='(max-width: 900px) 100vw, 45vw') }}</div>
+    <div class="blok odhal">
+      <p class="nadpis-maly">Advertising</p>
+      <h2 class="h2">Where will your logo be?</h2>
+      <p>Website banners, athlete profiles, social media posts, podcast partnerships, shorts and gloves, ring and arena boards. Basic advertising on the ESM website starts at <strong class="zlata">9&nbsp;990&nbsp;CZK per year</strong> (approx. €400).</p>
+      <div class="tlacitka"><a class="btn" href="{{ url('reklama') }}">Advertising options</a><a class="btn btn--text" href="{{ url('sponzoring') }}">Sponsorship</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="vyzva">
+  <div class="vyzva-foto">{{ img('arena.jpg', '', sizes='100vw') }}</div>
+  <div class="wrap">
+    <p class="nadpis-maly">Join the platform</p>
+    <h2 class="h2">Be there from the start</h2>
+    <div class="tlacitka"><a class="btn" href="{{ url('registrace') }}">Sign up</a><a class="btn btn--obrys" href="{{ url('kontakt') }}">Contact us</a></div>
+    <p class="pozn-navrh" style="margin-top:1.5rem">English version of the proposal: home page only. Full translation of all pages follows once the Czech content is approved.</p>
+  </div>
+</section>
+{% endblock %}

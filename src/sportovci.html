@@ -1,0 +1,74 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava, sportovec_karta %}
+{% set titulek = 'Sportovci – European Sports Management' %}
+{% set popis = 'Databáze sportovců ESM: MMA, box, kickbox, muay thai, fotbal, hokej, atletika, fitness a další. Filtr podle sportu, země a úrovně.' %}
+{% set cesta = 'sportovci/' %}
+{% set aktivni = 'sportovci' %}
+{% block obsah %}
+{% call hlava('Sportovci, kteří hledají partnery', 'Profesionálové, amatéři i junioři. Každý má veřejný profil s výsledky, kariérou a dostupnými reklamními příležitostmi.', 'Databáze sportovců', foto='rukavice.jpg', alt='Boxerské rukavice zblízka') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}?typ=sportovec">Registrovat se jako sportovec</a><a class="btn btn--obrys" href="{{ url('sponzoring') }}">Podpořit sportovce</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="filtry" data-pro="#seznam">
+      <div class="filtr-rada" data-klic="sport">
+        <span>Sport</span>
+        <button type="button" class="chip" data-hodnota="vse">Vše</button>
+        {% for s in data.sporty %}<button type="button" class="chip" data-hodnota="{{ s.id }}">{{ s.nazev }}</button>{% endfor %}
+      </div>
+      <div class="filtr-rada" data-klic="zeme">
+        <span>Země</span>
+        <button type="button" class="chip" data-hodnota="vse">Vše</button>
+        <button type="button" class="chip" data-hodnota="CZ">Česko</button>
+        <button type="button" class="chip" data-hodnota="SK">Slovensko</button>
+        <button type="button" class="chip" data-hodnota="PL">Polsko</button>
+        <button type="button" class="chip" data-hodnota="AT">Rakousko</button>
+      </div>
+      <div class="filtr-rada" data-klic="uroven">
+        <span>Úroveň</span>
+        <button type="button" class="chip" data-hodnota="vse">Vše</button>
+        <button type="button" class="chip" data-hodnota="profesionál">Profesionál</button>
+        <button type="button" class="chip" data-hodnota="amatér">Amatér</button>
+        <button type="button" class="chip" data-hodnota="junior">Junior</button>
+      </div>
+      <p class="muted">Zobrazeno sportovců: <strong data-pocet>{{ data.sportovci|length }}</strong></p>
+    </div>
+    <div class="sportovci" id="seznam">
+      {% for s in data.sportovci %}{{ sportovec_karta(s, loop.index) }}{% endfor %}
+    </div>
+    <p class="prazdne" id="seznam-prazdne" hidden>V&nbsp;této kombinaci zatím nikoho nemáme. Zkuste jiný filtr, nebo <a href="{{ url('kontakt') }}?typ=sponzoring">nám napište</a>, koho hledáte.</p>
+    <p class="pozn-navrh" style="margin-top:2rem">Profily v&nbsp;návrhu jsou ukázkové. Jména, výsledky a&nbsp;fotky skutečných sportovců doplníme po jejich souhlasu.</p>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Co je na profilu</p>
+      <h2 class="h2">Veřejný profil sportovce</h2>
+      <p>Firma nebo sponzor vidí na profilu vše, co potřebuje k&nbsp;rozhodnutí. Citlivé údaje (zdraví, smlouvy, tréninkový deník) zůstávají v&nbsp;interním účtu a&nbsp;vidí je jen sportovec a&nbsp;oprávnění lidé z&nbsp;ESM.</p>
+      <div class="tlacitka"><a class="btn btn--obrys" href="{{ url('sportovec') }}">Ukázka profilu</a></div>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Fotografie</li><li>Jméno a&nbsp;příjmení</li><li>Věk</li><li>Země</li><li>Sportovní disciplína</li><li>Sportovní klub</li><li>Sportovní výsledky</li><li>Sportovní kariéra</li><li>Profesionální zkušenosti</li><li>Video prezentace</li><li>Sociální sítě</li><li>Sportovní cíle</li><li>Informace o&nbsp;sponzorech</li><li>Dostupné reklamní příležitosti</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Interní účet sportovce</p><h2>Zázemí, které jinde nedostanete</h2></div>
+      <p class="muted">Po přihlášení má sportovec vlastní prostor. ESM díky němu ví, jak se mu daří, a&nbsp;může pomoct včas.</p>
+    </div>
+    <div class="urovne">
+      <div class="uroven odhal"><h3>Osobní profil</h3><ul role="list"><li>osobní a&nbsp;kontaktní údaje</li><li>sportovní informace</li><li>dokumenty a&nbsp;smlouvy</li></ul></div>
+      <div class="uroven odhal"><h3>Tréninkový deník</h3><ul role="list"><li>jednotky, druh a&nbsp;délka</li><li>výkonnost a&nbsp;poznámky</li><li>tréninkové cíle</li></ul></div>
+      <div class="uroven odhal"><h3>Zdravotní informace</h3><ul role="list"><li>zranění a&nbsp;rehabilitace</li><li>lékařské kontroly</li><li>omezení tréninku, aktuální stav</li></ul></div>
+      <div class="uroven odhal"><h3>Report pro ESM</h3><ul role="list"><li>10 otázek ANO / NE</li><li>komentář, dokument nebo fotka</li><li>upozornění, když report chybí</li></ul></div>
+    </div>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn" href="{{ url('portal') }}">Prohlédnout ukázku portálu</a></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'Média a podcasty – European Sports Management' %}
+{% set popis = 'Podcasty, rozhovory se sportovci a podnikateli, sportovní příběhy, reportáže, aktuality, foto a video. Reklamní prostor v jednotlivých dílech.' %}
+{% set cesta = 'media/' %}
+{% set aktivni = 'media' %}
+{% macro slug(t) %}{{ t|lower|replace(' ', '-') }}{% endmacro %}
+{% block obsah %}
+{% call hlava('Příběhy, rozhovory, zápasy', 'Mediální sekce ESM ukazuje sportovce a partnery v akci. Podcasty a videa se vkládají přímo na web a v jednotlivých dílech lze koupit reklamní prostor.', 'Média a podcasty', foto='mikrofon.jpg', alt='Mikrofon v podcastovém studiu') %}
+<div class="tlacitka"><a class="btn" href="#archiv">Procházet média</a><a class="btn btn--obrys" href="{{ url('reklama') }}">Reklama v podcastu</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap dva dva--foto">
+    <div class="prehravac odhal">
+      <div class="foto-ram">{{ img('podcast.jpg', 'Moderátor podcastu ve studiu', sizes='(max-width: 900px) 100vw, 50vw') }}</div>
+      <div class="prehravac-lista" aria-hidden="true"><span class="hraj">▶</span><span class="cara"><i></i></span><span>00:00 / 52:10</span></div>
+      <p class="prehravac-reklama"><span class="uzke">Partner dílu</span> <strong>Volné místo pro vaši značku</strong></p>
+    </div>
+    <div class="blok odhal">
+      <p class="nadpis-maly">ESM Podcast</p>
+      <h2 class="h2">Sportovci a&nbsp;podnikatelé u&nbsp;jednoho mikrofonu</h2>
+      <p>Pravidelné díly se sportovci, trenéry a&nbsp;firmami, které sport podporují. Video i&nbsp;audio verze na webu, YouTube a&nbsp;podcastových platformách.</p>
+      <ul class="seznam" role="list"><li>zmínka partnera v&nbsp;dílu</li><li>logo ve videu</li><li>reklamní spot</li><li>produkt ve studiu</li><li>partner celé řady</li></ul>
+      <div class="tlacitka"><a class="btn" href="{{ url('kontakt') }}?typ=media">Koupit prostor v&nbsp;podcastu</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha" id="archiv">
+  <div class="wrap">
+    <div class="filtry" data-pro="#media-seznam">
+      <div class="filtr-rada" data-klic="kat">
+        <span>Rubrika</span>
+        <button type="button" class="chip" data-hodnota="vse">Vše</button>
+        {% for k in data.media.kategorie %}<button type="button" class="chip" data-hodnota="{{ slug(k) }}">{{ k }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="media media--archiv" id="media-seznam">
+      {% for m in data.media.polozky %}
+      <article class="media-karta odhal" data-filtrovat data-kat="{{ slug(m.kat) }}">
+        <div class="foto-ram">{{ img(m.foto, m.alt, sizes='(max-width: 720px) 100vw, 33vw') }}</div>
+        <span class="uzke muted">{{ m.typ }} · {{ m.kat }}</span>
+        <h3>{{ m.nazev }}</h3>
+        <p>{{ m.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="prazdne" id="media-seznam-prazdne" hidden>V&nbsp;této rubrice zatím nic není. První obsah přidáme se spuštěním platformy.</p>
+    <p class="pozn-navrh" style="margin-top:2rem">Obsah mediální sekce je v&nbsp;návrhu ukázkový. Skutečné díly, rozhovory a&nbsp;galerie bude ESM přidávat v&nbsp;administraci.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava, ik %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Sponzoring – European Sports Management' %}
+{% set popis = 'Dlouhodobá podpora sportovců, klubů a akcí. Logo na vybavení, na webu, v sítích, podcastech i na akcích. Každá spolupráce má vlastní podmínky.' %}
+{% set cesta = 'sponzoring/' %}
+{% set aktivni = 'sponzoring' %}
+{% block obsah %}
+{% call hlava('Podpořte sportovce, který jde nahoru', 'Sponzoring na ESM není jednorázové logo. Je to dlouhodobý vztah se sportovcem, klubem nebo akcí, ze kterého má užitek obě strany.', 'Sponzoring', foto='bandaze.jpg', alt='Bandážování rukou před tréninkem') %}
+<div class="tlacitka"><a class="btn" href="#poptavka">Poptat sponzoring</a><a class="btn btn--obrys" href="{{ url('sportovci') }}">Vybrat sportovce</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="srovnani odhal">
+      <div>
+        <p class="uzke muted">Reklama</p>
+        <h3>Konkrétní prostor</h3>
+        <p>Kupujete přesně dané místo – banner, logo na trenýrkách, zmínku v&nbsp;podcastu – na danou dobu a&nbsp;za danou cenu.</p>
+        <a class="btn btn--text" href="{{ url('reklama') }}">Vybrat reklamu →</a>
+      </div>
+      <div class="proti" aria-hidden="true">vs</div>
+      <div class="zvyr">
+        <p class="uzke zlata">Sponzoring</p>
+        <h3>Dlouhodobá podpora</h3>
+        <p>Podporujete sportovce, klub nebo akci dlouhodobě. Viditelnost, společný obsah, akce a&nbsp;vztah, který roste se sportovcem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce prach" id="clenstvi">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Sponzorské členství</p><h2>Jedno členství. <span class="zlaty-text">Celé portfolio sportovců.</span></h2></div>
+      <p class="muted">Členství otevírá přístup ke všem sportovcům na platformě. Vyberete si libovolný počet sportovců a&nbsp;s&nbsp;každým domluvíme formu spolupráce.</p>
+    </div>
+    <div class="balicky">
+      <div class="balicek odhal"><h3>Basic</h3><p class="balicek-cena">35&nbsp;000&nbsp;Kč<small>na 6 měsíců (ilustrační cena)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Přístup k&nbsp;portfoliu sportovců</li><li>{{ ik('check') }}Spolupráce s&nbsp;vybranými sportovci</li><li>{{ ik('check') }}Reporting na konci období</li></ul>
+        <a class="btn btn--obrys" href="#poptavka">Vybrat Basic</a></div>
+      <div class="balicek balicek--gold odhal"><span class="balicek-stuha">Doporučujeme</span><h3>Professional</h3><p class="balicek-cena">60&nbsp;000&nbsp;Kč<small>na 12 měsíců (ilustrační cena)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Neomezený výběr sportovců</li><li>{{ ik('check') }}Vlastní kampaně, foto a&nbsp;video</li><li>{{ ik('check') }}Firemní akce a&nbsp;setkání se sportovci</li><li>{{ ik('check') }}Pravidelný reporting</li></ul>
+        <a class="btn" href="#poptavka">Vybrat Professional</a></div>
+      <div class="balicek odhal"><h3>Elite</h3><p class="balicek-cena">120&nbsp;000&nbsp;Kč<small>na 12 měsíců (ilustrační cena)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Vše z&nbsp;Professional</li><li>{{ ik('check') }}Exkluzivita v&nbsp;oboru</li><li>{{ ik('check') }}Ambasador vaší značky</li><li>{{ ik('check') }}Galavečery a&nbsp;VIP vstupy</li></ul>
+        <a class="btn btn--obrys" href="#poptavka">Vybrat Elite</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cesta" aria-label="Jak spolupráce funguje">
+  <div class="wrap cesta-grid">
+    <p class="slogan"><span>Nejste jen sponzor.</span><span class="zlaty-text">Jste součástí jejich cesty.</span></p>
+    <div>
+      <h2 class="kroky-nadpis">Jak spolupráce funguje?</h2>
+      <ol class="kroky" role="list">
+        <li>{{ ik('clen') }}<strong>Členství</strong><span>Zvolíte si balíček a&nbsp;aktivujete přístup.</span></li>
+        <li>{{ ik('lupa') }}<strong>Výběr sportovců</strong><span>Vyberete si libovolný počet sportovců.</span></li>
+        <li>{{ ik('ruce') }}<strong>Dohoda o&nbsp;spolupráci</strong><span>Stanovíme formu, rozsah a&nbsp;podmínky.</span></li>
+        <li>{{ ik('rust') }}<strong>Realizace a&nbsp;růst</strong><span>Společně realizujeme kampaně a&nbsp;vyhodnocujeme výsledky.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Co sponzor získá</p><h2>Vaše značka všude, kde je sportovec</h2></div>
+      <p class="muted">Rozsah viditelnosti se skládá podle sportovce, sportu a&nbsp;délky spolupráce.</p>
+    </div>
+    <div class="typy">
+      <div class="typ odhal"><h3>Logo na vybavení</h3><p>Trenýrky, rukavice, dresy, tréninkové soupravy. Značka je vidět v&nbsp;každém zápase i&nbsp;na každé fotce.</p></div>
+      <div class="typ odhal"><h3>Logo na webu</h3><p>V&nbsp;profilu sportovce, v&nbsp;partnerské sekci a&nbsp;u&nbsp;akcí, kterých se účastní.</p></div>
+      <div class="typ odhal"><h3>Sociální sítě</h3><p>Zmínky, příspěvky a&nbsp;krátká videa na profilech sportovce i&nbsp;ESM.</p></div>
+      <div class="typ odhal"><h3>Podcasty</h3><p>Zmínka v&nbsp;dílu, logo ve videu nebo partnerství celé řady.</p></div>
+      <div class="typ odhal"><h3>Akce</h3><p>Bannery, plochy a&nbsp;prezentace na zápasech, turnajích a&nbsp;galavečerech.</p></div>
+      <div class="typ odhal"><h3>Kampaně</h3><p>Společné marketingové kampaně se sportovcem jako tváří značky.</p></div>
+      <div class="typ odhal"><h3>Individuální spolupráce</h3><p>Cokoliv dalšího, na čem se se sportovcem dohodnete. ESM to sepíše a&nbsp;ohlídá.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Úrovně spolupráce</p><h2>Od zápasu po celou sezónu</h2></div>
+      <p class="muted">Každá sponzorská spolupráce má vlastní podmínky. Úrovně slouží jako výchozí bod pro rozhovor, ne jako ceník.</p>
+    </div>
+    <div class="urovne">
+      {% for u in data.sponzoring %}
+      <div class="uroven odhal">
+        <h3>{{ u.nazev }}</h3>
+        <p>{{ u.text }}</p>
+        <ul role="list">{% for r in u.rozsah %}<li>{{ r }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva dva--foto">
+    <div class="foto-sikma odhal">{{ img('rukavice-rada.jpg', 'Řada boxerských rukavic zavěšených v tělocvičně', sizes='(max-width: 900px) 100vw, 45vw') }}</div>
+    <div class="blok odhal">
+      <p class="nadpis-maly">Jak to probíhá</p>
+      <h2 class="h2">Od poptávky ke smlouvě</h2>
+      <ol class="postup" role="list" style="grid-template-columns:1fr">
+        <li><span>Vyberete sportovce, klub nebo akci – nebo nám napíšete, koho hledáte.</span></li>
+        <li><span>ESM připraví návrh spolupráce a&nbsp;podmínky.</span></li>
+        <li><span>Domluvíme rozsah, délku a&nbsp;cenu se všemi stranami.</span></li>
+        <li><span>Smlouvu a&nbsp;faktury najdete ve firemním účtu.</span></li>
+        <li class="dulezite"><span>ESM hlídá plnění a&nbsp;upozorní vás před koncem spolupráce.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sekce" id="poptavka">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="sekce-hlava" style="margin-bottom:1.6rem"><p class="nadpis-maly">Poptávka</p><h2>Koho chcete podpořit?</h2></div>
+      {{ formular('sponzor', tlacitko='Poslat poptávku', typ='Sponzoring', predmet='ESM – poptávka sponzoringu', zprava='Koho nebo co chcete podpořit', zprava_ph='Sport, konkrétní sportovec, klub nebo akce, představa o rozsahu…', firma=True) }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Podmínky</dt><dd>Každá spolupráce má vlastní smlouvu a&nbsp;podmínky.</dd></div>
+      <div><dt>Ozveme se</dt><dd>Poptávku dostane člověk z&nbsp;ESM, který má sponzoring na starost.</dd></div>
+      <div><dt>Raději jen reklamu?</dt><dd><a href="{{ url('reklama') }}">Vybrat reklamní pozici</a></dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

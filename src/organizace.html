@@ -1,0 +1,66 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'Sportovní organizace – European Sports Management' %}
+{% set popis = 'Profil pro MMA a boxerské organizace, fotbalové a hokejové kluby, atletické oddíly a další. Sportovci, akce, sponzorské a reklamní možnosti.' %}
+{% set cesta = 'organizace/' %}
+{% set aktivni = 'organizace' %}
+{% block obsah %}
+{% call hlava('Kluby, promotéři a ligy', 'Sportovní organizace má na ESM vlastní profil. Přidává své sportovce, představuje akce a nabízí firmám reklamní plochy i sponzoring.', 'Sportovní organizace', foto='stadion-cerveny.jpg', alt='Tribuny stadionu s červenými sedačkami') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}?typ=organizace">Registrovat organizaci</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava"><p class="nadpis-maly">Pro koho</p><h2>Kategorie organizací</h2></div>
+    <ul class="org-kat" role="list">
+      <li class="odhal"><strong>MMA organizace</strong><span>turnaje, galavečery, týmy</span></li>
+      <li class="odhal"><strong>Boxerské organizace</strong><span>kluby, promotéři, ligy</span></li>
+      <li class="odhal"><strong>Fotbalové kluby</strong><span>A-týmy, akademie, mládež</span></li>
+      <li class="odhal"><strong>Hokejové kluby</strong><span>dospělí i&nbsp;mládežnické týmy</span></li>
+      <li class="odhal"><strong>Atletické organizace</strong><span>oddíly, mítinky, běžecké akce</span></li>
+      <li class="odhal"><strong>Další</strong><span>fitness, kickbox, muay thai a&nbsp;jiné</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Profil organizace</p>
+      <h2 class="h2">Co uvidí firmy a&nbsp;sponzoři</h2>
+      <p>Profil organizace je její vizitka pro byznys. Na jednom místě ukazuje, kdo jste, koho máte, jaké akce pořádáte a&nbsp;co můžete partnerům nabídnout.</p>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Název</li><li>Logo</li><li>Země působení</li><li>Kontaktní údaje</li><li>Web</li><li>Sociální sítě</li><li>Představení</li><li>Sportovní odvětví</li><li>Sportovci</li><li>Akce a&nbsp;soutěže</li><li>Sponzorské možnosti</li><li>Reklamní možnosti</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap dva dva--foto">
+    <div class="foto-sikma odhal">{{ img('fotbal-noc.jpg', 'Fotbalový zápas pod umělým osvětlením', sizes='(max-width: 900px) 100vw, 45vw') }}</div>
+    <div class="blok odhal">
+      <p class="nadpis-maly">Co organizace na ESM dělá</p>
+      <h2 class="h2">Funkce účtu organizace</h2>
+      <ol class="postup" role="list" style="grid-template-columns:1fr">
+        <li><span>Registrace organizace</span></li>
+        <li><span>Správa profilu</span></li>
+        <li><span>Přidávání sportovců</span></li>
+        <li><span>Správa prezentace</span></li>
+        <li><span>Nabídka reklamních ploch</span></li>
+        <li><span>Nabídka sponzorských příležitostí</span></li>
+        <li><span>Komunikace s&nbsp;ESM</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="vyzva">
+  <div class="vyzva-foto">{{ img('stadion.jpg', '', sizes='100vw') }}</div>
+  <div class="wrap">
+    <p class="nadpis-maly">Pro kluby a promotéry</p>
+    <h2 class="h2">Ukažte svůj klub firmám, které hledají sport</h2>
+    <div class="tlacitka"><a class="btn" href="{{ url('registrace') }}?typ=organizace">Registrovat organizaci</a><a class="btn btn--obrys" href="{{ url('kontakt') }}?typ=organizace">Napsat ESM</a></div>
+  </div>
+</section>
+{% endblock %}

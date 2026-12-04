@@ -1,0 +1,59 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'E-shop – European Sports Management' %}
+{% set popis = 'Oficiální e-shop ESM: sportovní oblečení, trička, mikiny, teplákové soupravy, trenýrky, kšiltovky, vybavení, suplementy a doplňky.' %}
+{% set cesta = 'eshop/' %}
+{% set aktivni = 'eshop' %}
+{% macro slug(t) %}{{ t|lower|replace(' ', '-') }}{% endmacro %}
+{% block obsah %}
+{% call hlava('Oblečení a vybavení ESM', 'Oficiální kolekce European Sports Management. Oblečení, ve kterém trénují naši sportovci, vybavení a doplňky.', 'E-shop', foto='mikina.jpg', alt='Černá mikina s kapucí') %}
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="eshop-kosik" aria-live="polite">
+      <span>V&nbsp;košíku: <strong data-s="pocet">0</strong> ks · <strong data-s="suma">0 Kč</strong></span>
+      <span class="eshop-hlaska muted">Košík je zatím prázdný.</span>
+      <button type="button" class="btn btn--obrys">Do pokladny</button>
+    </div>
+    <div class="filtry" data-pro="#produkty">
+      <div class="filtr-rada" data-klic="kat">
+        <span>Kategorie</span>
+        <button type="button" class="chip" data-hodnota="vse">Vše</button>
+        {% for k in data.eshop.kategorie %}<button type="button" class="chip" data-hodnota="{{ slug(k) }}">{{ k }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="produkty" id="produkty">
+      {% for p in data.eshop.produkty %}
+      <article class="produkt odhal" data-filtrovat data-kat="{{ slug(p.kat) }}{% if p.kat in ['Trička','Mikiny','Teplákové soupravy','Trenýrky','Kšiltovky'] %} sportovní-oblečení{% endif %}" data-cena="{{ p.cena }}">
+        <div class="produkt-foto">
+          {% if p.foto %}{{ img(p.foto, p.alt, sizes='(max-width: 520px) 100vw, (max-width: 900px) 50vw, 30vw') }}
+          {% else %}<div class="bez"><img src="{{ asset('img/logo-esm.png') }}" alt="" width="130" height="130" loading="lazy">Fotku produktu doplníme</div>{% endif %}
+        </div>
+        <span class="uzke muted">{{ p.kat }}</span>
+        <h3>{{ p.nazev }}</h3>
+        <span class="cena">{{ '{:,}'.format(p.cena).replace(',', ' ') }} Kč</span>
+        {% if p.velikosti %}<div class="velikosti" role="group" aria-label="Velikost">{% for v in p.velikosti %}<button type="button" class="chip" aria-pressed="false">{{ v }}</button>{% endfor %}</div>{% endif %}
+        <button type="button" class="btn" data-do-kosiku>Do košíku</button>
+        <p class="produkt-hlaska muted" role="status"></p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="prazdne" id="produkty-prazdne" hidden>V&nbsp;této kategorii zatím nic není. Kolekci doplníme před spuštěním e-shopu.</p>
+    <p class="pozn-navrh" style="margin-top:2rem">Produkty a&nbsp;ceny jsou v&nbsp;návrhu ilustrační. Košík je ukázka – nic se neobjednává.</p>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Co e-shop umí</p>
+      <h2 class="h2">Plnohodnotný obchod, ne jen katalog</h2>
+      <p>E-shop běží ve stejné administraci jako zbytek platformy. Objednávky, faktury i&nbsp;sklad má ESM na jednom místě.</p>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Produktové stránky</li><li>Fotografie produktů</li><li>Varianty velikostí</li><li>Skladová evidence</li><li>Košík</li><li>Platební brána</li><li>Objednávky</li><li>Faktury</li><li>Doprava</li><li>Reklamace</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

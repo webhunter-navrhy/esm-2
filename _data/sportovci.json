@@ -1,0 +1,92 @@
+[
+ {
+  "sport": "mma",
+  "sport_text": "MMA",
+  "zeme": "CZ",
+  "zeme_text": "Česko",
+  "uroven": "Profesionál",
+  "foto": "zapasnik-1.jpg",
+  "alt": "Portrét zápasníka v rukavicích",
+  "nabidka": 3
+ },
+ {
+  "sport": "box",
+  "sport_text": "Box",
+  "zeme": "CZ",
+  "zeme_text": "Česko",
+  "uroven": "Profesionál",
+  "foto": "uder.jpg",
+  "alt": "Boxer při úderu",
+  "nabidka": 2
+ },
+ {
+  "sport": "kickbox",
+  "sport_text": "Kickbox",
+  "zeme": "SK",
+  "zeme_text": "Slovensko",
+  "uroven": "Amatér",
+  "foto": "kickbox.jpg",
+  "alt": "Kickboxer v červeném chrániči hlavy",
+  "nabidka": 4
+ },
+ {
+  "sport": "atletika",
+  "sport_text": "Atletika",
+  "zeme": "CZ",
+  "zeme_text": "Česko",
+  "uroven": "Junior",
+  "foto": "atlet.jpg",
+  "alt": "Běžec v betonové hale",
+  "nabidka": 2
+ },
+ {
+  "sport": "hokej",
+  "sport_text": "Hokej",
+  "zeme": "CZ",
+  "zeme_text": "Česko",
+  "uroven": "Junior",
+  "foto": "hokej.jpg",
+  "alt": "Hokejista v helmě",
+  "nabidka": 3
+ },
+ {
+  "sport": "atletika",
+  "sport_text": "Atletika",
+  "zeme": "PL",
+  "zeme_text": "Polsko",
+  "uroven": "Profesionál",
+  "foto": "bloky.jpg",
+  "alt": "Sprinter ve startovních blocích",
+  "nabidka": 1
+ },
+ {
+  "sport": "fitness",
+  "sport_text": "Fitness",
+  "zeme": "AT",
+  "zeme_text": "Rakousko",
+  "uroven": "Profesionál",
+  "foto": "magnezium.jpg",
+  "alt": "Sportovec v kouři magnézia",
+  "nabidka": 3
+ },
+ {
+  "sport": "fitness",
+  "sport_text": "Fitness",
+  "zeme": "CZ",
+  "zeme_text": "Česko",
+  "uroven": "Amatér",
+  "foto": "fitness-portret.jpg",
+  "alt": "Sportovec při bicepsovém zdvihu",
+  "nabidka": 2
+ },
+ {
+  "sport": "dalsi",
+  "sport_text": "Basketbal",
+  "zeme": "SK",
+  "zeme_text": "Slovensko",
+  "uroven": "Profesionál",
+  "foto": "basket-portret.jpg",
+  "alt": "Basketbalista s míčem",
+  "nabidka": 2
+ }
+]

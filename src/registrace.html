@@ -1,0 +1,32 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Registrace – European Sports Management' %}
+{% set popis = 'Registrace na platformu ESM pro sportovce, firmy a sponzory, sportovní organizace a investory. Každý typ účtu má vlastní prostředí.' %}
+{% set cesta = 'registrace/' %}
+{% set aktivni = 'registrace' %}
+{% block obsah %}
+{{ hlava('Založte si účet', 'Vyberte, kdo jste. Každý typ účtu má vlastní formulář i vlastní prostředí po přihlášení. ESM každou registraci zkontroluje a schválí.', 'Registrace') }}
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap">
+    <div class="reg-typy" data-vyber="#registrace">
+      {% for r in data.registrace %}
+      <button type="button" class="reg-typ" data-hodnota="{{ r.id }}" data-nazev="{{ r.nazev }}" data-info="{{ r.text }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+        {{ img(r.foto, '', sizes='(max-width: 900px) 50vw, 25vw') }}
+        <strong>{{ r.nazev }}</strong><span>{{ r.text }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="kontakt-grid">
+      {{ formular('registrace', tlacitko='Odeslat registraci', typy=data.registrace, zprava='Poznámka', zprava_ph='Cokoli, co bychom měli vědět', info=' ') }}
+      <dl class="kontakt-boky">
+        <div><dt>Co bude dál</dt><dd>ESM registraci zkontroluje a&nbsp;pošle vám přístup do účtu. Veřejné údaje se zobrazí na webu až po schválení.</dd></div>
+        <div><dt>Partneři</dt><dd>Partner (fyzioterapeut, výživa, vybavení…) dostane samostatný typ účtu, případně firemní účet s&nbsp;oprávněním partnera. Napište nám přes <a href="{{ url('kontakt') }}?typ=partner">kontakt</a>.</dd></div>
+        <div><dt>Už máte účet?</dt><dd><a href="{{ url('prihlaseni') }}">Přihlásit se</a></dd></div>
+      </dl>
+    </div>
+    <p class="pozn-navrh" style="margin-top:2rem">V&nbsp;návrhu se registrace neodesílá. Po spuštění vznikne účet čekající na schválení v&nbsp;administraci ESM.</p>
+  </div>
+</section>
+{% endblock %}

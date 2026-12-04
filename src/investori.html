@@ -1,0 +1,79 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Investoři – European Sports Management' %}
+{% set popis = 'Investoři na ESM: vlastní účet, investiční preference, přístup k vybraným sportovcům a projektům. Neveřejné profily jen se souhlasem dotčených.' %}
+{% set cesta = 'investori/' %}
+{% set aktivni = 'investori' %}
+{% block obsah %}
+{% call hlava('Nové příležitosti ve sportu', 'ESM vytváří obchodní a sportovní příležitosti. Investor se zaregistruje, nastaví, co ho zajímá, a získá přístup k vybraným projektům.', 'Investoři', foto='investor.jpg', alt='Podnikatel s hodinkami v zamyšlení') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}?typ=investor">Registrovat se jako investor</a><a class="btn btn--obrys" href="#pristup">Jak funguje přístup</a></div>
+{% endcall %}
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Příležitosti</p><h2>Do čeho můžete vstoupit</h2></div>
+      <p class="muted">Projekty nabízí ESM po prověření. Investor vidí jen to, co odpovídá jeho preferencím a&nbsp;oprávnění.</p>
+    </div>
+    <ul class="prilez" role="list">
+      <li class="odhal">Podpora sportovců</li><li class="odhal">Podpora organizací</li><li class="odhal">Sponzoring</li><li class="odhal">Sportovní projekty</li><li class="odhal">Obchodní spolupráce</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Účet investora</p>
+      <h2 class="h2">Vše na jednom místě</h2>
+      <p>Investor má vlastní účet – osobní, nebo firemní. Nastaví preference a&nbsp;ESM mu nabízí jen projekty, které mu dávají smysl. Celá komunikace a&nbsp;historie poptávek zůstává v&nbsp;účtu.</p>
+      <div class="tlacitka"><a class="btn btn--obrys" href="{{ url('portal') }}?ucet=investor">Ukázka účtu investora</a></div>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Osobní nebo firemní profil</li><li>Kontaktní údaje</li><li>Investiční preference</li><li>Preferovaná sportovní odvětví</li><li>Vybrané projekty</li><li>Historie poptávek</li><li>Komunikace s&nbsp;ESM</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce" id="pristup">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Přístup k informacím</p><h2>Co investor uvidí</h2></div>
+      <p class="muted">Citlivé údaje sportovců a&nbsp;organizací chrání oprávnění. O&nbsp;přístupu rozhoduje ESM a&nbsp;vždy se souhlasem toho, koho se týká.</p>
+    </div>
+    <div class="srovnani odhal">
+      <div>
+        <p class="uzke muted">Hned po registraci</p>
+        <h3>Veřejné profily</h3>
+        <p>Sportovci, organizace a&nbsp;projekty, které jsou na webu veřejně. Výsledky, kariéra, sporty, reklamní a&nbsp;sponzorské možnosti.</p>
+      </div>
+      <div class="proti" aria-hidden="true">→</div>
+      <div class="zvyr">
+        <p class="uzke zlata">Na žádost</p>
+        <h3>Neveřejné profily</h3>
+        <p>Podrobnější informace o&nbsp;vybraných sportovcích a&nbsp;projektech. Investor požádá o&nbsp;přístup, ESM ho povolí podle oprávnění a&nbsp;se souhlasem dotčených.</p>
+      </div>
+    </div>
+    <ol class="postup" role="list" style="margin-top:2.5rem">
+      <li class="odhal"><span>Investor se <strong>zaregistruje</strong> a&nbsp;vyplní preference.</span></li>
+      <li class="odhal"><span>Vybere projekt nebo sportovce a&nbsp;<strong>požádá o&nbsp;přístup</strong>.</span></li>
+      <li class="odhal"><span>ESM žádost posoudí a&nbsp;<strong>vyžádá souhlas</strong> dotčených.</span></li>
+      <li class="odhal dulezite"><span>Po schválení investor vidí <strong>neveřejné údaje</strong> a&nbsp;může jednat.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="sekce-hlava" style="margin-bottom:1.6rem"><p class="nadpis-maly">Spojte se s&nbsp;námi</p><h2>Zajímá vás sport jako investice?</h2></div>
+      {{ formular('investor', tlacitko='Odeslat', typ='Investor', predmet='ESM – zájem investora', zprava='Co vás zajímá', zprava_ph='Sporty, typ projektů, představa o rozsahu…', firma=True) }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Diskrétnost</dt><dd>Údaje investorů nejsou veřejné. Vidí je jen oprávnění lidé z&nbsp;ESM.</dd></div>
+      <div><dt>Registrace</dt><dd><a href="{{ url('registrace') }}?typ=investor">Založit účet investora</a></dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

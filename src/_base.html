@@ -1,0 +1,103 @@
+{%- set en = jazyk|default('cs') == 'en' -%}
+<!doctype html>
+<html lang="{{ 'en' if en else site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulek or site.nazev }}</title>
+<meta name="description" content="{{ popis or site.popis }}">
+{% if site.navrh or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="{{ site.theme_color }}">
+<link rel="canonical" href="{{ site.url }}{{ cesta or '' }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ 'en_GB' if en else 'cs_CZ' }}">
+<meta property="og:title" content="{{ titulek or site.nazev }}">
+<meta property="og:description" content="{{ popis or site.popis }}">
+<meta property="og:url" content="{{ site.url }}{{ cesta or '' }}">
+{% if og_url %}<meta property="og:image" content="{{ og_url }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="preload" href="{{ asset('fonts/archivo.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/archivo-italic.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="{{ asset('img/favicon.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('img/apple-touch-icon.png') }}">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block head %}{% endblock %}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+</head>
+<body>
+{% include '_ikony.svg' %}
+<a class="skip" href="#obsah">{{ 'Skip to content' if en else 'Přeskočit na obsah' }}</a>
+<header class="hlavicka">
+  <div class="lista-hlavni">
+    <div class="wrap">
+      <a href="{{ url('en' if en else '') }}" class="logo"><img src="{{ asset('img/logo-hlavicka.webp') }}" alt="{{ site.nazev }}" width="220" height="80"></a>
+      <nav class="menu" id="menu" aria-label="{{ 'Main' if en else 'Hlavní' }}">
+        {% for n in site.nav %}<a href="{{ url(n.href) }}"{% if n.href == aktivni|default('') and not en %} aria-current="page"{% endif %}>{{ n.en if en else n.text }}</a>
+        {% endfor %}
+        <div class="menu-mobil-extra">
+          <a class="btn" href="{{ url('reklama') }}">Nakoupit reklamu</a>
+          <a class="btn btn--obrys" href="{{ url('registrace') }}">Registrace</a>
+        </div>
+      </nav>
+      <details class="jazyk-vyber">
+        <summary aria-label="{{ 'Language' if en else 'Jazyk' }}"><svg class="ik" aria-hidden="true"><use href="#i-globe"/></svg>{{ 'EN' if en else 'CZ' }}<svg class="ik" aria-hidden="true"><use href="#i-dolu"/></svg></summary>
+        <div>
+          <a href="{{ url('') }}" lang="cs"{% if not en %} aria-current="true"{% endif %}>Čeština</a>
+          <a href="{{ url('en') }}" lang="en"{% if en %} aria-current="true"{% endif %}>English</a>
+        </div>
+      </details>
+      <a class="btn btn--portal" href="{{ url('prihlaseni') }}" aria-label="{{ 'Log in to the portal' if en else 'Přihlásit se do portálu' }}"><svg class="ik" aria-hidden="true"><use href="#i-user"/></svg><span class="kratke">{{ 'Log in' if en else 'Přihlásit se' }}<span class="dlouhe"> {{ 'to the portal' if en else 'do portálu' }}</span></span></a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Otevřít menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="obsah">
+{% block obsah %}{% endblock %}
+</main>
+<footer class="paticka">
+  <div class="wrap">
+    <div class="paticka-horni">
+      <div class="paticka-logo">
+        <img src="{{ asset('img/logo-paticka.webp') }}" alt="{{ site.nazev }}" width="260" height="95" loading="lazy">
+        <p>{{ site.claim }}<br>{{ 'Connecting athletes, sports organisations and business across Europe.' if en else 'Propojujeme sportovce, sportovní organizace a podnikatelský svět.' }}</p>
+      </div>
+      <div>
+        <h2>Platforma</h2>
+        <ul>
+          <li><a href="{{ url('o-nas') }}">O nás</a></li>
+          <li><a href="{{ url('sportovci') }}">Sportovci</a></li>
+          <li><a href="{{ url('organizace') }}">Sportovní organizace</a></li>
+          <li><a href="{{ url('media') }}">Média a podcasty</a></li>
+          <li><a href="{{ url('eshop') }}">E-shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pro firmy</h2>
+        <ul>
+          <li><a href="{{ url('reklama') }}">Reklama a ceník</a></li>
+          <li><a href="{{ url('sponzoring') }}">Sponzoring</a></li>
+          <li><a href="{{ url('investori') }}">Investoři</a></li>
+          <li><a href="{{ url('partneri') }}">Partneři</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Účet</h2>
+        <ul>
+          <li><a href="{{ url('registrace') }}">Registrace</a></li>
+          <li><a href="{{ url('prihlaseni') }}">Přihlášení</a></li>
+          <li><a href="{{ url('portal') }}">Ukázka portálu</a></li>
+          <li><a href="{{ url('kontakt') }}">Kontakt</a></li>
+          <li><a href="{{ url('en') }}">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="paticka-dolni">
+      <span>© 2026 {{ site.nazev }}{% if site.get('ico') %} · IČO {{ site.ico }}{% endif %}</span>
+      <span>Návrh webu – ceny kromě základní reklamy jsou ilustrační</span>
+    </div>
+  </div>
+</footer>
+<script src="{{ asset('js/main.js') }}" defer></script>
+</body>
+</html>

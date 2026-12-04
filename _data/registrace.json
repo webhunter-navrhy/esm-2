@@ -1,0 +1,54 @@
+[
+ {
+  "id": "sportovec",
+  "nazev": "Sportovec",
+  "text": "Vytvoříte si účet a veřejný profil. Uvnitř tréninkový deník, zdravotní karta a pravidelný report pro ESM.",
+  "foto": "zapasnik-1.jpg",
+  "alt": "Portrét zápasníka",
+  "pole": [
+   "Sport",
+   "Země",
+   "Klub",
+   "Úroveň"
+  ]
+ },
+ {
+  "id": "firma",
+  "nazev": "Sponzor / firma",
+  "text": "Reklamní účet: objednávky reklamy, sponzoring, faktury a stav kampaní.",
+  "foto": "investor.jpg",
+  "alt": "Podnikatel s hodinkami",
+  "pole": [
+   "Název firmy",
+   "IČO",
+   "Obor",
+   "Zájem o"
+  ]
+ },
+ {
+  "id": "organizace",
+  "nazev": "Sportovní organizace",
+  "text": "Profil klubu nebo promotéra, vaši sportovci, akce a nabídka reklamních ploch.",
+  "foto": "stadion-cerveny.jpg",
+  "alt": "Stadion s červenými tribunami",
+  "pole": [
+   "Název organizace",
+   "Sport",
+   "Země",
+   "Web"
+  ]
+ },
+ {
+  "id": "investor",
+  "nazev": "Investor",
+  "text": "Investiční preference, vybrané projekty a žádosti o přístup k neveřejným informacím.",
+  "foto": "stadion.jpg",
+  "alt": "Stadion v noci shora",
+  "pole": [
+   "Osoba / firma",
+   "Preferované sporty",
+   "Typ příležitostí",
+   "Země"
+  ]
+ }
+]

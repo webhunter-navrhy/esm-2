@@ -1,0 +1,110 @@
+{# Signature: „Kde bude vaše logo?“ – konfigurátor reklamních pozic s košíkem. Ceny kromě základní reklamy jsou ilustrační. #}
+{% from '_makra.html' import cena %}
+{% macro stav(p) -%}
+<span class="poz-stav">
+  {%- if p.stav == 'volne' %}<span class="stav stav--volne">volné</span>
+  {%- elif p.stav == 'posledni' %}<span class="stav stav--posledni">{{ 'poslední' if p.zbyva == 1 else 'zbývají' }} {{ p.zbyva }} {{ 'místo' if p.zbyva == 1 else 'místa' }}</span>
+  {%- elif p.stav == 'obsazeno' %}<span class="stav stav--obsazeno">obsazeno do {{ p.do }}</span>
+  {%- else %}<span class="stav stav--dohoda">cena dohodou</span>{% endif %}
+  {%- if p.ilustracni %}<span class="stav stav--ilu">ilustrační cena</span>{% endif -%}
+</span>
+{%- endmacro %}
+
+{% macro plocha(k, hot, text, cls='') -%}
+{%- set p = k.pozice|selectattr('hot', 'equalto', hot)|first -%}
+<button type="button" class="plocha {{ cls }}" data-hot="{{ hot }}" data-stav="{{ p.stav }}" aria-label="{{ text }} – {{ p.nazev }}">{{ text }}</button>
+{%- endmacro %}
+
+{% macro konfigurator(id='konfigurator', odkaz=True) -%}
+<div class="konf" id="{{ id }}">
+  <div class="konf-hlavni">
+    <div class="konf-taby" data-taby role="tablist" aria-label="Kategorie reklamy">
+      {% for k in data.reklama %}
+      <button type="button" role="tab" id="tab-{{ k.id }}" aria-controls="konf-{{ k.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"><span class="pismeno">{{ k.pismeno }}</span><span>{{ k.nazev }}</span></button>
+      {% endfor %}
+    </div>
+
+    {% for k in data.reklama %}
+    <div class="konf-panel" id="konf-{{ k.id }}" role="tabpanel" aria-labelledby="tab-{{ k.id }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="vizual">
+        {% if k.vizual == 'web' %}
+        <div class="maketa-web" aria-label="Náhled webu ESM s reklamními plochami">
+          <div class="mw-lista"><i></i><i></i><i></i><span>esm-sport.eu</span></div>
+          <div class="mw-menu"><img src="{{ asset('img/logo-hlavicka.webp') }}" alt="" width="110" height="40"><div><b></b><b></b><b></b><b></b></div></div>
+          <div class="mw-hero">
+            <div class="mw-titul"><b></b><b></b><b></b></div>
+            {{ plocha(k, 'uvod', 'Prostor na úvodní stránce') }}
+          </div>
+          {{ plocha(k, 'banner', 'Reklamní banner') }}
+          <div class="mw-karty">
+            <div class="mw-karta"></div>
+            {{ plocha(k, 'kategorie', 'Partner kategorie') }}
+            <div class="mw-karta"></div>
+            {{ plocha(k, 'profil', 'Logo v profilu') }}
+          </div>
+          <div class="mw-dvoji">
+            {{ plocha(k, 'prezentace', 'Prezentace firmy') }}
+            {{ plocha(k, 'media', 'Mediální sekce') }}
+            <div class="mw-karta"></div>
+          </div>
+          <div class="mw-partneri">{{ plocha(k, 'partneri', 'Partneři ESM – vaše logo') }}</div>
+        </div>
+        {% elif k.vizual == 'telefon' %}
+        <div class="maketa-tel-obal">
+          <div class="maketa-tel" aria-label="Náhled profilu sportovce na sociální síti">
+            <div class="mt-hlava">{{ plocha(k, 'profilovka', 'Značka') }}<span>sportovec_esm</span></div>
+            <div class="mt-stories">{{ plocha(k, 'story', 'Story') }}<i></i><i></i><i></i></div>
+            <div class="mt-post">
+              {{ plocha(k, 'prispevek', 'Příspěvek s vaším produktem') }}
+              {{ plocha(k, 'reel', 'Krátké video') }}
+              <i class="mw-karta"></i>
+            </div>
+            <div class="mt-akce"><span>♡</span><span>◯</span><span>➤</span></div>
+          </div>
+        </div>
+        {% else %}
+        <div class="vizual-foto">
+          {{ img(k.vizual, k.alt, sizes='(max-width: 1180px) 100vw, 40vw') }}
+          {% for p in k.pozice if p.x is defined %}
+          <span class="logo-misto" data-hot="{{ p.id }}" style="left:{{ p.x }}%;top:{{ [p.y + 10, 94]|min }}%">Vaše logo</span>
+          <button type="button" class="hot" data-hot="{{ p.id }}" data-stav="{{ p.stav }}" style="left:{{ p.x }}%;top:{{ p.y }}%" aria-label="{{ p.nazev }}"><span class="hot-stitek">{{ p.nazev }}</span></button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <p class="vizual-popis"><span>Klikněte na místo, kam chcete logo</span><b>{{ k.pismeno }} – {{ k.nazev }}</b></p>
+      </div>
+
+      <div>
+        <p class="konf-text">{{ k.text }}</p>
+        <div class="pozice">
+          {% for p in k.pozice %}
+          {%- set hot = p.hot if p.hot is defined else (p.id if p.x is defined else '') -%}
+          <button type="button" class="poz" data-id="{{ p.id }}" data-nazev="{{ p.nazev }}" data-kat="{{ k.nazev }}" data-cena="{{ p.cena if p.cena else '' }}" data-jednotka="{{ p.jednotka }}"{% if hot %} data-hot="{{ hot }}"{% endif %} aria-pressed="false"{% if p.stav == 'obsazeno' %} disabled{% endif %}>
+            <span class="poz-box" aria-hidden="true"></span>
+            <span class="poz-nazev">{{ p.nazev }}</span>
+            <span class="poz-cena">{% if p.cena %}{{ cena(p) }}<small>za {{ p.jednotka }}</small>{% else %}Dohodou{% endif %}</span>
+            <span class="poz-popis">{{ p.popis }}</span>
+            {{ stav(p) }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <aside class="kosik" aria-label="Vybrané reklamní pozice">
+    <h3>Váš výběr</h3>
+    <p class="kosik-prazdny">Zatím nic. Vyberte místo na obrázku nebo v seznamu.</p>
+    <ul class="kosik-polozky"></ul>
+    <div class="kosik-soucty" hidden>
+      <div><span>Bez DPH</span><span data-s="zaklad">0 Kč</span></div>
+      <div><span>DPH 21 %</span><span data-s="dph">0 Kč</span></div>
+      <div hidden><span>Na poptávku</span><span data-s="poptavky">0</span></div>
+      <div class="celkem"><span>Celkem</span><span data-s="celkem">0 Kč</span></div>
+    </div>
+    {% if odkaz %}<a class="btn" href="{{ url('reklama') }}#objednavka">Pokračovat k objednávce</a>{% else %}<a class="btn" href="#objednavka">Pokračovat k objednávce</a>{% endif %}
+    <p class="kosik-pozn">Výběr si web pamatuje. Kromě základní reklamy za 9&nbsp;990&nbsp;Kč/rok jsou ceny v návrhu ilustrační. Konečnou nabídku potvrdí ESM podle sportu, dosahu a délky spolupráce.</p>
+  </aside>
+</div>
+{%- endmacro %}

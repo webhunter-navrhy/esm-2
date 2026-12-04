@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+{% set titulek = 'Přihlášení – European Sports Management' %}
+{% set popis = 'Přihlášení do účtu ESM pro sportovce, firmy, organizace a investory.' %}
+{% set cesta = 'prihlaseni/' %}
+{% set aktivni = 'prihlaseni' %}
+{% block obsah %}
+<section class="sekce prihlaseni">
+  <div class="wrap prihlaseni-grid">
+    <div class="foto-sikma prihlaseni-foto">{{ img('drep.jpg', 'Sportovec při dřepu s činkou', sizes='(max-width: 900px) 100vw, 45vw', eager=True) }}</div>
+    <div class="blok">
+      <p class="nadpis-maly">Účet ESM</p>
+      <h1 class="h2">Přihlášení</h1>
+      <form class="formular prihlaseni-form" id="prihlaseni" data-demo="1" data-demo-text="Ukázka: v návrhu se nepřihlašuje. Podívejte se na ukázku portálu.">
+        <label class="cela">E-mail <input name="email" type="email" autocomplete="email" required></label>
+        <label class="cela">Heslo <input name="heslo" type="password" autocomplete="current-password" required></label>
+        <label class="cela zatrzitko"><input type="checkbox" name="pamatovat"> Zůstat přihlášen</label>
+        <button class="btn" type="submit">Přihlásit se</button>
+        <p class="formular-stav" role="status" aria-live="polite"></p>
+      </form>
+      <p class="muted">Nemáte účet? <a href="{{ url('registrace') }}">Zaregistrujte se</a>. Zapomenuté heslo obnovíte odkazem v&nbsp;e-mailu.</p>
+      <div class="tlacitka"><a class="btn btn--obrys" href="{{ url('portal') }}">Ukázka portálu bez přihlášení</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

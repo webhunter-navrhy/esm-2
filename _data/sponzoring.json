@@ -1,0 +1,52 @@
+[
+ {
+  "id": "generalni",
+  "nazev": "Generální partner",
+  "text": "Nejvyšší úroveň. Vaše značka stojí vedle jména sportovce, klubu nebo celé akce – výhradně.",
+  "rozsah": [
+   "výhradní postavení v oboru",
+   "logo na hlavní ploše vybavení",
+   "všechny kanály ESM"
+  ]
+ },
+ {
+  "id": "hlavni",
+  "nazev": "Hlavní partner",
+  "text": "Silná viditelnost v sezóně: vybavení, web, sociální sítě i akce.",
+  "rozsah": [
+   "logo na vybavení",
+   "prezentace na webu",
+   "zmínky a společný obsah"
+  ]
+ },
+ {
+  "id": "oficialni",
+  "nazev": "Oficiální partner",
+  "text": "Oficiální označení partnera a stálé místo v komunikaci.",
+  "rozsah": [
+   "titul oficiálního partnera",
+   "logo na webu a akcích",
+   "příspěvky na sítích"
+  ]
+ },
+ {
+  "id": "osobni",
+  "nazev": "Osobní partner",
+  "text": "Podpora jednoho sportovce. Osobní vztah, příběh, společné natáčení.",
+  "rozsah": [
+   "spolupráce se sportovcem",
+   "obsah se sportovcem",
+   "propagace v podcastech"
+  ]
+ },
+ {
+  "id": "produktovy",
+  "nazev": "Produktový partner",
+  "text": "Dodáváte vybavení, suplementy nebo služby. Sportovec je používá a ukazuje.",
+  "rozsah": [
+   "produkt v tréninku i zápase",
+   "recenze a zmínky",
+   "barterová nebo kombinovaná forma"
+  ]
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "mma",
+  "nazev": "MMA",
+  "en": "MMA",
+  "foto": "nastup.jpg",
+  "alt": "Zápasník kráčí k nasvícenému ringu",
+  "text": "Profesionálové i talenty z klecí a turnajů."
+ },
+ {
+  "id": "box",
+  "nazev": "Box",
+  "en": "Boxing",
+  "foto": "uder.jpg",
+  "alt": "Boxer v rukavicích uprostřed úderu",
+  "text": "Boxeři od amatérských lig po profesionální galavečery."
+ },
+ {
+  "id": "kickbox",
+  "nazev": "Kickbox",
+  "en": "Kickboxing",
+  "foto": "kickbox.jpg",
+  "alt": "Dva kickboxeři s chrániči hlavy v zápase",
+  "text": "Kickboxeři s plánem kariéry a sponzorů."
+ },
+ {
+  "id": "muay-thai",
+  "nazev": "Muay Thai",
+  "en": "Muay Thai",
+  "foto": "bandaze.jpg",
+  "alt": "Červené bandáže a chránič zubů",
+  "text": "Thajský box – trenéři, kluby i zápasníci."
+ },
+ {
+  "id": "fotbal",
+  "nazev": "Fotbal",
+  "en": "Football",
+  "foto": "fotbal-noc.jpg",
+  "alt": "Střela na branku při večerním zápase",
+  "text": "Hráči, akademie a kluby od regionu po ligu."
+ },
+ {
+  "id": "hokej",
+  "nazev": "Hokej",
+  "en": "Ice hockey",
+  "foto": "hokej.jpg",
+  "alt": "Hokejista v helmě na ledě",
+  "text": "Hokejisté a kluby, které hledají partnery."
+ },
+ {
+  "id": "atletika",
+  "nazev": "Atletika",
+  "en": "Athletics",
+  "foto": "bloky.jpg",
+  "alt": "Sprinter ve startovních blocích na červené dráze",
+  "text": "Sprint, vytrvalost, technické disciplíny."
+ },
+ {
+  "id": "fitness",
+  "nazev": "Fitness",
+  "en": "Fitness",
+  "foto": "drep.jpg",
+  "alt": "Sportovec zvedá činku v tmavém sále",
+  "text": "Fitness, silové sporty a kondiční trenéři."
+ },
+ {
+  "id": "dalsi",
+  "nazev": "Další sporty",
+  "en": "Other sports",
+  "foto": "kos.jpg",
+  "alt": "Basketbalový koš ve zlatém světle",
+  "text": "Basketbal, tenis, cyklistika a další disciplíny."
+ }
+]

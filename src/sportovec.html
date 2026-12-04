@@ -1,0 +1,56 @@
+{% extends "_base.html" %}
+{% set titulek = 'Ukázkový profil sportovce – European Sports Management' %}
+{% set popis = 'Ukázka veřejného profilu sportovce na platformě ESM: výsledky, kariéra, sociální sítě, sponzoři a dostupné reklamní příležitosti.' %}
+{% set cesta = 'sportovec/' %}
+{% set aktivni = 'sportovci' %}
+{% set s = data.sportovci[0] %}
+{% block obsah %}
+<section class="sekce">
+  <div class="wrap">
+    <p class="nadpis-maly"><a href="{{ url('sportovci') }}">Sportovci</a> / Ukázkový profil</p>
+    <div class="profil" style="margin-top:1.5rem">
+      <div class="profil-foto">
+        <div class="foto-ram">{{ img(s.foto, s.alt, sizes='(max-width: 900px) 100vw, 40vw', eager=True) }}</div>
+        <p class="pozn-navrh" style="margin-top:1rem">Ukázkový profil. Skutečné údaje doplní sportovec po registraci, ESM je před zveřejněním zkontroluje.</p>
+      </div>
+      <div class="blok">
+        <span class="odznak" style="position:static;justify-self:start">Ukázkový profil</span>
+        <h1>{{ s.sport_text }} · {{ s.uroven }}</h1>
+        <p class="lead">Jméno doplníme. Tady bude krátké představení sportovce: kdo je, co ho žene a&nbsp;proč stojí za to ho podpořit.</p>
+        <dl class="udaje">
+          <div><dt>Jméno a příjmení</dt><dd class="doplnime">doplní sportovec</dd></div>
+          <div><dt>Věk</dt><dd class="doplnime">doplní sportovec</dd></div>
+          <div><dt>Země</dt><dd>{{ s.zeme_text }}</dd></div>
+          <div><dt>Sportovní disciplína</dt><dd>{{ s.sport_text }}</dd></div>
+          <div><dt>Sportovní klub</dt><dd class="doplnime">doplní sportovec</dd></div>
+          <div><dt>Úroveň</dt><dd>{{ s.uroven }}</dd></div>
+          <div class="cela"><dt>Sportovní výsledky</dt><dd class="doplnime">seznam zápasů, turnajů a umístění</dd></div>
+          <div class="cela"><dt>Sportovní kariéra</dt><dd class="doplnime">začátky, kluby, trenéři, důležité milníky</dd></div>
+          <div class="cela"><dt>Profesionální zkušenosti</dt><dd class="doplnime">soutěže, reprezentace, spolupráce</dd></div>
+          <div><dt>Video prezentace</dt><dd class="doplnime">vložené video</dd></div>
+          <div><dt>Sociální sítě</dt><dd class="doplnime">Instagram, TikTok, YouTube</dd></div>
+          <div class="cela"><dt>Sportovní cíle</dt><dd class="doplnime">co chce sportovec v příštích sezónách dokázat</dd></div>
+          <div class="cela"><dt>Informace o sponzorech</dt><dd class="doplnime">současní partneři a typ spolupráce</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Dostupné reklamní příležitosti</p><h2>Kde může být vaše logo</h2></div>
+      <p class="muted">Ceny určuje ESM podle popularity sportovce, dosahu a&nbsp;délky spolupráce. U&nbsp;vybavení a&nbsp;dlouhodobého partnerství se cena domlouvá individuálně.</p>
+    </div>
+    <div class="urovne">
+      <div class="uroven odhal"><h3>Vybavení</h3><p>Logo na zápasových trenýrkách, rukavicích, chráničích nebo tričku.</p><ul role="list"><li>trenýrky – volné</li><li>rukavice – volné</li><li>tričko – obsazeno</li></ul></div>
+      <div class="uroven odhal"><h3>Sociální sítě</h3><p>Příspěvky, zmínky a&nbsp;krátká videa na profilech sportovce.</p><ul role="list"><li>příspěvek s&nbsp;produktem</li><li>krátké video</li><li>společná kampaň</li></ul></div>
+      <div class="uroven odhal"><h3>Profil na webu ESM</h3><p>Logo partnera přímo v&nbsp;tomto profilu.</p><ul role="list"><li>logo v&nbsp;profilu sportovce</li></ul></div>
+      <div class="uroven odhal"><h3>Osobní sponzoring</h3><p>Dlouhodobá podpora sportovce se vším, co k&nbsp;ní patří.</p><ul role="list"><li>cena dle dohody</li></ul></div>
+    </div>
+    <p class="pozn-navrh" style="margin-top:1.5rem">Stav pozic (volné / obsazeno) je v&nbsp;návrhu ilustrační.</p>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn" href="{{ url('kontakt') }}?typ=sponzoring">Podpořit tohoto sportovce</a><a class="btn btn--obrys" href="{{ url('reklama') }}">Vybrat reklamu</a></div>
+  </div>
+</section>
+{% endblock %}

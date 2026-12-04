@@ -1,0 +1,31 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Kontakt – European Sports Management' %}
+{% set popis = 'Napište ESM. Vyberte, o co jde – sportovec, organizace, reklama, sponzoring, investice, partnerství nebo média – a zpráva dorazí správnému člověku.' %}
+{% set cesta = 'kontakt/' %}
+{% set aktivni = 'kontakt' %}
+{% block obsah %}
+{{ hlava('Napište nám', 'Vyberte, o co jde. Zpráva podle tématu automaticky dorazí člověku v ESM, který ji má na starosti.', 'Kontakt') }}
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="duvody" data-vyber="#kontakt">
+        {% for d in data.kontakt %}
+        <button type="button" class="duvod" data-hodnota="{{ d.id }}" data-nazev="{{ d.nazev }}" data-info="{{ d.text }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><strong>{{ d.nazev }}</strong><span>{{ d.text }}</span></button>
+        {% endfor %}
+      </div>
+      {{ formular('kontakt', tlacitko='Odeslat zprávu', info=' ') }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Firma</dt><dd>{{ site.nazev }}</dd></div>
+      <div><dt>E-mail</dt><dd class="muted">Doplníme</dd></div>
+      <div><dt>Telefon</dt><dd class="muted">Doplníme</dd></div>
+      <div><dt>Fakturační údaje</dt><dd class="muted">Doplníme po založení společnosti</dd></div>
+      <div><dt>Kde působíme</dt><dd>Česko jako start, další země připravujeme</dd></div>
+      <div><dt>Kam zpráva dorazí</dt><dd>Podle zvoleného tématu ji systém předá správné osobě. Odpověď přijde e-mailem.</dd></div>
+    </dl>
+  </div>
+</section>
+{% endblock %}

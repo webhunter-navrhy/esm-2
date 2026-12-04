@@ -1,0 +1,82 @@
+{
+ "kategorie": [
+  "Sportovní oblečení",
+  "Trička",
+  "Mikiny",
+  "Teplákové soupravy",
+  "Trenýrky",
+  "Kšiltovky",
+  "Sportovní vybavení",
+  "Suplementy",
+  "Doplňky"
+ ],
+ "produkty": [
+  {
+   "id": "mikina",
+   "nazev": "Mikina Premium",
+   "kat": "Mikiny",
+   "cena": 1690,
+   "foto": "mikina.jpg",
+   "alt": "Černá mikina s kapucí",
+   "velikosti": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ]
+  },
+  {
+   "id": "tricko",
+   "nazev": "Tričko Performance",
+   "kat": "Trička",
+   "cena": 890,
+   "foto": null,
+   "velikosti": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "id": "ksiltovka",
+   "nazev": "Kšiltovka Classic",
+   "kat": "Kšiltovky",
+   "cena": 590,
+   "foto": null,
+   "velikosti": [
+    "UNI"
+   ]
+  },
+  {
+   "id": "bunda",
+   "nazev": "Bunda Sport",
+   "kat": "Sportovní oblečení",
+   "cena": 1990,
+   "foto": null,
+   "velikosti": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "id": "shaker",
+   "nazev": "Shaker 700 ml",
+   "kat": "Doplňky",
+   "cena": 390,
+   "foto": null,
+   "velikosti": []
+  },
+  {
+   "id": "taska",
+   "nazev": "Sportovní taška",
+   "kat": "Doplňky",
+   "cena": 1490,
+   "foto": null,
+   "velikosti": []
+  }
+ ]
+}

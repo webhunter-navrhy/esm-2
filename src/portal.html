@@ -1,0 +1,205 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'Ukázka portálu – European Sports Management' %}
+{% set popis = 'Jak vypadá účet sportovce, firmy, organizace a investora na platformě ESM a co obsahuje administrace. Ukázka s ilustračními daty.' %}
+{% set cesta = 'portal/' %}
+{% set aktivni = 'portal' %}
+{% macro menu(nadpis, polozky, odznak={}) %}
+<div class="portal-menu" aria-hidden="true">
+  <p class="uzke">{{ nadpis }}</p>
+  {% for p in polozky %}<span class="pol{% if loop.first %} akt{% endif %}">{{ p }}{% if odznak.get(p) %}<em>{{ odznak[p] }}</em>{% endif %}</span>{% endfor %}
+</div>
+{% endmacro %}
+{% block obsah %}
+{% call hlava('Co uvidíte po přihlášení', 'Každý typ účtu má vlastní prostředí. Tady je ukázka všech pěti – sportovec, firma, organizace, investor a administrace ESM. Data jsou ilustrační.', 'Ukázka portálu') %}
+<div class="tlacitka"><a class="btn" href="{{ url('registrace') }}">Založit účet</a><a class="btn btn--obrys" href="#faze">Jak platformu postavíme</a></div>
+{% endcall %}
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap">
+    <div class="role-taby portal-taby" data-taby data-param="ucet" role="tablist" aria-label="Typ účtu">
+      {% for t in [('sportovec','Sportovec'),('firma','Firma a sponzor'),('organizace','Organizace'),('investor','Investor'),('admin','Administrace ESM')] %}
+      <button type="button" role="tab" id="u-{{ t[0] }}" data-hodnota="{{ t[0] }}" aria-controls="up-{{ t[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span>{{ t[1] }}</span></button>
+      {% endfor %}
+    </div>
+
+    {# ---------- SPORTOVEC ---------- #}
+    <div class="portal" id="up-sportovec" role="tabpanel" aria-labelledby="u-sportovec">
+      {{ menu('Účet sportovce', ['Přehled','Profil','Tréninkový deník','Reporty','Zdravotní informace','Cíle','Sponzoři','Dokumenty','Notifikace'], {'Reporty': 1, 'Notifikace': 2}) }}
+      <div class="portal-telo">
+        <div class="upozorneni upozorneni--chyba"><strong>Report za tento týden chybí.</strong> Vyplňte ho do neděle 20:00. Bez reportu ESM nepozná, jestli něco nepotřebujete.</div>
+        <div class="dlazdice">
+          <div><span class="uzke">Tréninky tento týden</span><strong>4 z 5</strong></div>
+          <div><span class="uzke">Aktuální stav</span><strong>Může trénovat</strong></div>
+          <div><span class="uzke">Nejbližší soutěž</span><strong>za 23 dní</strong></div>
+          <div><span class="uzke">Aktivní sponzoři</span><strong>2</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Týdenní report pro ESM</h2>
+          <form class="report" onsubmit="return false">
+            {% for o in data.report %}
+            <div class="report-ot">
+              <span>{{ loop.index }}</span>
+              <span>{{ o }}</span>
+              <div class="ano-ne" role="radiogroup" aria-label="{{ o }}">
+                <label class="chip"><input type="radio" name="r{{ loop.index }}" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r{{ loop.index }}" value="ne"> Ne</label>
+              </div>
+            </div>
+            {% endfor %}
+            <div class="report-dalsi">
+              <label class="pole">Komentář <textarea rows="3" placeholder="Co by měl ESM vědět?"></textarea></label>
+              <label class="pole">Dokument nebo fotka <input type="file"></label>
+            </div>
+          </form>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Tréninkový deník</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Den</th><th>Druh tréninku</th><th>Délka</th><th>Výkonnost</th><th>Poznámka</th></tr></thead>
+              <tbody>
+                <tr><td>Po</td><td>Sparing</td><td>90 min</td><td>8 / 10</td><td>6 kol, dobrá kondice</td></tr>
+                <tr><td>Út</td><td>Silový trénink</td><td>60 min</td><td>7 / 10</td><td>dřep, mrtvý tah</td></tr>
+                <tr><td>Čt</td><td>Technika – postoj</td><td>75 min</td><td>8 / 10</td><td>práce s trenérem</td></tr>
+                <tr><td>So</td><td>Regenerace</td><td>45 min</td><td>–</td><td>fyzioterapie</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="pozn-navrh">Zdravotní informace a&nbsp;deník vidí jen sportovec a&nbsp;lidé z&nbsp;ESM, kterým to sportovec povolí. Na veřejný profil se nikdy nedostanou.</p>
+      </div>
+    </div>
+
+    {# ---------- FIRMA ---------- #}
+    <div class="portal" id="up-firma" role="tabpanel" aria-labelledby="u-firma" hidden>
+      {{ menu('Účet firmy', ['Přehled','Profil firmy','Objednávky','Reklamní kampaně','Reklamní plochy','Sponzorství','Faktury','Platby','Komunikace'], {'Faktury': 1}) }}
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Běžící kampaně</span><strong>2</strong></div>
+          <div><span class="uzke">Objednávky</span><strong>3</strong></div>
+          <div><span class="uzke">Podporovaní sportovci</span><strong>1</strong></div>
+          <div><span class="uzke">K úhradě</span><strong>1 faktura</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Objednávky a kampaně</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Objednávka</th><th>Reklama</th><th>Období</th><th>Stav</th></tr></thead>
+              <tbody>
+                <tr><td>OBJ-0012</td><td>Základní reklama na webu ESM</td><td>1 rok</td><td>běží</td></tr>
+                <tr><td>OBJ-0015</td><td>Logo na trenýrkách sportovce</td><td>sezóna</td><td>čeká na výrobu</td></tr>
+                <tr><td>OBJ-0018</td><td>Partner dílu podcastu</td><td>1 díl</td><td>ve schválení ESM</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dva" style="gap:1.5rem">
+          <div><h2 class="portal-nadpis">Faktury</h2><p class="muted">Faktury a&nbsp;potvrzení plateb ke stažení v&nbsp;PDF. Platba kartou online nebo převodem.</p></div>
+          <div><h2 class="portal-nadpis">Komunikace</h2><p class="muted">Zprávy s&nbsp;ESM k&nbsp;jednotlivým objednávkám a&nbsp;podklady (logo, texty, termíny) na jednom místě.</p></div>
+        </div>
+      </div>
+    </div>
+
+    {# ---------- ORGANIZACE ---------- #}
+    <div class="portal" id="up-organizace" role="tabpanel" aria-labelledby="u-organizace" hidden>
+      {{ menu('Účet organizace', ['Přehled','Profil organizace','Sportovci','Akce a soutěže','Reklamní nabídky','Sponzorské nabídky','Kontakty']) }}
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Sportovci v profilu</span><strong>14</strong></div>
+          <div><span class="uzke">Nadcházející akce</span><strong>2</strong></div>
+          <div><span class="uzke">Nabízené plochy</span><strong>6</strong></div>
+          <div><span class="uzke">Poptávky firem</span><strong>1 nová</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Akce a soutěže</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Akce</th><th>Termín</th><th>Reklamní plochy</th><th>Stav</th></tr></thead>
+              <tbody>
+                <tr><td>Galavečer – jaro</td><td>doplní organizace</td><td>ring, banner, šatna</td><td>2 plochy volné</td></tr>
+                <tr><td>Juniorský turnaj</td><td>doplní organizace</td><td>dresy, mantinel</td><td>vše volné</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# ---------- INVESTOR ---------- #}
+    <div class="portal" id="up-investor" role="tabpanel" aria-labelledby="u-investor" hidden>
+      {{ menu('Účet investora', ['Přehled','Profil','Investiční preference','Projekty','Vybraní sportovci','Žádosti o přístup','Komunikace'], {'Žádosti o přístup': 1}) }}
+      <div class="portal-telo">
+        <div class="upozorneni">Žádost o&nbsp;přístup k&nbsp;projektu <strong>Akademie bojových sportů</strong> čeká na schválení ESM a&nbsp;souhlas organizace.</div>
+        <div>
+          <h2 class="portal-nadpis">Projekty podle vašich preferencí</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Projekt</th><th>Sport</th><th>Typ příležitosti</th><th>Přístup</th></tr></thead>
+              <tbody>
+                <tr><td>Akademie bojových sportů</td><td>MMA, box</td><td>rozvoj organizace</td><td>na žádost</td></tr>
+                <tr><td>Juniorský hokejový tým</td><td>hokej</td><td>dlouhodobá podpora</td><td>veřejné shrnutí</td></tr>
+                <tr><td>Talent – atletika</td><td>atletika</td><td>podpora sportovce</td><td>na žádost</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="pozn-navrh">Neveřejné profily a&nbsp;podklady se investorovi zobrazí až po schválení ESM a&nbsp;se souhlasem sportovce nebo organizace.</p>
+      </div>
+    </div>
+
+    {# ---------- ADMIN ---------- #}
+    <div class="portal" id="up-admin" role="tabpanel" aria-labelledby="u-admin" hidden>
+      {{ menu('Administrace ESM', ['Přehled','Schvalování','Obchod','Sportovci','Obsah','Nastavení'], {'Schvalování': 4}) }}
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Čeká na schválení</span><strong>4 profily</strong></div>
+          <div><span class="uzke">Chybějící reporty</span><strong>3 sportovci</strong></div>
+          <div><span class="uzke">Nové poptávky</span><strong>5</strong></div>
+          <div><span class="uzke">Nezaplacené faktury</span><strong>2</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Moduly administrace</h2>
+          <ol class="moduly" role="list">
+            {% for m in ['Sportovci','Sportovní organizace','Firmy','Sponzoři','Investoři','Partneři','Reklamní nabídky','Reklamní plochy','Reklamní kampaně','Sponzorské smlouvy','Objednávky','Platby','Faktury','Členské účty','Média a podcasty','E-shop','Kontaktní poptávky','Dokumenty','Reporty sportovců','Statistiky','Uživatelská oprávnění','Jazykové mutace','Nastavení webu'] %}<li>{{ m }}</li>{% endfor %}
+          </ol>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Záznam aktivit</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Kdy</th><th>Kdo</th><th>Co</th></tr></thead>
+              <tbody>
+                <tr><td>dnes 9:12</td><td>správce ESM</td><td>schválil profil sportovce (box, junior)</td></tr>
+                <tr><td>dnes 8:40</td><td>systém</td><td>upozornění: chybí týdenní report – 3 sportovci</td></tr>
+                <tr><td>včera 17:05</td><td>firma</td><td>objednávka OBJ-0018, partner dílu podcastu</td></tr>
+                <tr><td>včera 11:30</td><td>investor</td><td>žádost o přístup k projektu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pozn-navrh" style="margin-top:1.5rem">Ukázka s&nbsp;ilustračními daty. Skutečný portál s&nbsp;přihlášením, oprávněními a&nbsp;databází postavíme po fázích níže.</p>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha" id="faze">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Postup vývoje</p><h2>Pět fází platformy</h2></div>
+      <p class="muted">Platforma je velká. Stavíme ji po částech, aby každá fáze fungovala sama a&nbsp;ESM mohlo začít prodávat co nejdřív.</p>
+    </div>
+    <ol class="faze" role="list">
+      {% for f in [
+        ('Základ platformy', ['úvod a o nás','sportovci a organizace','registrace a přihlášení','základní administrace']),
+        ('Obchodní část', ['reklamní platforma a ceník','objednávky a platby','sponzoring','firemní účet']),
+        ('Investoři a partneři', ['sekce investorů a partnerů','neveřejné profily','žádosti o přístup']),
+        ('Sportovní management', ['interní účty sportovců','deníky a reporty','zdravotní evidence','dokumenty a smlouvy']),
+        ('Média a obchod', ['podcasty a média','e-shop','analytika','automatizace'])] %}
+      <li class="odhal"><span class="c">{{ loop.index }}</span><strong>{{ f[0] }}</strong><ul role="list">{% for x in f[1] %}<li>{{ x }}</li>{% endfor %}</ul></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

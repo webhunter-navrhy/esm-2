@@ -1,0 +1,103 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava %}
+{% set titulek = 'O nás – European Sports Management' %}
+{% set popis = 'ESM vytváří jednotné prostředí pro sport, marketing, reklamu a obchodní spolupráci. Kdo jsme, naše vize, poslání a jak platforma funguje.' %}
+{% set cesta = 'o-nas/' %}
+{% set aktivni = 'o-nas' %}
+{% block obsah %}
+{{ hlava('Sport, marketing a obchod na jednom místě', 'European Sports Management je mezinárodní sportovní, marketingová a reklamní platforma. Propojuje sportovce, sportovní organizace, firmy, sponzory, investory a partnery.', 'O nás', foto='vitez.jpg', alt='Sportovec se zdviženou rukou po vítězství') }}
+
+<section class="sekce">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Kdo jsme</p>
+      <h2 class="h2">Most mezi sportem a&nbsp;podnikáním</h2>
+      <p>ESM vzniklo pro sportovce, kteří chtějí růst, a&nbsp;pro firmy, které chtějí být vidět tam, kde se sport opravdu děje. Na jednom místě se potkají sportovci, kluby, promotéři, sponzoři, investoři i&nbsp;partneři ze služeb kolem sportu.</p>
+      <p>Hlavní myšlenka je jednoduchá: <strong class="zlata">jednotné prostředí pro sport, marketing, reklamu a&nbsp;obchodní spolupráci</strong>.</p>
+    </div>
+    <div class="foto-sikma odhal">{{ img('ring.jpg', 'Prázdný ring pod reflektory', sizes='(max-width: 900px) 100vw, 45vw') }}</div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="tri">
+      <div class="blok odhal">
+        <p class="nadpis-maly">Naše vize</p>
+        <h3>Evropská platforma sportovního byznysu</h3>
+        <p>Chceme, aby talentovaný sportovec z&nbsp;Česka měl stejnou šanci najít sponzora jako hvězda z&nbsp;velké ligy. A&nbsp;aby firma našla svého sportovce stejně snadno, jako si kupuje reklamu na internetu.</p>
+      </div>
+      <div class="blok odhal">
+        <p class="nadpis-maly">Naše poslání</p>
+        <h3>Propojovat lidi, kteří si mají co nabídnout</h3>
+        <p>Sportovcům dáváme prezentaci, podporu a&nbsp;přístup k&nbsp;partnerům. Firmám dáváme přehledný a&nbsp;férově naceněný prostor pro reklamu a&nbsp;sponzoring. Investorům otevíráme sportovní projekty.</p>
+      </div>
+      <div class="blok odhal">
+        <p class="nadpis-maly">Proč ESM vzniklo</p>
+        <h3>Sport a&nbsp;byznys se hledají složitě</h3>
+        <p>Sportovci shánějí sponzory po známých, firmy nevědí, koho podpořit, a&nbsp;reklama ve sportu se domlouvá bez jasných cen a&nbsp;pravidel. ESM tohle sjednocuje do jednoho systému.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Naše cíle</p><h2>Co chceme dokázat</h2></div>
+      <p class="muted">Platforma roste po fázích. Začínáme v&nbsp;Česku, další země přidáváme postupně.</p>
+    </div>
+    <ul class="seznam seznam--sloupce" role="list">
+      <li class="odhal">Profesionální profily sportovců, které si firmy rády prohlédnou</li>
+      <li class="odhal">Reklama ve sportu s&nbsp;jasnými pozicemi, cenami a&nbsp;dostupností</li>
+      <li class="odhal">Dlouhodobé sponzorské vztahy místo jednorázových log</li>
+      <li class="odhal">Přístup investorů k&nbsp;prověřeným sportovním projektům</li>
+      <li class="odhal">Péče o&nbsp;sportovce: deník, zdraví, pravidelné reporty</li>
+      <li class="odhal">Mediální obsah: podcasty, rozhovory, reportáže</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava">
+      <p class="nadpis-maly">Jak funguje platforma</p>
+      <h2>Od registrace ke spolupráci</h2>
+    </div>
+    <ol class="postup" role="list">
+      <li class="odhal"><span>Sportovec, organizace, firma nebo investor se <strong>zaregistruje</strong> a&nbsp;vyplní profil.</span></li>
+      <li class="odhal"><span>ESM profil <strong>zkontroluje a&nbsp;schválí</strong>. Veřejné údaje se zobrazí na webu.</span></li>
+      <li class="odhal"><span>Firmy si vyberou <strong>reklamní prostor</strong> nebo poptají sponzoring konkrétního sportovce.</span></li>
+      <li class="odhal"><span>Investoři požádají o&nbsp;<strong>přístup k&nbsp;projektům</strong>, ESM ho povolí se souhlasem dotčených.</span></li>
+      <li class="odhal"><span>ESM vše <strong>propojí, vyúčtuje a&nbsp;hlídá</strong> – objednávky, kampaně, smlouvy i&nbsp;termíny.</span></li>
+      <li class="odhal dulezite"><span>Sportovec dostává <strong>podporu</strong>, firma <strong>viditelnost</strong>, investor <strong>příležitosti</strong>.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Mezinárodní působnost</p><h2>Start v&nbsp;Česku, cíl v&nbsp;Evropě</h2></div>
+      <p class="muted">Web je od začátku připravený na jazykové mutace. Platforma startuje v&nbsp;Česku, další země připravujeme.</p>
+    </div>
+    <div class="mapa odhal" style="max-width:56rem;margin-inline:auto">
+      <div class="mapa-stitek" hidden></div>
+      {% include '_mapa.svg' %}
+      <div class="mapa-legenda">
+        <span><i class="cz"></i>Česko – start platformy</span>
+        <span><i></i>Další země – připravujeme</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vyzva">
+  <div class="vyzva-foto">{{ img('arena.jpg', '', sizes='100vw') }}</div>
+  <div class="wrap">
+    <p class="nadpis-maly">Přidejte se</p>
+    <h2 class="h2">Buďte u&nbsp;startu platformy</h2>
+    <div class="tlacitka"><a class="btn" href="{{ url('registrace') }}">Registrace</a><a class="btn btn--obrys" href="{{ url('kontakt') }}">Napište nám</a></div>
+  </div>
+</section>
+{% endblock %}

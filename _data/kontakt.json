@@ -1,0 +1,42 @@
+[
+ {
+  "id": "sportovec",
+  "nazev": "Sportovec",
+  "text": "Chci se prezentovat a získat podporu."
+ },
+ {
+  "id": "organizace",
+  "nazev": "Sportovní organizace",
+  "text": "Klub, promotér, liga."
+ },
+ {
+  "id": "reklama",
+  "nazev": "Reklama",
+  "text": "Chci koupit reklamní prostor."
+ },
+ {
+  "id": "sponzoring",
+  "nazev": "Sponzoring",
+  "text": "Chci podpořit sportovce nebo klub."
+ },
+ {
+  "id": "investor",
+  "nazev": "Investor",
+  "text": "Hledám příležitosti ve sportu."
+ },
+ {
+  "id": "partner",
+  "nazev": "Obchodní partner",
+  "text": "Nabízím služby nebo produkty."
+ },
+ {
+  "id": "media",
+  "nazev": "Média",
+  "text": "Rozhovor, reportáž, spolupráce."
+ },
+ {
+  "id": "ostatni",
+  "nazev": "Ostatní",
+  "text": "Cokoli dalšího."
+ }
+]

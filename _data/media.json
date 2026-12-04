@@ -1,0 +1,62 @@
+{
+ "kategorie": [
+  "Podcasty",
+  "Rozhovory se sportovci",
+  "Rozhovory s podnikateli",
+  "Sportovní příběhy",
+  "Reportáže",
+  "Aktuality",
+  "Fotogalerie",
+  "Videogalerie"
+ ],
+ "polozky": [
+  {
+   "typ": "Podcast",
+   "kat": "Podcasty",
+   "nazev": "ESM Podcast – díl 1",
+   "text": "Úvodní díl: proč vzniklo ESM a koho hledáme.",
+   "foto": "podcast.jpg",
+   "alt": "Moderátor podcastu ve studiu"
+  },
+  {
+   "typ": "Rozhovor",
+   "kat": "Rozhovory se sportovci",
+   "nazev": "Cesta do profesionálního ringu",
+   "text": "Rozhovor se sportovcem z naší databáze.",
+   "foto": "vitez.jpg",
+   "alt": "Vítěz zápasu se zdviženýma rukama v ringu"
+  },
+  {
+   "typ": "Rozhovor",
+   "kat": "Rozhovory s podnikateli",
+   "nazev": "Proč firma investuje do sportu",
+   "text": "Partner ESM o tom, co mu sport přinesl.",
+   "foto": "investor.jpg",
+   "alt": "Podnikatel s hodinkami v zamyšlení"
+  },
+  {
+   "typ": "Reportáž",
+   "kat": "Reportáže",
+   "nazev": "Večer, kdy se hala zaplnila",
+   "text": "Reportáž ze sportovní akce s partnery ESM.",
+   "foto": "stadion.jpg",
+   "alt": "Fotbalový stadion v noci shora"
+  },
+  {
+   "typ": "Video",
+   "kat": "Videogalerie",
+   "nazev": "Za kamerou zápasu",
+   "text": "Jak vzniká přenos a kde je vidět reklama.",
+   "foto": "kamera.jpg",
+   "alt": "Kameraman na stadionu"
+  },
+  {
+   "typ": "Fotogalerie",
+   "kat": "Fotogalerie",
+   "nazev": "Před zápasem",
+   "text": "Bandáže, rukavice, nástup.",
+   "foto": "rukavice-rada.jpg",
+   "alt": "Řada zavěšených boxerských rukavic"
+  }
+ ]
+}

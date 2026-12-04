@@ -1,0 +1,132 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import hlava, ik %}
+{% from '_konfigurator.html' import konfigurator %}
+{% from '_formular.html' import formular %}
+{% set titulek = 'Reklama ve sportu – European Sports Management' %}
+{% set popis = 'Reklamní platforma ESM: logo na webu, na sociálních sítích sportovců, v podcastech, na vybavení i na akcích. Základní reklama 9 990 Kč za rok.' %}
+{% set cesta = 'reklama/' %}
+{% set aktivni = 'reklama' %}
+{% block obsah %}
+{% call hlava('Kde bude vaše logo?', 'Reklamní prostor na webu, na sítích sportovců, v podcastech, na vybavení i na akcích. Vyberete místo, uvidíte cenu a dostupnost a objednáte.', 'Reklamní platforma', foto='uder.jpg', alt='Zápasník při úderu v ringu') %}
+<div class="tlacitka"><a class="btn" href="#vyber">Vybrat reklamu</a><a class="btn btn--obrys" href="{{ url('kontakt') }}?typ=reklama">Poptat reklamní spolupráci</a></div>
+{% endcall %}
+
+<section class="sekce" id="vyber">
+  <div class="wrap">
+    <div class="zaklad-pas odhal">
+      <div><p class="uzke muted" style="margin-bottom:.4rem">Základní reklama</p><div class="zaklad-cena">9&nbsp;990&nbsp;Kč<small> / rok</small></div></div>
+      <p>Logo firmy v&nbsp;partnerské sekci webu ESM na 12&nbsp;měsíců. Je to přesně definovaný rozsah, ne logo kdekoli na webu. Další umístění se platí zvlášť podle tabulky níže.</p>
+      <button type="button" class="btn" data-pridat="zaklad">Přidat do výběru</button>
+    </div>
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Konfigurátor</p><h2>Vyberte místo a&nbsp;uvidíte cenu</h2></div>
+      <p class="muted">Pět kategorií A–E. U&nbsp;každé pozice vidíte cenu, dostupnost a&nbsp;do kdy je případně obsazená. Některé pozice mají cenu podle individuální dohody.</p>
+    </div>
+    {{ konfigurator('konf', odkaz=False) }}
+  </div>
+</section>
+
+<section class="sekce prach" id="balicky">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Reklamní balíčky</p><h2>Celá sezóna <span class="zlaty-text">v&nbsp;jednom balíčku</span></h2></div>
+      <p class="muted">Když nechcete skládat reklamu po jednotlivých místech, vyberte si balíček na celou sezónu. Základní reklama na webu zůstává za 9&nbsp;990&nbsp;Kč ročně.</p>
+    </div>
+    <div class="balicky">
+      <div class="balicek balicek--bronze odhal"><h3>Bronze</h3><p class="balicek-cena">50&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Logo na webu ESM</li><li>{{ ik('check') }}Zmínka na sociálních sítích</li><li>{{ ik('check') }}Logo v&nbsp;profilu sportovce</li></ul>
+        <a class="btn btn--obrys" href="#objednavka">Vybrat balíček</a></div>
+      <div class="balicek balicek--silver odhal"><h3>Silver</h3><p class="balicek-cena">120&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Vše z&nbsp;Bronze</li><li>{{ ik('check') }}Logo na dresu nebo trenýrkách</li><li>{{ ik('check') }}Příspěvky sportovců s&nbsp;produktem</li></ul>
+        <a class="btn btn--obrys" href="#objednavka">Vybrat balíček</a></div>
+      <div class="balicek balicek--gold odhal"><span class="balicek-stuha">Doporučujeme</span><h3>Gold</h3><p class="balicek-cena">300&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
+        <ul role="list"><li>{{ ik('check') }}Logo na vybavení sportovců</li><li>{{ ik('check') }}Reklama na akcích a&nbsp;galavečerech</li><li>{{ ik('check') }}Kampaň na sítích a&nbsp;v&nbsp;podcastu</li><li>{{ ik('check') }}Hlavní pozice na webu ESM</li></ul>
+        <a class="btn" href="#objednavka">Vybrat balíček</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Přehled</p><h2>Všechny typy reklamy</h2></div>
+      <p class="muted">Kromě pozic v&nbsp;konfigurátoru nabízí ESM i&nbsp;další formy. Každou jde poptat zvlášť.</p>
+    </div>
+    <div class="typy typy--pet">
+      <div class="typ odhal"><h3><span class="zlata">A</span> Web</h3><ul role="list"><li>logo v&nbsp;partnerské sekci</li><li>reklamní banner</li><li>prostor na úvodní stránce</li><li>logo v&nbsp;kategorii sportovců</li><li>logo v&nbsp;profilu sportovce</li><li>reklama v&nbsp;mediální sekci</li><li>prezentace firmy</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">B</span> Sociální sítě</h3><ul role="list"><li>příspěvky</li><li>zmínky o&nbsp;partnerovi</li><li>krátká videa</li><li>propagace značky</li><li>společné kampaně</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">C</span> Podcasty</h3><ul role="list"><li>zmínka v&nbsp;podcastu</li><li>logo ve videu</li><li>reklamní spot</li><li>produktové umístění</li><li>partner celého podcastu</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">D</span> Vybavení</h3><ul role="list"><li>MMA rukavice</li><li>chrániče holení</li><li>trenýrky</li><li>trička a&nbsp;mikiny</li><li>fotbalové a&nbsp;hokejové dresy</li><li>tréninkové soupravy</li><li>další vybavení</li></ul></div>
+      <div class="typ odhal"><h3><span class="zlata">E</span> Akce</h3><ul role="list"><li>reklamní bannery</li><li>logo na stěnách</li><li>prezentace na akcích</li><li>reklamní plochy</li><li>partnerské prezentace</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="wrap dva">
+    <div class="blok odhal">
+      <p class="nadpis-maly">Jak vzniká cena</p>
+      <h2 class="h2">Každé místo má svou hodnotu</h2>
+      <p>Logo na rukavicích profesionála v&nbsp;přímém přenosu má jinou cenu než banner v&nbsp;kategorii juniorů. ESM cenu určuje podle osmi kritérií a&nbsp;u&nbsp;větších spoluprací ji domlouvá individuálně.</p>
+      <p class="pozn-navrh">Ceny v&nbsp;návrhu (kromě základní reklamy 9&nbsp;990&nbsp;Kč/rok) jsou ilustrační. Skutečný ceník nastaví ESM v&nbsp;administraci.</p>
+    </div>
+    <ul class="seznam seznam--sloupce odhal" role="list">
+      <li>Velikost loga</li><li>Umístění</li><li>Viditelnost</li><li>Délka kampaně</li><li>Počet oslovených lidí</li><li>Popularita sportovce</li><li>Dosah kanálu</li><li>Výhradnost</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava">
+      <p class="nadpis-maly">Postup nákupu</p>
+      <h2>Od výběru po spuštění kampaně</h2>
+    </div>
+    <ol class="postup" role="list">
+      <li class="odhal"><span>Firma si vybere <strong>kategorii</strong> reklamy.</span></li>
+      <li class="odhal"><span>Zvolí konkrétní <strong>umístění</strong>.</span></li>
+      <li class="odhal"><span>Uvidí <strong>cenu a&nbsp;dostupnost</strong>.</span></li>
+      <li class="odhal"><span>Vybere <strong>délku</strong> kampaně.</span></li>
+      <li class="odhal"><span>Nahraje <strong>logo</strong> a&nbsp;materiály.</span></li>
+      <li class="odhal"><span>Vyplní <strong>fakturační údaje</strong>.</span></li>
+      <li class="odhal"><span>Odešle <strong>objednávku</strong>.</span></li>
+      <li class="odhal"><span>Zaplatí online nebo <strong>fakturou</strong>.</span></li>
+      <li class="odhal"><span>ESM <strong>zkontroluje</strong> materiály.</span></li>
+      <li class="odhal"><span>ESM reklamu <strong>schválí</strong>.</span></li>
+      <li class="odhal dulezite"><span>Kampaň se <strong>spustí</strong> a&nbsp;firma vidí její výsledky.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekce" id="objednavka">
+  <div class="wrap kontakt-grid">
+    <div>
+      <div class="sekce-hlava" style="margin-bottom:1.6rem">
+        <p class="nadpis-maly">Objednávka</p>
+        <h2>Odeslat výběr ke schválení</h2>
+      </div>
+      {{ formular('objednavka', tlacitko='Odeslat objednávku', typ='Objednávka reklamy', predmet='ESM – objednávka reklamy', zprava='Poznámka k objednávce', zprava_ph='Termín spuštění, sportovec, akce…', polozky=True, logo=True, platba=True, firma=True) }}
+    </div>
+    <dl class="kontakt-boky">
+      <div><dt>Co se stane potom</dt><dd>ESM zkontroluje materiály a&nbsp;dostupnost, potvrdí cenu a&nbsp;pošle fakturu nebo odkaz na platbu.</dd></div>
+      <div><dt>Nejste si jistí?</dt><dd>U&nbsp;sponzoringu a&nbsp;větších kampaní je lepší krátká poptávka. <a href="{{ url('kontakt') }}?typ=reklama">Poptat reklamní spolupráci</a></dd></div>
+      <div><dt>Návrh</dt><dd class="muted">Formulář zatím nic neodesílá a&nbsp;nic se neplatí.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Po objednání</p><h2>Reklamní účet firmy a&nbsp;správa v&nbsp;ESM</h2></div>
+      <p class="muted">Statistiky se počítají ze skutečných dat kampaně. Žádná odhadovaná čísla.</p>
+    </div>
+    <div class="typy">
+      <div class="typ odhal"><h3>Účet firmy</h3><ul role="list"><li>firemní profil</li><li>nahraná loga a&nbsp;materiály</li><li>poptávky a&nbsp;objednávky</li><li>platby a&nbsp;faktury</li><li>stav a&nbsp;historie kampaní</li><li>komunikace s&nbsp;ESM</li></ul></div>
+      <div class="typ odhal"><h3>Administrace ESM</h3><ul role="list"><li>pozice, ceny a&nbsp;dostupnost</li><li>doba trvání a&nbsp;schvalování</li><li>objednávky a&nbsp;platby</li><li>přidělování reklam sportovcům</li><li>obsazená místa a&nbsp;do kdy</li><li>upozornění před koncem smlouvy</li></ul></div>
+      <div class="typ odhal"><h3>Statistiky kampaně</h3><ul role="list"><li>počet zobrazení</li><li>počet kliknutí</li><li>dosah</li><li>doba zobrazení</li><li>výkonnost reklamy</li></ul></div>
+    </div>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn btn--obrys" href="{{ url('portal') }}?ucet=firma">Ukázka účtu firmy</a></div>
+  </div>
+</section>
+{% endblock %}
