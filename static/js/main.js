@@ -288,7 +288,7 @@ var Kosik = (function () {
       if (predmet) predmet.value = (predmet.dataset.zaklad || predmet.value) + ' – ' + (t.dataset.nazev || h);
       $$('[data-typ]', form).forEach(function (fs) {
         var ano = fs.dataset.typ === h;
-        fs.hidden = !ano;
+        fs.hidden = fs.disabled = !ano;
         $$('input, select, textarea', fs).forEach(function (i) { i.disabled = !ano; });
       });
       var info = form.querySelector('[data-info]');
@@ -302,6 +302,121 @@ var Kosik = (function () {
   });
 })();
 
+// ---------- registrace: odeslání do administrace ESM ----------
+// Text jde zvlášť a soubory po kusech, každý kus se při výpadku zkusí znovu.
+var Registrace = (function () {
+  function volej(url, o, pokus) {
+    return fetch(url, o).then(function (r) {
+      if (r.status >= 500 && r.status !== 507 && pokus < 2) throw 'znovu';
+      return r.json().then(function (d) { if (!r.ok) throw new Error(d.chyba || r.status); return d; });
+    }).catch(function (e) {
+      if ((e === 'znovu' || e instanceof TypeError) && pokus < 2) {
+        return new Promise(function (h) { setTimeout(h, 700 * (pokus + 1)); }).then(function () { return volej(url, o, pokus + 1); });
+      }
+      throw e;
+    });
+  }
+  // fotku z mobilu zmenší na 1600 px, ostatní soubory nechá být
+  function zmensi(f) {
+    if (!/^image\//.test(f.type) || f.size < 400000 || !window.createImageBitmap) return Promise.resolve(f);
+    return createImageBitmap(f, { imageOrientation: 'from-image' }).then(function (b) {
+      var m = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.round(b.width * m); c.height = Math.round(b.height * m);
+      c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+      return new Promise(function (h) { c.toBlob(h, 'image/jpeg', .85); }).then(function (n) {
+        return n && n.size < f.size ? new File([n], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : f;
+      });
+    }).catch(function () { return f; });
+  }
+  function base64(f) {
+    return new Promise(function (h, z) {
+      var r = new FileReader();
+      r.onload = function () { h(r.result.slice(r.result.indexOf(',') + 1)); };
+      r.onerror = function () { z(new Error('soubor')); };
+      r.readAsDataURL(f);
+    });
+  }
+  function odesli(api, typ, form, hlas) {
+    var data = {}, soubory = [];
+    new FormData(form).forEach(function (v, k) {
+      if (k === 'typ' || k.charAt(0) === '_') return;
+      if (v instanceof File) { if (v.size) soubory.push([k, v]); return; }
+      if (!v.trim()) return;
+      if (form.querySelector('.rs-checks [name="' + k + '"]')) (data[k] = data[k] || []).push(v); else data[k] = v;
+    });
+    var id, hl;
+    return volej(api + '/registrace', { method: 'POST', body: JSON.stringify({ typ: typ, jazyk: EN ? 'en' : 'cs', data: data }) }, 2).then(function (r) {
+      id = r.id; hl = { 'X-Klic': r.klic };
+      return soubory.reduce(function (p, s, n) {
+        return p.then(function () { return zmensi(s[1]); }).then(function (f) {
+          return volej(api + '/registrace/' + id + '/soubor', { method: 'POST', headers: hl, body: JSON.stringify({ pole: s[0], nazev: f.name, velikost: f.size }) }, 2).then(function (o) {
+            return base64(f).then(function (b) {
+              var q = Promise.resolve();
+              for (var i = 0; i < o.casti; i++) (function (i) {
+                q = q.then(function () {
+                  hlas(t('Nahrávám soubor ', 'Uploading file ') + (n + 1) + t(' z ', ' of ') + soubory.length + (o.casti > 1 ? ' (' + Math.round(i / o.casti * 100) + ' %)' : '') + '…');
+                  return volej(api + '/registrace/' + id + '/soubor/' + o.id + '/' + i, { method: 'POST', headers: hl, body: b.substr(i * o.kus, o.kus) }, 0);
+                });
+              })(i);
+              return q;
+            });
+          });
+        });
+      }, Promise.resolve());
+    }).then(function () { return volej(api + '/registrace/' + id + '/hotovo', { method: 'POST', headers: hl }, 2); }).then(function () { return id; });
+  }
+  function chyba(e) {
+    if (e.message === 'moc_pokusu') return t('Z tohoto připojení přišlo hodně registrací za sebou. Zkuste to prosím za hodinu.', 'Too many registrations from this connection. Please try again in an hour.');
+    if (e.message === 'plno') return t('Úložiště pro test je plné. Smažte v administraci starší registrace nebo odešlete žádost bez příloh.', 'The test storage is full. Delete older registrations in the admin or submit without attachments.');
+    if (e.message === 'povinne') return t('Chybí některý povinný údaj. Zkontrolujte prosím jméno, e-mail a fotku.', 'A required detail is missing. Please check the name, e-mail and photo.');
+    return t('Odeslání se nepodařilo. Zkontrolujte připojení a zkuste to znovu, vyplněné údaje tu zůstaly.', 'Sending failed. Check your connection and try again; your details are still here.');
+  }
+  // po odeslání nahradí formulář potvrzením
+  function hotovo(form, id) {
+    var d = document.createElement('div'), blok = form.closest('.rs, .kontakt-grid') || form;
+    d.className = 'reg-hotovo'; d.tabIndex = -1; d.setAttribute('role', 'status');
+    d.innerHTML = '<h2>' + t('Registrace č. ', 'Registration no. ') + id + t(' je odeslaná', ' has been sent') + '</h2><p>' +
+      t('Teď čeká na schválení. Otevřete administraci a podívejte se, jak ji uvidí ESM.', 'It is now awaiting approval. Open the admin to see it the way ESM will.') +
+      '</p><div class="tlacitka"><a class="btn" href="' + form.dataset.administrace + '?id=' + id + '">' + t('Otevřít administraci', 'Open the admin') +
+      '</a><a class="btn btn--obrys" href="' + location.pathname + '">' + t('Nová registrace', 'New registration') + '</a></div>';
+    blok.hidden = true; blok.parentNode.insertBefore(d, blok);
+    $$('.reg-typy, .rs-typ-popis, .reg-test').forEach(function (x) { x.hidden = true; });
+    d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center' });
+  }
+  return { odesli: odesli, chyba: chyba, hotovo: hotovo };
+})();
+
+// zkušební údaje, aby šlo osm kroků projít bez vypisování
+(function () {
+  var b = document.querySelector('[data-vyplnit]'), form = document.getElementById('registrace-sportovec');
+  if (!b || !form) return;
+  var h = { jmeno: 'Jan', prijmeni: 'Zkušební', narozeni: '1999-05-14', prislusnost: t('Česko', 'Czechia'), pobyt: t('Česko', 'Czechia'), mesto: 'Praha', telefon: '+420 000 000 000',
+    email: 'jan.zkusebni@example.com', sport: 'MMA', klub: t('Zkušební klub', 'Test Club'), zivotopis: t('Zkušební text o kariéře.', 'Test text about the career.'), zapasy: '12', vyhry: '9', prohry: '3',
+    vyska: '182', vaha: '77', treninky: '8', cile: t('Zkušební text o cílech.', 'Test text about goals.') };
+  b.addEventListener('click', function () {
+    $$('input[id], select, textarea', form).forEach(function (el) {
+      if (el.type === 'file') {
+        if (!el.required || !window.DataTransfer) return;
+        var c = document.createElement('canvas'), x = c.getContext('2d');
+        c.width = c.height = 600; x.fillStyle = '#1b150a'; x.fillRect(0, 0, 600, 600); x.fillStyle = '#eaa922';
+        x.beginPath(); x.arc(300, 230, 95, 0, 7); x.fill(); x.beginPath(); x.arc(300, 590, 210, 0, 7); x.fill();
+        c.toBlob(function (bl) {
+          var dt = new DataTransfer(); dt.items.add(new File([bl], t('zkusebni-foto.jpg', 'test-photo.jpg'), { type: 'image/jpeg' }));
+          el.files = dt.files; el.dispatchEvent(new Event('change', { bubbles: true }));
+        }, 'image/jpeg', .9);
+        return;
+      }
+      if (el.name === 'pohlavi') el.selectedIndex = [].findIndex.call(el.options, function (o) { return /^(Muž|Male|Man)$/i.test(o.text); });
+      else if (el.type === 'checkbox') { if (el.required) el.checked = true; }
+      else if (h[el.name] && el.tagName !== 'SELECT') el.value = h[el.name];
+      else if (el.tagName === 'SELECT' && !el.hasAttribute('data-zdravi')) el.selectedIndex = Math.min(1, el.options.length - 1);
+      else if (el.required) el.value = t('Zkušební údaj', 'Test entry');
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    b.nextElementSibling.textContent = t('Vyplněno. Projděte kroky tlačítkem Pokračovat, cokoli můžete přepsat.', 'Filled in. Go through the steps with Continue; you can change anything.');
+  });
+})();
+
 // ---------- formuláře: demo režim neodesílá nic ----------
 (function () {
   $$('form.formular').forEach(function (f) {
@@ -312,6 +427,13 @@ var Kosik = (function () {
       var past = f.querySelector('.past input');
       e.preventDefault();
       if (past && past.value) return;   // robot
+      if (f.dataset.registrace) {
+        var typ = f.querySelector('fieldset[data-typ]:not([disabled])').dataset.typ, tlac = f.querySelector('[type="submit"]');
+        tlac.disabled = true; stav.textContent = t('Odesílám…', 'Sending…');
+        Registrace.odesli(f.dataset.registrace, typ, f, function () {}).then(function (id) { Registrace.hotovo(f, id); })
+          .catch(function (x) { tlac.disabled = false; stav.textContent = Registrace.chyba(x); });
+        return;
+      }
       if (demo || !endpoint) {
         stav.textContent = f.getAttribute('data-demo-text') || t('Ukázka formuláře: nic se neodesílá. Po spuštění webu bude zpráva doručena na e-mail firmy.', 'Form preview: nothing is sent. Once the site is live, messages will go to the company e-mail.');
         return;
@@ -433,13 +555,12 @@ var Kosik = (function () {
       }
     }
     if (form.querySelector('.past input').value) return;
-    var endpoint = form.dataset.endpoint;
-    if (form.dataset.demo === '1' || !endpoint) { stav.textContent = form.dataset.demoText; return; }
-    dal.disabled = true;
+    if (!form.dataset.registrace) { stav.textContent = form.dataset.demoText; return; }
+    dal.disabled = zpet.disabled = true;
     stav.textContent = t('Odesílám…', 'Sending…');
-    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); stav.textContent = t('Děkujeme, žádost byla odeslána.', 'Thank you, your application has been sent.'); })
-      .catch(function () { dal.disabled = false; stav.textContent = t('Odeslání se nepodařilo. Napište nám prosím e-mailem.', 'Sending failed. Please e-mail us instead.'); });
+    Registrace.odesli(form.dataset.registrace, 'sportovec', form, function (x) { stav.textContent = x; })
+      .then(function (id) { Registrace.hotovo(form, id); })
+      .catch(function (x) { dal.disabled = zpet.disabled = false; stav.textContent = Registrace.chyba(x); });
   });
   otevri(0, false);
 })();

@@ -23,6 +23,11 @@
 
 <section class="sekce" style="padding-top:clamp(1.8rem,3vw,2.6rem)">
   <div class="wrap">
+    <div class="reg-test">
+      <p><strong>Zkušební provoz.</strong> Registrace se opravdu uloží a objeví v administraci. Zadávejte jen smyšlené údaje a nenahrávejte skutečné doklady.</p>
+      <button type="button" class="btn btn--obrys" data-vyplnit data-jen="sportovec">Vyplnit zkušebními údaji</button>
+      <p role="status"></p>
+    </div>
     <p class="rs-typ-popis">{{ rs.typ_popis }}</p>
     <div class="reg-typy reg-typy--nizke" data-vyber="#registrace">
       {% for r in data.registrace %}
@@ -34,14 +39,14 @@
     </div>
     {{ pruvodce(rs, site) }}
     <div class="kontakt-grid" data-mimo="sportovec" hidden>
-      {{ formular('registrace', tlacitko='Odeslat registraci', typy=data.registrace, zprava='Poznámka', zprava_ph='Cokoli, co bychom měli vědět', info=' ') }}
+      {{ formular('registrace', tlacitko='Odeslat registraci', typy=data.registrace, zprava='Poznámka', zprava_ph='Cokoli, co bychom měli vědět', info=' ', registrace=True) }}
       <dl class="kontakt-boky">
         <div><dt>Co bude dál</dt><dd>ESM registraci zkontroluje a&nbsp;pošle vám přístup do účtu. Veřejné údaje se zobrazí na webu až po schválení.</dd></div>
         <div><dt>Partneři</dt><dd>Partner (fyzioterapeut, výživa, vybavení…) dostane samostatný typ účtu, případně firemní účet s&nbsp;oprávněním partnera. Napište nám přes <a href="{{ url('kontakt') }}?typ=partner">kontakt</a>.</dd></div>
         <div><dt>Už máte účet?</dt><dd><a href="{{ url('prihlaseni') }}">Přihlásit se</a></dd></div>
       </dl>
     </div>
-    <p class="pozn-navrh" style="margin-top:2rem">V&nbsp;návrhu se registrace neodesílá. Po spuštění vznikne účet čekající na schválení v&nbsp;administraci ESM.</p>
+    <p class="pozn-navrh" style="margin-top:2rem">Odeslané registrace najdete v <a href="{{ url('administrace') }}">administraci</a>. Zkušební záznamy se po 14 dnech samy smažou, e-maily se zatím neposílají.</p>
   </div>
 </section>
 {% endblock %}

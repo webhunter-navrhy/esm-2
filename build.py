@@ -30,7 +30,7 @@ SRC_EN, DATA_EN = os.path.join(ROOT, "src", "en"), os.path.join(ROOT, "_data", "
 SLUGY_EN = {"": "", "index": "", "sponzoring": "sponsorship", "reklama": "advertising", "sportovci": "athletes",
             "sportovec": "athlete", "o-nas": "about", "organizace": "organisations", "kontakt": "contact",
             "investori": "investors", "partneri": "partners", "media": "media", "registrace": "sign-up",
-            "prihlaseni": "log-in", "portal": "portal", "eshop": "shop"}
+            "prihlaseni": "log-in", "portal": "portal", "eshop": "shop", "administrace": "admin"}
 
 
 class BuildError(Exception):

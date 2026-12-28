@@ -29,7 +29,7 @@
     </ol>
     <div class="rs-proces"><h2>{{ ik('ruce') }}{{ d.proces_nadpis }}</h2><ol role="list">{% for p in d.proces %}<li><span>{{ loop.index }}</span>{{ p }}</li>{% endfor %}</ol></div>
   </aside>
-  <form class="rs-form" id="registrace-sportovec" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}" data-demo-text="{{ d.demo }}">
+  <form class="rs-form" id="registrace-sportovec" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}" data-demo-text="{{ d.demo }}"{% if site.registrace.endpoint %} data-registrace="{{ site.registrace.endpoint }}" data-administrace="{{ url('administrace') }}"{% endif %}>
     <input type="hidden" name="typ" value="{{ d.nadpis }}">
     <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
     {% for k in d.kroky %}

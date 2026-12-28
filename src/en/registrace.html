@@ -23,6 +23,11 @@
 
 <section class="sekce" style="padding-top:clamp(1.8rem,3vw,2.6rem)">
   <div class="wrap">
+    <div class="reg-test">
+      <p><strong>Test mode.</strong> Registrations are really saved and appear in the admin. Please enter made-up details only and do not upload real documents.</p>
+      <button type="button" class="btn btn--obrys" data-vyplnit data-jen="sportovec">Fill in test details</button>
+      <p role="status"></p>
+    </div>
     <p class="rs-typ-popis">{{ rs.typ_popis }}</p>
     <div class="reg-typy reg-typy--nizke" data-vyber="#registrace">
       {% for r in data.registrace %}
@@ -34,14 +39,14 @@
     </div>
     {{ pruvodce(rs, site) }}
     <div class="kontakt-grid" data-mimo="sportovec" hidden>
-      {{ formular('registrace', tlacitko='Submit registration', typy=data.registrace, zprava='Notes', zprava_ph='Anything else we should know', info=' ') }}
+      {{ formular('registrace', tlacitko='Submit registration', typy=data.registrace, zprava='Notes', zprava_ph='Anything else we should know', info=' ', registrace=True) }}
       <dl class="kontakt-boky">
         <div><dt>What happens next</dt><dd>ESM reviews your registration and sends you access to your account. Public details appear on the website only after approval.</dd></div>
         <div><dt>Partners</dt><dd>Partners (physiotherapy, nutrition, equipment and so on) get a dedicated account type, or a company account with partner permissions. Get in touch via the <a href="{{ url('kontakt') }}?typ=partner">contact page</a>.</dd></div>
         <div><dt>Already have an account?</dt><dd><a href="{{ url('prihlaseni') }}">Log in</a></dd></div>
       </dl>
     </div>
-    <p class="pozn-navrh" style="margin-top:2rem">In this proposal, registrations are not sent. Once live, each one will create an account awaiting approval in the ESM admin.</p>
+    <p class="pozn-navrh" style="margin-top:2rem">You can find submitted registrations in the <a href="{{ url('administrace') }}">admin</a>. Test records are deleted automatically after 14 days and no e-mails are sent yet.</p>
   </div>
 </section>
 {% endblock %}

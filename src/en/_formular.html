@@ -1,6 +1,6 @@
 {# Form. In the proposal it runs in preview mode: nothing is sent (site.formular.demo). After launch: webhunter-admin formStore endpoint. #}
-{% macro formular(id, tlacitko='Send', typ='', predmet='', zprava='Message', zprava_ph='', typy=None, polozky=False, logo=False, platba=False, firma=False, demo_text='', info='') -%}
-<form class="formular" id="{{ id }}" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}"{% if demo_text %} data-demo-text="{{ demo_text }}"{% endif %}>
+{% macro formular(id, tlacitko='Send', typ='', predmet='', zprava='Message', zprava_ph='', typy=None, polozky=False, logo=False, platba=False, firma=False, demo_text='', info='', registrace=False) -%}
+<form class="formular" id="{{ id }}" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}"{% if registrace and site.registrace.endpoint %} data-registrace="{{ site.registrace.endpoint }}" data-administrace="{{ url('administrace') }}"{% endif %}{% if demo_text %} data-demo-text="{{ demo_text }}"{% endif %}>
   <input type="hidden" name="typ" value="{{ typ }}">
   <input type="hidden" name="_subject" value="{{ predmet or site.formular.predmet }}">
   {% if info %}<p class="cela formular-info" data-info>{{ info }}</p>{% endif %}

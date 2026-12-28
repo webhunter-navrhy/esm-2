@@ -1,0 +1,16 @@
+{% extends "_base.html" %}
+{% set titulek = 'Administrace registrací – European Sports Management' %}
+{% set popis = 'Zkušební administrace ESM: seznam registrací, detail žádosti a schvalování.' %}
+{% set cesta = 'administrace/' %}
+{% set aktivni = 'administrace' %}
+{% block obsah %}
+<section class="sekce" style="padding-top:clamp(2rem,4vw,3.4rem)">
+  <div class="wrap" style="display:grid;gap:1.4rem;grid-template-columns:minmax(0,1fr)">
+    <h1 class="h2">Administrace registrací</h1>
+    <p class="muted" style="max-width:46rem">Zkušební provoz. Přicházejí sem registrace z <a href="{{ url('registrace') }}">formuláře na webu</a>. Zadávejte do něj jen smyšlené údaje.</p>
+    <div class="adm" id="adm" style="display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)"></div>
+  </div>
+</section>
+<script type="application/json" id="adm-cfg">{{ {'api': site.registrace.endpoint, 'kroky': data.reg_sportovec.kroky, 'typy': data.registrace}|tojson }}</script>
+<script src="{{ asset('js/administrace.js') }}" defer></script>
+{% endblock %}

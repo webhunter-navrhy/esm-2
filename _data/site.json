@@ -30,6 +30,9 @@
     "demo": true,
     "predmet": "Poptávka z webu ESM"
   },
+  "registrace": {
+    "endpoint": "https://esm-registrace.webhunter.workers.dev"
+  },
   "nav": [
     {
       "text": "Domů",
