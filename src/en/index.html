@@ -3,7 +3,7 @@
 {% from '_konfigurator.html' import konfigurator %}
 {% from '_formular.html' import formular %}
 {% set titulek = 'ESM – athletes, advertising and sponsorship on one platform' %}
-{% set popis = 'ESM connects athletes, sports organisations, companies, sponsors and investors. Sponsorship membership, athlete profiles, and advertising on the web, social media, equipment and at events.' %}
+{% set popis = 'ESM connects athletes, sports organisations, companies, sponsors and investors. Partner packages, athlete profiles, and advertising on the web, social media, equipment and at events.' %}
 {% set cesta = '' %}
 {% set aktivni = '' %}
 {% block obsah %}
@@ -14,7 +14,7 @@
       <h1>Partner with athletes <span class="zlaty-text">who have a future</span></h1>
       <p class="lead">Back established professionals, rising sports personalities and emerging talent, and build a long-term partnership with us that strengthens your brand across Europe.</p>
       <div class="tlacitka">
-        <a class="btn" href="{{ url('sponzoring') }}#clenstvi">Get a sponsorship membership {{ ik('sipka') }}</a>
+        <a class="btn" href="{{ url('reklama') }}#balicky">Choose a partner package {{ ik('sipka') }}</a>
         <a class="btn btn--obrys" href="{{ url('o-nas') }}"><span class="btn-play">{{ ik('play') }}</span>Meet ESM</a>
       </div>
     </div>
@@ -49,7 +49,7 @@
       <h2 class="h2">Why work with <span class="zlaty-text">ESM?</span></h2>
       <ul class="fajfky" role="list">
         <li>{{ ik('check') }}<strong>A broad portfolio of athletes</strong><span>Established professionals, rising athletes and emerging talent.</span></li>
-        <li>{{ ik('check') }}<strong>No limit on athletes</strong><span>Your membership lets you choose and work with as many athletes as you like, across different sports and countries.</span></li>
+        <li>{{ ik('check') }}<strong>No limit on athletes</strong><span>Choose and work with as many athletes as you like, across different sports and countries.</span></li>
         <li>{{ ik('check') }}<strong>Exclusivity in your sector</strong><span>The option of an exclusive partnership with an athlete in your industry.</span></li>
         <li>{{ ik('check') }}<strong>Marketing and your own campaigns</strong><span>Professional photo and video, social media content, interviews and PR.</span></li>
         <li>{{ ik('check') }}<strong>Measurable results and reporting</strong><span>Regular reviews of campaigns, reach and how the partnership is delivering.</span></li>
@@ -71,17 +71,6 @@
         <li>{{ ik('graf') }}Regular reporting</li>
       </ul>
     </div>
-    <div class="clenstvi odhal">
-      <h2 class="h2">ESM sponsorship <span class="zlaty-text">membership</span></h2>
-      <p>One membership. The whole athlete portfolio. Unlimited possibilities.</p>
-      <div class="clen-rady">
-        <div class="clen-rada"><b>Basic</b><span><strong>35,000&nbsp;CZK</strong> / 6&nbsp;months</span></div>
-        <div class="clen-rada clen-rada--top"><b>Professional</b><span><strong>60,000&nbsp;CZK</strong> / 12&nbsp;months</span></div>
-        <div class="clen-rada"><b>Elite</b><span><strong>120,000&nbsp;CZK</strong> / 12&nbsp;months</span></div>
-      </div>
-      <a class="btn" href="{{ url('sponzoring') }}#clenstvi">Choose a membership {{ ik('sipka') }}</a>
-      <p class="pozn">Membership prices in this proposal are illustrative.</p>
-    </div>
   </div>
 </section>
 
@@ -91,7 +80,7 @@
     <div>
       <h2 class="kroky-nadpis">How does a partnership work?</h2>
       <ol class="kroky" role="list">
-        <li>{{ ik('clen') }}<strong>Membership</strong><span>You choose a package and activate your access.</span></li>
+        <li>{{ ik('clen') }}<strong>Package</strong><span>You choose a partner package or an individual partnership.</span></li>
         <li>{{ ik('lupa') }}<strong>Choosing athletes</strong><span>You pick as many athletes as you like.</span></li>
         <li>{{ ik('ruce') }}<strong>Partnership agreement</strong><span>We agree the format, scope and terms.</span></li>
         <li>{{ ik('rust') }}<strong>Delivery and growth</strong><span>Together we run the campaigns and review the results.</span></li>

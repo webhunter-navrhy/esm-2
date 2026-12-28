@@ -1,24 +1,39 @@
 {% extends "_base.html" %}
-{% from '_makra.html' import hlava %}
+{% from '_registrace_sportovec.html' import pruvodce %}
 {% from '_formular.html' import formular %}
 {% set titulek = 'Sign up – European Sports Management' %}
 {% set popis = 'Sign up to the ESM platform as an athlete, a company or sponsor, a sports organisation or an investor. Each account type has its own workspace.' %}
 {% set cesta = 'registrace/' %}
 {% set aktivni = 'registrace' %}
 {% block obsah %}
-{{ hlava('Create your account', 'Tell us who you are. Each account type has its own form and its own workspace once you log in. ESM reviews and approves every registration.', 'Sign up') }}
-
-<section class="sekce" style="padding-top:0">
+{% set rs = data.reg_sportovec %}
+<header class="rs-hlava">
   <div class="wrap">
-    <div class="reg-typy" data-vyber="#registrace">
+    <h1 data-reg-nadpis>{{ rs.nadpis }}</h1>
+    <p class="rs-podnadpis" data-jen="sportovec">{{ rs.podnadpis }}</p>
+    <p class="lead" data-jen="sportovec">{{ rs.uvod }}</p>
+    <p class="lead" data-mimo="sportovec" hidden>{{ rs.uvod_ostatni }}</p>
+  </div>
+  <div class="rs-hlava-foto" aria-hidden="true">
+    <div>{{ img('zapasnik-1.jpg', '', sizes='(max-width: 940px) 40vw, 24vw', eager=True) }}</div>
+    <div>{{ img('fitness-portret.jpg', '', sizes='(max-width: 940px) 40vw, 24vw', eager=True) }}</div>
+    <div>{{ img('hokej.jpg', '', sizes='(max-width: 940px) 90vw, 50vw', eager=True) }}</div>
+  </div>
+</header>
+
+<section class="sekce" style="padding-top:clamp(1.8rem,3vw,2.6rem)">
+  <div class="wrap">
+    <p class="rs-typ-popis">{{ rs.typ_popis }}</p>
+    <div class="reg-typy reg-typy--nizke" data-vyber="#registrace">
       {% for r in data.registrace %}
-      <button type="button" class="reg-typ" data-hodnota="{{ r.id }}" data-nazev="{{ r.nazev }}" data-info="{{ r.text }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+      <button type="button" class="reg-typ" data-hodnota="{{ r.id }}" data-nazev="{{ r.nazev }}" data-info="{{ r.text }}" data-nadpis="{{ rs.nadpisy[r.id] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
         {{ img(r.foto, '', sizes='(max-width: 900px) 50vw, 25vw') }}
         <strong>{{ r.nazev }}</strong><span>{{ r.text }}</span>
       </button>
       {% endfor %}
     </div>
-    <div class="kontakt-grid">
+    {{ pruvodce(rs, site) }}
+    <div class="kontakt-grid" data-mimo="sportovec" hidden>
       {{ formular('registrace', tlacitko='Submit registration', typy=data.registrace, zprava='Notes', zprava_ph='Anything else we should know', info=' ') }}
       <dl class="kontakt-boky">
         <div><dt>What happens next</dt><dd>ESM reviews your registration and sends you access to your account. Public details appear on the website only after approval.</dd></div>

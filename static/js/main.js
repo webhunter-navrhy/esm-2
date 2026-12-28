@@ -278,6 +278,10 @@ var Kosik = (function () {
       tlacitka.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
       if (!form) return;
       var h = t.dataset.hodnota;
+      $$('[data-jen]').forEach(function (x) { x.hidden = x.dataset.jen !== h; });
+      $$('[data-mimo]').forEach(function (x) { x.hidden = x.dataset.mimo === h; });
+      var nadpis = document.querySelector('[data-reg-nadpis]');
+      if (nadpis && t.dataset.nadpis) nadpis.textContent = t.dataset.nadpis;
       var typ = form.querySelector('input[name="typ"]');
       if (typ) typ.value = t.dataset.nazev || h;
       var predmet = form.querySelector('input[name="_subject"]');
@@ -318,6 +322,151 @@ var Kosik = (function () {
         .catch(function () { stav.textContent = t('Odeslání se nepodařilo. Napište nám prosím e-mailem.', 'Sending failed. Please e-mail us instead.'); });
     });
   });
+})();
+
+// ---------- registrace sportovce: osm kroků ----------
+(function () {
+  var form = document.getElementById('registrace-sportovec');
+  if (!form) return;
+  var MAX = 10 * 1024 * 1024;
+  var panely = $$('.rs-panel', form);
+  var boky = $$('.rs-kroky button');
+  var dal = form.querySelector('.rs-dal'), zpet = form.querySelector('.rs-zpet');
+  var stav = form.querySelector('.formular-stav');
+  var ted = 0;
+  var klid = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  form.noValidate = true;
+
+  function chybaPole(el) {
+    if (el.type === 'file' && el.files[0]) {
+      if (el.files[0].size > MAX) return t('Soubor je větší než 10 MB.', 'The file is larger than 10 MB.');
+      var pripony = el.accept.split(','), jmeno = el.files[0].name.toLowerCase();
+      if (!pripony.some(function (p) { return jmeno.slice(-p.length) === p; })) return t('Tento typ souboru nejde nahrát.', 'This file type is not supported.');
+    }
+    if (el.name === 'narozeni' && el.value && new Date(el.value) > new Date()) return t('Datum narození nemůže být v budoucnosti.', 'Date of birth cannot be in the future.');
+    if (el.name === 'souhlas_zdravi' && !el.checked && $$('[data-zdravi]', form).some(function (z) { return z.value.trim(); })) {
+      return t('Vyplnili jste zdravotní údaje, potřebujeme k nim váš souhlas.', 'You filled in health information, so we need your consent.');
+    }
+    if (el.required && el.type !== 'checkbox' && el.type !== 'file' && !el.value.trim()) return t('Vyplňte prosím toto pole.', 'Please fill in this field.');
+    if (el.validity.valid) return '';
+    if (el.validity.valueMissing) return el.type === 'checkbox' ? t('Bez potvrzení nejde žádost odeslat.', 'The application cannot be sent without this.') : t('Vyplňte prosím toto pole.', 'Please fill in this field.');
+    if (el.type === 'email') return t('Zkontrolujte prosím e-mail.', 'Please check the e-mail address.');
+    if (el.type === 'url') return t('Zadejte celý odkaz včetně https://', 'Enter the full link including https://');
+    return t('Zkontrolujte prosím hodnotu.', 'Please check the value.');
+  }
+  function ukaz(el, text) {
+    var pole = el.closest('.rs-pole');
+    if (!pole) return;
+    var p = pole.querySelector('.rs-chyba');
+    pole.classList.toggle('chyba', !!text);
+    if (!text) { if (p) p.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return; }
+    if (!p) { p = document.createElement('p'); p.className = 'rs-chyba'; p.id = el.id + '-chyba'; pole.appendChild(p); }
+    p.textContent = text;
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', p.id);
+  }
+  function over(i, potichu) {
+    var prvni = null;
+    $$('input[id], select, textarea', panely[i]).forEach(function (el) {
+      var ch = chybaPole(el);
+      if (!potichu) ukaz(el, ch);
+      if (ch && !prvni) prvni = el;
+    });
+    return prvni;
+  }
+  function otevri(i, posun) {
+    ted = i;
+    panely.forEach(function (p, n) {
+      var ano = n === i;
+      p.classList.toggle('otevreny', ano);
+      p.querySelector('h2 button').setAttribute('aria-expanded', ano ? 'true' : 'false');
+      p.querySelector('.rs-telo').hidden = !ano;
+    });
+    boky.forEach(function (b, n) {
+      if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.parentNode.classList.toggle('hotovo', n < i && !over(n, true));
+    });
+    $$('.rs-postup em', form).forEach(function (e, n) { e.classList.toggle('plny', n <= i); });
+    form.querySelector('[data-krok]').textContent = i + 1;
+    zpet.disabled = i === 0;
+    dal.querySelector('span').textContent = i === panely.length - 1 ? dal.dataset.odeslat : dal.dataset.dal;
+    stav.textContent = '';
+    if (posun) {
+      panely[i].querySelector('h2 button').focus({ preventScroll: true });
+      panely[i].scrollIntoView({ behavior: klid ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  $$('.rs [data-na]').forEach(function (b) { b.addEventListener('click', function () { otevri(+b.dataset.na, true); }); });
+  zpet.addEventListener('click', function () { if (ted) otevri(ted - 1, true); });
+
+  form.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.type === 'file') {
+      var nazev = el.parentNode.querySelector('[data-nazev-souboru]');
+      nazev.dataset.puvodni = nazev.dataset.puvodni || nazev.textContent;
+      nazev.textContent = el.files[0] ? el.files[0].name : nazev.dataset.puvodni;
+      var nahled = el.closest('.rs-soubor').querySelector('.rs-nahled');
+      var ch = chybaPole(el);
+      ukaz(el, ch);
+      if (nahled) {
+        if (nahled.dataset.url) URL.revokeObjectURL(nahled.dataset.url);
+        var u = el.files[0] && !ch ? URL.createObjectURL(el.files[0]) : '';
+        nahled.dataset.url = u;
+        nahled.style.backgroundImage = u ? 'url(' + u + ')' : '';
+        nahled.classList.toggle('ma', !!u);
+      }
+    } else if (el.id && el.closest('.chyba')) ukaz(el, chybaPole(el));
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var spatne = over(ted);
+    if (spatne) { spatne.focus(); return; }
+    if (ted < panely.length - 1) { otevri(ted + 1, true); return; }
+    for (var i = 0; i < panely.length; i++) {
+      spatne = over(i);
+      if (spatne) {
+        otevri(i, true);
+        spatne.focus({ preventScroll: true });
+        stav.textContent = t('V tomto kroku ještě něco chybí. Doplňte prosím označená pole.', 'Something is still missing in this step. Please complete the highlighted fields.');
+        return;
+      }
+    }
+    if (form.querySelector('.past input').value) return;
+    var endpoint = form.dataset.endpoint;
+    if (form.dataset.demo === '1' || !endpoint) { stav.textContent = form.dataset.demoText; return; }
+    dal.disabled = true;
+    stav.textContent = t('Odesílám…', 'Sending…');
+    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); stav.textContent = t('Děkujeme, žádost byla odeslána.', 'Thank you, your application has been sent.'); })
+      .catch(function () { dal.disabled = false; stav.textContent = t('Odeslání se nepodařilo. Napište nám prosím e-mailem.', 'Sending failed. Please e-mail us instead.'); });
+  });
+  otevri(0, false);
+})();
+
+// ---------- výběr partnerského balíčku se propíše do objednávky ----------
+(function () {
+  var form = document.getElementById('objednavka');
+  if (form && form.tagName !== 'FORM') form = form.querySelector('form');
+  var zprava = form && form.querySelector('textarea[name="zprava"]');
+  if (!zprava) return;
+  var posledni = '';
+  function zapis(id) {
+    var a = document.querySelector('[data-balicek="' + id + '"]');
+    if (!a) return;
+    var veta = t('Mám zájem o partnerský balíček ', 'I am interested in the partner package ') + a.dataset.balicekText + '.';
+    zprava.value = posledni && zprava.value.indexOf(posledni) > -1 ? zprava.value.replace(posledni, veta) : (zprava.value ? zprava.value + '\n' : '') + veta;
+    posledni = veta;
+  }
+  $$('[data-balicek]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      zapis(a.dataset.balicek);
+      document.getElementById('objednavka').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  var b = new URLSearchParams(location.search).get('balicek');
+  if (/^(bronze|silver|gold)$/.test(b || '')) zapis(b);
 })();
 
 // ---------- reveal ----------

@@ -1,9 +1,10 @@
 {% extends "_base.html" %}
 {% from '_makra.html' import sportovec_karta, ik %}
 {% set titulek = 'ESM – sportovci, reklama a sponzoring na jedné platformě' %}
-{% set popis = 'ESM propojuje sportovce, sportovní organizace, firmy, sponzory a investory. Sponzorské členství, prezentace sportovců, reklama na webu, sítích, vybavení i akcích.' %}
+{% set popis = 'ESM propojuje sportovce, sportovní organizace, firmy, sponzory a investory. Partnerské balíčky, prezentace sportovců, reklama na webu, sítích, vybavení i akcích.' %}
 {% set cesta = '' %}
 {% set aktivni = '' %}
+{% from '_balicky.html' import balicky %}
 {% block obsah %}
 <section class="hero2 prach">
   <div class="wrap hero2-grid">
@@ -12,7 +13,7 @@
       <h1>Staňte se partnerem sportovců <span class="zlaty-text">s&nbsp;budoucností</span></h1>
       <p class="lead">Podpořte zavedené profesionály, rostoucí sportovní osobnosti i&nbsp;začínající talenty a&nbsp;budujte s&nbsp;námi dlouhodobé partnerství, které posílí vaši značku v&nbsp;celé Evropě.</p>
       <div class="tlacitka">
-        <a class="btn" href="{{ url('sponzoring') }}#clenstvi">Získat sponzorské členství {{ ik('sipka') }}</a>
+        <a class="btn" href="{{ url('reklama') }}#balicky">Vybrat partnerský balíček {{ ik('sipka') }}</a>
         <a class="btn btn--obrys" href="{{ url('o-nas') }}"><span class="btn-play">{{ ik('play') }}</span>Představení ESM</a>
       </div>
     </div>
@@ -47,7 +48,7 @@
       <h2 class="h2">Proč spolupracovat s&nbsp;<span class="zlaty-text">ESM?</span></h2>
       <ul class="fajfky" role="list">
         <li>{{ ik('check') }}<strong>Výběr z&nbsp;širokého portfolia sportovců</strong><span>Zavedení profesionálové, rostoucí sportovci i&nbsp;začínající talenty.</span></li>
-        <li>{{ ik('check') }}<strong>Neomezený počet sportovců</strong><span>V&nbsp;rámci členství si můžete vybrat a&nbsp;spolupracovat s&nbsp;libovolným počtem sportovců napříč různými sporty a&nbsp;zeměmi.</span></li>
+        <li>{{ ik('check') }}<strong>Neomezený počet sportovců</strong><span>Můžete si vybrat a&nbsp;spolupracovat s&nbsp;libovolným počtem sportovců napříč různými sporty a&nbsp;zeměmi.</span></li>
         <li>{{ ik('check') }}<strong>Exkluzivita v&nbsp;oboru</strong><span>Možnost výhradního partnerství se sportovcem ve vašem odvětví.</span></li>
         <li>{{ ik('check') }}<strong>Marketing a&nbsp;vlastní kampaně</strong><span>Profesionální foto, video, obsah pro sociální sítě, rozhovory a&nbsp;PR.</span></li>
         <li>{{ ik('check') }}<strong>Měřitelné výsledky a&nbsp;reporting</strong><span>Pravidelné vyhodnocení kampaní, dosahu a&nbsp;plnění spolupráce.</span></li>
@@ -69,17 +70,6 @@
         <li>{{ ik('graf') }}Pravidelný reporting</li>
       </ul>
     </div>
-    <div class="clenstvi odhal">
-      <h2 class="h2">Sponzorské členství <span class="zlaty-text">ESM</span></h2>
-      <p>Jedno členství. Celé portfolio sportovců. Neomezené možnosti.</p>
-      <div class="clen-rady">
-        <div class="clen-rada"><b>Basic</b><span><strong>35&nbsp;000&nbsp;Kč</strong> / 6&nbsp;měsíců</span></div>
-        <div class="clen-rada clen-rada--top"><b>Professional</b><span><strong>60&nbsp;000&nbsp;Kč</strong> / 12&nbsp;měsíců</span></div>
-        <div class="clen-rada"><b>Elite</b><span><strong>120&nbsp;000&nbsp;Kč</strong> / 12&nbsp;měsíců</span></div>
-      </div>
-      <a class="btn" href="{{ url('sponzoring') }}#clenstvi">Vybrat členství {{ ik('sipka') }}</a>
-      <p class="pozn">Ceny členství jsou v&nbsp;návrhu ilustrační.</p>
-    </div>
   </div>
 </section>
 
@@ -89,7 +79,7 @@
     <div>
       <h2 class="kroky-nadpis">Jak spolupráce funguje?</h2>
       <ol class="kroky" role="list">
-        <li>{{ ik('clen') }}<strong>Členství</strong><span>Zvolíte si balíček a&nbsp;aktivujete přístup.</span></li>
+        <li>{{ ik('clen') }}<strong>Balíček</strong><span>Vyberete si partnerský balíček nebo individuální spolupráci.</span></li>
         <li>{{ ik('lupa') }}<strong>Výběr sportovců</strong><span>Vyberete si libovolný počet sportovců.</span></li>
         <li>{{ ik('ruce') }}<strong>Dohoda o&nbsp;spolupráci</strong><span>Stanovíme formu, rozsah a&nbsp;podmínky.</span></li>
         <li>{{ ik('rust') }}<strong>Realizace a&nbsp;růst</strong><span>Společně realizujeme kampaně a&nbsp;vyhodnocujeme výsledky.</span></li>
@@ -134,17 +124,7 @@
       <div><p class="nadpis-maly">Reklama</p><h2>Vaše logo <span class="zlaty-text">u&nbsp;sportovců</span></h2></div>
       <p class="muted">Vyberte si balíček na celou sezónu, nebo si reklamu sestavte po jednotlivých místech. Základní reklama na webu je od 9&nbsp;990&nbsp;Kč ročně.</p>
     </div>
-    <div class="balicky">
-      <div class="balicek balicek--bronze odhal"><h3>Bronze</h3><p class="balicek-cena">50&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
-        <ul role="list"><li>{{ ik('check') }}Logo na webu ESM</li><li>{{ ik('check') }}Zmínka na sociálních sítích</li><li>{{ ik('check') }}Logo v&nbsp;profilu sportovce</li></ul>
-        <a class="btn btn--obrys" href="{{ url('reklama') }}#balicky">Vybrat balíček</a></div>
-      <div class="balicek balicek--silver odhal"><h3>Silver</h3><p class="balicek-cena">120&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
-        <ul role="list"><li>{{ ik('check') }}Vše z&nbsp;Bronze</li><li>{{ ik('check') }}Logo na dresu nebo trenýrkách</li><li>{{ ik('check') }}Příspěvky sportovců s&nbsp;produktem</li></ul>
-        <a class="btn btn--obrys" href="{{ url('reklama') }}#balicky">Vybrat balíček</a></div>
-      <div class="balicek balicek--gold odhal"><span class="balicek-stuha">Doporučujeme</span><h3>Gold</h3><p class="balicek-cena">300&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
-        <ul role="list"><li>{{ ik('check') }}Logo na vybavení sportovců</li><li>{{ ik('check') }}Reklama na akcích a&nbsp;galavečerech</li><li>{{ ik('check') }}Kampaň na sítích a&nbsp;v&nbsp;podcastu</li><li>{{ ik('check') }}Hlavní pozice na webu ESM</li></ul>
-        <a class="btn" href="{{ url('reklama') }}#balicky">Vybrat balíček</a></div>
-    </div>
+    {{ balicky(data.balicky, url('reklama'), url('kontakt')) }}
     <div class="tlacitka" style="margin-top:2rem;justify-content:center"><a class="btn btn--text" href="{{ url('reklama') }}">Sestavit reklamu po místech</a></div>
   </div>
 </section>

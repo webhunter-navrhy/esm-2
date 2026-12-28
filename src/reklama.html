@@ -6,6 +6,7 @@
 {% set popis = 'Reklamní platforma ESM: logo na webu, na sociálních sítích sportovců, v podcastech, na vybavení i na akcích. Základní reklama 9 990 Kč za rok.' %}
 {% set cesta = 'reklama/' %}
 {% set aktivni = 'reklama' %}
+{% from '_balicky.html' import balicky %}
 {% block obsah %}
 {% call hlava('Kde bude vaše logo?', 'Reklamní prostor na webu, na sítích sportovců, v podcastech, na vybavení i na akcích. Vyberete místo, uvidíte cenu a dostupnost a objednáte.', 'Reklamní platforma', foto='uder.jpg', alt='Zápasník při úderu v ringu') %}
 <div class="tlacitka"><a class="btn" href="#vyber">Vybrat reklamu</a><a class="btn btn--obrys" href="{{ url('kontakt') }}?typ=reklama">Poptat reklamní spolupráci</a></div>
@@ -32,17 +33,7 @@
       <div><p class="nadpis-maly">Reklamní balíčky</p><h2>Celá sezóna <span class="zlaty-text">v&nbsp;jednom balíčku</span></h2></div>
       <p class="muted">Když nechcete skládat reklamu po jednotlivých místech, vyberte si balíček na celou sezónu. Základní reklama na webu zůstává za 9&nbsp;990&nbsp;Kč ročně.</p>
     </div>
-    <div class="balicky">
-      <div class="balicek balicek--bronze odhal"><h3>Bronze</h3><p class="balicek-cena">50&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
-        <ul role="list"><li>{{ ik('check') }}Logo na webu ESM</li><li>{{ ik('check') }}Zmínka na sociálních sítích</li><li>{{ ik('check') }}Logo v&nbsp;profilu sportovce</li></ul>
-        <a class="btn btn--obrys" href="#objednavka">Vybrat balíček</a></div>
-      <div class="balicek balicek--silver odhal"><h3>Silver</h3><p class="balicek-cena">120&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
-        <ul role="list"><li>{{ ik('check') }}Vše z&nbsp;Bronze</li><li>{{ ik('check') }}Logo na dresu nebo trenýrkách</li><li>{{ ik('check') }}Příspěvky sportovců s&nbsp;produktem</li></ul>
-        <a class="btn btn--obrys" href="#objednavka">Vybrat balíček</a></div>
-      <div class="balicek balicek--gold odhal"><span class="balicek-stuha">Doporučujeme</span><h3>Gold</h3><p class="balicek-cena">300&nbsp;000&nbsp;Kč<small>cena za sezónu (ilustrační)</small></p>
-        <ul role="list"><li>{{ ik('check') }}Logo na vybavení sportovců</li><li>{{ ik('check') }}Reklama na akcích a&nbsp;galavečerech</li><li>{{ ik('check') }}Kampaň na sítích a&nbsp;v&nbsp;podcastu</li><li>{{ ik('check') }}Hlavní pozice na webu ESM</li></ul>
-        <a class="btn" href="#objednavka">Vybrat balíček</a></div>
-    </div>
+    {{ balicky(data.balicky, url('reklama'), url('kontakt')) }}
   </div>
 </section>
 
@@ -68,7 +59,7 @@
       <p class="nadpis-maly">Jak vzniká cena</p>
       <h2 class="h2">Každé místo má svou hodnotu</h2>
       <p>Logo na rukavicích profesionála v&nbsp;přímém přenosu má jinou cenu než banner v&nbsp;kategorii juniorů. ESM cenu určuje podle osmi kritérií a&nbsp;u&nbsp;větších spoluprací ji domlouvá individuálně.</p>
-      <p class="pozn-navrh">Ceny v&nbsp;návrhu (kromě základní reklamy 9&nbsp;990&nbsp;Kč/rok) jsou ilustrační. Skutečný ceník nastaví ESM v&nbsp;administraci.</p>
+      <p class="pozn-navrh">Ceny v&nbsp;návrhu (kromě základní reklamy 9&nbsp;990&nbsp;Kč/rok a&nbsp;partnerských balíčků) jsou ilustrační. Skutečný ceník nastaví ESM v&nbsp;administraci.</p>
     </div>
     <ul class="seznam seznam--sloupce odhal" role="list">
       <li>Velikost loga</li><li>Umístění</li><li>Viditelnost</li><li>Délka kampaně</li><li>Počet oslovených lidí</li><li>Popularita sportovce</li><li>Dosah kanálu</li><li>Výhradnost</li>

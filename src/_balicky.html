@@ -1,0 +1,22 @@
+{# Partnerské balíčky Bronze / Silver / Gold + individuální partnerství. Texty: _data/balicky.json #}
+{% from '_makra.html' import ik %}
+{% macro balicky(b, reklama, kontakt) -%}
+<div class="balicky">
+  {% for x in b.balicky %}
+  <div class="balicek balicek--{{ x.id }} odhal">
+    {% if x.id == 'gold' %}<span class="balicek-stuha">{{ b.stuha }}</span>{% endif %}
+    <h3>{{ x.nazev }}</h3>
+    <p class="balicek-cena">{{ x.cena }} <small>/ {{ b.sezona }}</small></p>
+    <p class="balicek-role">{{ x.role }}</p>
+    <p class="balicek-popis">{{ x.popis }}</p>
+    <p class="balicek-soucast">{{ b.soucast }}</p>
+    <ul role="list">{% for i in x.body %}<li>{{ ik('check') }}<span>{{ i }}</span></li>{% endfor %}</ul>
+    <a class="btn{% if x.id != 'gold' %} btn--obrys{% endif %}" href="{{ reklama }}?balicek={{ x.id }}#objednavka" data-balicek="{{ x.id }}" data-balicek-text="{{ x.nazev }} ({{ x.cena }} / {{ b.sezona }})">{{ b.vybrat }}</a>
+  </div>
+  {% endfor %}
+</div>
+<div class="individualni odhal">
+  <div><h3>{{ b.ind.nazev }}</h3><p class="individualni-otazka">{{ b.ind.otazka }}</p><p>{{ b.ind.text }}</p></div>
+  <div><p class="individualni-cena">{{ b.ind.cena }}</p><p>{{ b.ind.vyzva }}</p><a class="btn" href="{{ kontakt }}?typ=reklama">{{ b.ind.tlacitko }}</a></div>
+</div>
+{%- endmacro %}

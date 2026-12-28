@@ -1,0 +1,75 @@
+{
+ "sezona": "sezona",
+ "soucast": "Součástí balíčku",
+ "vybrat": "Vybrat balíček",
+ "stuha": "Doporučujeme",
+ "balicky": [
+  {
+   "id": "bronze",
+   "nazev": "Bronze",
+   "cena": "50 000 Kč",
+   "role": "Oficiální partner ESM",
+   "popis": "Ideální vstupní balíček pro společnosti, které chtějí začít budovat svou značku prostřednictvím sportovního prostředí.",
+   "body": [
+    "Logo společnosti na oficiálním webu ESM v sekci partnerů",
+    "Logo v profilu jednoho vybraného sportovce",
+    "Představení společnosti na sociálních sítích ESM",
+    "2 samostatné příspěvky na sociálních sítích během sezony",
+    "4 zmínky ve stories ESM",
+    "Možnost prezentace produktů nebo služeb prostřednictvím sportovce",
+    "Zařazení společnosti do partnerské prezentace ESM",
+    "Oficiální status Bronze Partner"
+   ]
+  },
+  {
+   "id": "silver",
+   "nazev": "Silver",
+   "cena": "120 000 Kč",
+   "role": "Oficiální reklamní partner ESM",
+   "popis": "Rozšířená spolupráce určená společnostem, které chtějí získat výraznější viditelnost prostřednictvím sportovců, digitálního marketingu a reklamních aktivit.",
+   "body": [
+    "Všechny výhody balíčku Bronze",
+    "Logo společnosti na vybraném sportovním oblečení nebo tréninkovém vybavení jednoho sportovce",
+    "4 samostatné reklamní příspěvky na sociálních sítích ESM",
+    "8 reklamních stories během sezony",
+    "2 produktová nebo reklamní videa se sportovcem",
+    "Prezentace produktů a služeb prostřednictvím vybraného sportovce",
+    "Logo společnosti na vybraných propagačních materiálech ESM",
+    "Možnost reklamní prezentace na vybraných sportovních akcích",
+    "Přednostní možnost zapojení do společných marketingových kampaní",
+    "Oficiální status Silver Partner"
+   ]
+  },
+  {
+   "id": "gold",
+   "nazev": "Gold",
+   "cena": "300 000 Kč",
+   "role": "Strategický partner ESM",
+   "popis": "Nejvyšší standard partnerské spolupráce určený společnostem, které chtějí získat významné postavení v rámci sportovního a marketingového ekosystému ESM.",
+   "body": [
+    "Všechny výhody balíčku Silver",
+    "Výrazné logo společnosti na sportovním vybavení až tří vybraných sportovců",
+    "Přednostní reklamní pozice na hlavní stránce ESM",
+    "8 samostatných reklamních příspěvků na sociálních sítích ESM",
+    "16 reklamních stories během sezony",
+    "4 profesionální reklamní videa se sportovci",
+    "Prezentace společnosti v podcastech ESM, až 4 epizody",
+    "Reklamní prezentace na vybraných sportovních akcích a galavečerech",
+    "Možnost umístění reklamních bannerů na akcích ESM",
+    "Produktové kampaně prostřednictvím vybraných sportovců",
+    "Možnost společných reklamních kampaní a speciálních projektů",
+    "Přednostní možnost sjednání oborové exkluzivity",
+    "Čtvrtletní přehled realizovaných marketingových aktivit",
+    "Oficiální status Gold Partner"
+   ]
+  }
+ ],
+ "ind": {
+  "nazev": "Individuální partnerství",
+  "otazka": "Hledáte ještě výraznější prezentaci nebo chcete spojit svou značku přímo s konkrétním sportovcem, týmem či sportovním projektem?",
+  "text": "Pro naše strategické partnery připravujeme individuální reklamní a sponzorské spolupráce.",
+  "cena": "Individuální cena podle rozsahu spolupráce",
+  "vyzva": "Kontaktujte náš obchodní tým a připravíme nabídku odpovídající vašim obchodním cílům.",
+  "tlacitko": "Kontaktovat obchodní tým"
+ }
+}

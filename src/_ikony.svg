@@ -4,6 +4,9 @@
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
 <symbol id="i-dolu" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-srdce" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1Z"/><path d="M6.5 12h3l1.5-2.5 2 4.5 1.5-2h3"/></symbol>
+<symbol id="i-dokument" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.500v15A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V8Z"/><path d="M14 3v5h5M8.500 14.500l2.300 2.300 4.700-4.700"/></symbol>
+<symbol id="i-nahrat" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.500 8.500M12 4l4.500 4.500M4 15.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-3.500"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-terc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="m14 10 6-6M17 4h3v3"/></symbol>
 <symbol id="i-graf" viewBox="0 0 24 24"><path d="M4 20V15M9.5 20v-7.5M15 20V10M20.5 20V6"/><path d="m3 11 6-5 4 3 7-6"/><path d="M17 3h3v3"/></symbol>

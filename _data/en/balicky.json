@@ -1,0 +1,75 @@
+{
+ "sezona": "season",
+ "soucast": "What’s included",
+ "vybrat": "Choose package",
+ "stuha": "Recommended",
+ "balicky": [
+  {
+   "id": "bronze",
+   "nazev": "Bronze",
+   "cena": "50,000 CZK",
+   "role": "Official ESM partner",
+   "popis": "The ideal entry package for companies that want to start building their brand through sport.",
+   "body": [
+    "Company logo in the partner section of the official ESM website",
+    "Logo on the profile of one selected athlete",
+    "Introduction of your company on ESM social media",
+    "2 dedicated social media posts during the season",
+    "4 mentions in ESM stories",
+    "Option to present products or services through an athlete",
+    "Inclusion in the ESM partner presentation",
+    "Official Bronze Partner status"
+   ]
+  },
+  {
+   "id": "silver",
+   "nazev": "Silver",
+   "cena": "120,000 CZK",
+   "role": "Official ESM advertising partner",
+   "popis": "An extended partnership for companies that want greater visibility through athletes, digital marketing and advertising.",
+   "body": [
+    "All the benefits of the Bronze package",
+    "Company logo on selected sportswear or training equipment of one athlete",
+    "4 dedicated advertising posts on ESM social media",
+    "8 advertising stories during the season",
+    "2 product or advertising videos with an athlete",
+    "Presentation of products and services through a selected athlete",
+    "Company logo on selected ESM promotional materials",
+    "Option to advertise at selected sports events",
+    "Priority option to join shared marketing campaigns",
+    "Official Silver Partner status"
+   ]
+  },
+  {
+   "id": "gold",
+   "nazev": "Gold",
+   "cena": "300,000 CZK",
+   "role": "Strategic ESM partner",
+   "popis": "The highest level of partnership, for companies that want a prominent position within the ESM sports and marketing ecosystem.",
+   "body": [
+    "All the benefits of the Silver package",
+    "Prominent company logo on the equipment of up to three selected athletes",
+    "Priority advertising position on the ESM home page",
+    "8 dedicated advertising posts on ESM social media",
+    "16 advertising stories during the season",
+    "4 professional advertising videos with athletes",
+    "Company features in ESM podcasts, up to 4 episodes",
+    "Advertising at selected sports events and gala evenings",
+    "Option to place advertising banners at ESM events",
+    "Product campaigns with selected athletes",
+    "Option of joint advertising campaigns and special projects",
+    "Priority option to agree sector exclusivity",
+    "Quarterly overview of completed marketing activities",
+    "Official Gold Partner status"
+   ]
+  }
+ ],
+ "ind": {
+  "nazev": "Individual partnership",
+  "otazka": "Looking for even greater exposure, or want to link your brand directly with a specific athlete, team or sports project?",
+  "text": "We prepare individual advertising and sponsorship partnerships for our strategic partners.",
+  "cena": "Individual price based on the scope of the partnership",
+  "vyzva": "Contact our sales team and we will prepare an offer that matches your business goals.",
+  "tlacitko": "Contact the sales team"
+ }
+}
