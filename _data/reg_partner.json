@@ -1,0 +1,538 @@
+{
+ "typ": "firma",
+ "nadpis": "Registrace reklamního partnera",
+ "podnadpis": "Pro reklamní a obchodní partnery ESM",
+ "uvod": "Vyplňte údaje o firmě a o tom, jak chcete být ve sportu vidět. Připravíme vám nabídku reklamních ploch, sportovců a akcí na míru.",
+ "proces_nadpis": "Jak začne spolupráce",
+ "proces": [
+  "Registrace partnera",
+  "Kontrola a ověření firmy",
+  "Návrh spolupráce na míru",
+  "Schválení a smlouva",
+  "Aktivace partnerského účtu",
+  "Spuštění kampaně"
+ ],
+ "kroky": [
+  {
+   "ikona": "dokument",
+   "nazev": "Údaje o firmě",
+   "podtitul": "Název, IČO, obor",
+   "popis": "Základní informace o vaší firmě",
+   "sekce": "Údaje o firmě",
+   "pole": [
+    {
+     "n": "firma_1",
+     "l": "Název firmy",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte název firmy",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "organization"
+    },
+    {
+     "n": "ico",
+     "l": "IČO",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte IČO",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "dic",
+     "l": "DIČ",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Pokud ho máte",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "sidlo",
+     "l": "Země sídla",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte zemi",
+     "m": [
+      "Česko",
+      "Slovensko",
+      "Albánie",
+      "Andorra",
+      "Belgie",
+      "Bělorusko",
+      "Bosna a Hercegovina",
+      "Bulharsko",
+      "Černá Hora",
+      "Dánsko",
+      "Estonsko",
+      "Finsko",
+      "Francie",
+      "Chorvatsko",
+      "Irsko",
+      "Island",
+      "Itálie",
+      "Kosovo",
+      "Kypr",
+      "Lichtenštejnsko",
+      "Litva",
+      "Lotyšsko",
+      "Lucembursko",
+      "Maďarsko",
+      "Malta",
+      "Moldavsko",
+      "Monako",
+      "Německo",
+      "Nizozemsko",
+      "Norsko",
+      "Polsko",
+      "Portugalsko",
+      "Rakousko",
+      "Rumunsko",
+      "Řecko",
+      "San Marino",
+      "Severní Makedonie",
+      "Slovinsko",
+      "Srbsko",
+      "Španělsko",
+      "Švédsko",
+      "Švýcarsko",
+      "Turecko",
+      "Ukrajina",
+      "Velká Británie",
+      "Jiná země"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "mesto",
+     "l": "Město",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte město",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "address-level2"
+    },
+    {
+     "n": "adresa",
+     "l": "Adresa (nepovinné)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Ulice a číslo domu",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "street-address"
+    },
+    {
+     "n": "obor",
+     "l": "Obor podnikání",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Sportovní vybavení a oblečení",
+      "Výživa a zdraví",
+      "Potraviny a nápoje",
+      "Automobily a doprava",
+      "Finance a pojištění",
+      "Technologie a média",
+      "Stavebnictví a reality",
+      "Služby",
+      "Jiný"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "web",
+     "l": "Web",
+     "t": "url",
+     "r": 0,
+     "s": 1,
+     "p": "https://",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "foto",
+     "l": "Logo firmy",
+     "t": "foto",
+     "r": 0,
+     "s": 1,
+     "p": "Nahrát logo",
+     "m": [],
+     "h": "JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "user",
+   "nazev": "Kontaktní osoba",
+   "podtitul": "S kým se domluvíme",
+   "popis": "Kdo má spolupráci na starosti",
+   "sekce": "Kontaktní osoba",
+   "pole": [
+    {
+     "n": "jmeno",
+     "l": "Jméno",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte své jméno",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "given-name"
+    },
+    {
+     "n": "prijmeni",
+     "l": "Příjmení",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte své příjmení",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "family-name"
+    },
+    {
+     "n": "funkce",
+     "l": "Funkce",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Např. jednatel, marketing",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "email",
+     "l": "E-mail",
+     "t": "email",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte svůj e-mail",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "email"
+    },
+    {
+     "n": "telefon",
+     "l": "Telefon",
+     "t": "tel",
+     "r": 1,
+     "s": 1,
+     "p": "+420 … / mezinárodní formát",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "tel"
+    },
+    {
+     "n": "jazyk",
+     "l": "Preferovaný jazyk",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte jazyk",
+     "m": [
+      "Čeština",
+      "Slovenština",
+      "Angličtina",
+      "Němčina",
+      "Polština",
+      "Jiný"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "ruce",
+   "nazev": "Typ spolupráce",
+   "podtitul": "Reklama nebo obchod",
+   "popis": "Kde chcete být vidět a co nabízíte",
+   "sekce": "Typ spolupráce",
+   "pole": [
+    {
+     "n": "partnerstvi",
+     "l": "Druh partnerství",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Reklamní partner",
+      "Obchodní partner (produkty a služby)",
+      "Obojí"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "plochy",
+     "l": "O jakou reklamu máte zájem",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Web ESM",
+      "Sociální sítě sportovců",
+      "Podcasty a média",
+      "Vybavení a oblečení",
+      "Sportovní akce",
+      "Ring a klec"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "sporty",
+     "l": "Sporty",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "MMA",
+      "Box",
+      "Kickbox / K-1",
+      "Grappling",
+      "Hokej",
+      "Fotbal",
+      "Atletika",
+      "Fitness",
+      "Jiný sport"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "nabidka",
+     "l": "Co nabízíte sportovcům a ESM",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "Produkty, služby, slevy – vyplňte, pokud chcete být obchodní partner",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "megafon",
+   "nazev": "Kampaň a rozpočet",
+   "podtitul": "Cíl, trhy, částka",
+   "popis": "Orientační představa, podle které připravíme nabídku",
+   "sekce": "Kampaň a rozpočet",
+   "pole": [
+    {
+     "n": "cil",
+     "l": "Hlavní cíl",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Zviditelnit značku",
+      "Prodávat produkty",
+      "Uvést novinku",
+      "Spojit se s konkrétním sportovcem",
+      "Jiný"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "rozpocet",
+     "l": "Orientační rozpočet za rok",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Do 50 000 Kč",
+      "50 000 – 200 000 Kč",
+      "200 000 – 500 000 Kč",
+      "Nad 500 000 Kč",
+      "Zatím nevím"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "kdy",
+     "l": "Kdy chcete začít",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Co nejdřív",
+      "Do 3 měsíců",
+      "Do půl roku",
+      "Jen zjišťuji možnosti"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "trhy",
+     "l": "Cílové trhy",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Česko",
+      "Slovensko",
+      "Německo",
+      "Rakousko",
+      "Polsko",
+      "Celá Evropa"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "kampan",
+     "l": "Představa o kampani",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "Co chcete propagovat a koho oslovit",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "check",
+   "nazev": "Dokumenty a potvrzení",
+   "podtitul": "Soubory, souhlas, odeslání",
+   "popis": "Podklady a souhlas se zpracováním údajů",
+   "sekce": "Dokumenty a potvrzení",
+   "pole": [
+    {
+     "n": "dok_cv",
+     "l": "Prezentace firmy",
+     "t": "file",
+     "r": 0,
+     "s": 1,
+     "p": "Vybrat soubor",
+     "m": [],
+     "h": "PDF, JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "dok_vysledky",
+     "l": "Výpis z rejstříku",
+     "t": "file",
+     "r": 0,
+     "s": 1,
+     "p": "Vybrat soubor",
+     "m": [],
+     "h": "PDF, JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "dok_smlouvy",
+     "l": "Podklady ke kampani",
+     "t": "file",
+     "r": 0,
+     "s": 1,
+     "p": "Vybrat soubor",
+     "m": [],
+     "h": "PDF, JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "poznamka",
+     "l": "Poznámka",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "Cokoli dalšího, co bychom měli vědět",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "pravdivost",
+     "l": "Potvrzuji, že uvedené údaje jsou pravdivé a úplné.",
+     "t": "souhlas",
+     "r": 1,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "souhlas",
+     "l": "Souhlasím se zpracováním osobních údajů pro posouzení žádosti o partnerství.",
+     "t": "souhlas",
+     "r": 1,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  }
+ ],
+ "kroky_popis": "Kroky registrace",
+ "zpet": "Zpět",
+ "dal": "Pokračovat",
+ "odeslat": "Odeslat žádost",
+ "krok": "Krok",
+ "z": "z",
+ "demo": "Formulář je vyplněný správně. Jde o ukázku, takže se nic neodeslalo."
+}

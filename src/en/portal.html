@@ -1,7 +1,8 @@
 {% extends "_base.html" %}
 {% from '_makra.html' import hlava %}
+{% from '_portal_ucet.html' import portal %}
 {% set titulek = 'Sample portal – European Sports Management' %}
-{% set popis = 'What athlete, company, organisation and investor accounts look like on the ESM platform, and what the admin includes. A preview with illustrative data.' %}
+{% set popis = 'What athlete, advertising partner, organiser and investor accounts look like on the ESM platform, and what the admin includes. A preview with illustrative data.' %}
 {% set cesta = 'portal/' %}
 {% set aktivni = 'portal' %}
 {% macro menu(nadpis, polozky, odznak={}) %}
@@ -11,14 +12,14 @@
 </div>
 {% endmacro %}
 {% block obsah %}
-{% call hlava('What you see after logging in', 'Each account type has its own workspace. Here is a preview of all five – athlete, company, organisation, investor and the ESM admin. The data is illustrative.', 'Sample portal') %}
+{% call hlava('What you see after logging in', 'Each account type has its own workspace. Here is a preview of all five – athlete, advertising partner, organiser, investor and the ESM admin. The data is illustrative.', 'Sample portal') %}
 <div class="tlacitka"><a class="btn" href="{{ url('registrace') }}">Create an account</a><a class="btn btn--obrys" href="#faze">How we will build the platform</a></div>
 {% endcall %}
 
 <section class="sekce" style="padding-top:0">
   <div class="wrap">
     <div class="role-taby portal-taby" data-taby data-param="ucet" role="tablist" aria-label="Account type">
-      {% for t in [('sportovec','Athlete'),('firma','Company and sponsor'),('organizace','Organisation'),('investor','Investor'),('admin','ESM admin')] %}
+      {% for t in [('sportovec','Athlete'),('firma','Advertising partner'),('organizace','Organiser'),('investor','Investor'),('admin','ESM admin')] %}
       <button type="button" role="tab" id="u-{{ t[0] }}" data-hodnota="{{ t[0] }}" aria-controls="up-{{ t[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span>{{ t[1] }}</span></button>
       {% endfor %}
     </div>
@@ -73,7 +74,7 @@
 
     {# ---------- COMPANY ---------- #}
     <div class="portal" id="up-firma" role="tabpanel" aria-labelledby="u-firma" hidden>
-      {{ menu('Company account', ['Overview','Company profile','Orders','Advertising campaigns','Advertising spaces','Sponsorships','Invoices','Payments','Messages'], {'Invoices': 1}) }}
+      {{ menu('Advertising partner', ['Overview','Company profile','Orders','Advertising campaigns','Advertising spaces','Sponsorships','Invoices','Payments','Messages'], {'Invoices': 1}) }}
       <div class="portal-telo">
         <div class="dlazdice">
           <div><span class="uzke">Live campaigns</span><strong>2</strong></div>
@@ -101,52 +102,9 @@
       </div>
     </div>
 
-    {# ---------- ORGANISATION ---------- #}
-    <div class="portal" id="up-organizace" role="tabpanel" aria-labelledby="u-organizace" hidden>
-      {{ menu('Organisation account', ['Overview','Organisation profile','Athletes','Events and competitions','Advertising offers','Sponsorship offers','Contacts']) }}
-      <div class="portal-telo">
-        <div class="dlazdice">
-          <div><span class="uzke">Athletes on profile</span><strong>14</strong></div>
-          <div><span class="uzke">Upcoming events</span><strong>2</strong></div>
-          <div><span class="uzke">Spaces on offer</span><strong>6</strong></div>
-          <div><span class="uzke">Company enquiries</span><strong>1 new</strong></div>
-        </div>
-        <div>
-          <h2 class="portal-nadpis">Events and competitions</h2>
-          <div class="tabulka-obal">
-            <table class="tabulka">
-              <thead><tr><th>Event</th><th>Date</th><th>Advertising spaces</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>Spring fight night</td><td>to be set by the organisation</td><td>ring, banner, changing room</td><td>2 spaces available</td></tr>
-                <tr><td>Junior tournament</td><td>to be set by the organisation</td><td>shirts, perimeter boards</td><td>all available</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {# ---------- INVESTOR ---------- #}
-    <div class="portal" id="up-investor" role="tabpanel" aria-labelledby="u-investor" hidden>
-      {{ menu('Investor account', ['Overview','Profile','Investment preferences','Projects','Selected athletes','Access requests','Messages'], {'Access requests': 1}) }}
-      <div class="portal-telo">
-        <div class="upozorneni">Your request for access to the <strong>Combat Sports Academy</strong> project is awaiting ESM approval and the organisation’s consent.</div>
-        <div>
-          <h2 class="portal-nadpis">Projects matching your preferences</h2>
-          <div class="tabulka-obal">
-            <table class="tabulka">
-              <thead><tr><th>Project</th><th>Sport</th><th>Opportunity type</th><th>Access</th></tr></thead>
-              <tbody>
-                <tr><td>Combat Sports Academy</td><td>MMA, boxing</td><td>organisation growth</td><td>on request</td></tr>
-                <tr><td>Junior ice hockey team</td><td>ice hockey</td><td>long-term support</td><td>public summary</td></tr>
-                <tr><td>Athletics talent</td><td>athletics</td><td>athlete support</td><td>on request</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p class="pozn-navrh">Non-public profiles and documents become visible to an investor only after ESM approval and with the consent of the athlete or organisation.</p>
-      </div>
-    </div>
+    {# ---------- ORGANIZÁTOR a INVESTOR podle maket klienta z 29. 12. 2026, data: portaly.json, zadost.json ---------- #}
+    {{ portal('organizace', data.portaly.organizace, data.portaly, data.zadost) }}
+    {{ portal('investor', data.portaly.investor, data.portaly) }}
 
     {# ---------- ADMIN ---------- #}
     <div class="portal" id="up-admin" role="tabpanel" aria-labelledby="u-admin" hidden>

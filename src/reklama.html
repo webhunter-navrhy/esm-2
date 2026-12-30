@@ -2,13 +2,13 @@
 {% from '_makra.html' import hlava, ik %}
 {% from '_konfigurator.html' import konfigurator %}
 {% from '_formular.html' import formular %}
-{% set titulek = 'Reklama ve sportu – European Sports Management' %}
+{% set titulek = 'Reklamní partneři – European Sports Management' %}
 {% set popis = 'Reklamní platforma ESM: logo na webu, na sociálních sítích sportovců, v podcastech, na vybavení i na akcích. Základní reklama 9 990 Kč za rok.' %}
 {% set cesta = 'reklama/' %}
 {% set aktivni = 'reklama' %}
 {% from '_balicky.html' import balicky %}
 {% block obsah %}
-{% call hlava('Kde bude vaše logo?', 'Reklamní prostor na webu, na sítích sportovců, v podcastech, na vybavení i na akcích. Vyberete místo, uvidíte cenu a dostupnost a objednáte.', 'Reklamní platforma', foto='uder.jpg', alt='Zápasník při úderu v ringu') %}
+{% call hlava('Kde bude vaše logo?', 'Reklamní prostor na webu, na sítích sportovců, v podcastech, na vybavení i na akcích. Vyberete místo, uvidíte cenu a dostupnost a objednáte.', 'Reklamní partneři', foto='uder.jpg', alt='Zápasník při úderu v ringu') %}
 <div class="tlacitka"><a class="btn" href="#vyber">Vybrat reklamu</a><a class="btn btn--obrys" href="{{ url('kontakt') }}?typ=reklama">Poptat reklamní spolupráci</a></div>
 {% endcall %}
 
@@ -117,7 +117,7 @@
       <div class="typ odhal"><h3>Administrace ESM</h3><ul role="list"><li>pozice, ceny a&nbsp;dostupnost</li><li>doba trvání a&nbsp;schvalování</li><li>objednávky a&nbsp;platby</li><li>přidělování reklam sportovcům</li><li>obsazená místa a&nbsp;do kdy</li><li>upozornění před koncem smlouvy</li></ul></div>
       <div class="typ odhal"><h3>Statistiky kampaně</h3><ul role="list"><li>počet zobrazení</li><li>počet kliknutí</li><li>dosah</li><li>doba zobrazení</li><li>výkonnost reklamy</li></ul></div>
     </div>
-    <div class="tlacitka" style="margin-top:2rem"><a class="btn btn--obrys" href="{{ url('portal') }}?ucet=firma">Ukázka účtu firmy</a></div>
+    <div class="tlacitka" style="margin-top:2rem"><a class="btn" href="{{ url('registrace') }}?typ=firma">Registrovat se jako reklamní partner</a><a class="btn btn--obrys" href="{{ url('portal') }}?ucet=firma">Ukázka účtu reklamního partnera</a></div>
   </div>
 </section>
 {% endblock %}

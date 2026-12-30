@@ -1,0 +1,513 @@
+{
+ "drobky": [
+  "Přehled",
+  "Žádosti o sportovce",
+  "Nová žádost"
+ ],
+ "nadpis": "Nová žádost",
+ "nadpis2": "o sportovce",
+ "uvod": "Požádejte ESM o zajištění zápasníka pro vaši akci.",
+ "kroky": [
+  {
+   "ikona": "ruce",
+   "nazev": "Informace o zápase",
+   "popis": "Zadejte základní údaje o zápase, abychom mohli vybrat vhodného soupeře a připravit nabídku.",
+   "pole": [
+    {
+     "n": "akce",
+     "l": "Název akce",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "ESM Fight Night 7"
+    },
+    {
+     "n": "datum",
+     "l": "Datum konání",
+     "t": "date",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "2027-02-28"
+    },
+    {
+     "n": "misto",
+     "l": "Místo konání",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "O2 universum, Praha"
+    },
+    {
+     "n": "typ_zapasu",
+     "l": "Typ zápasu",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "MMA (profesionální)",
+      "MMA (amatérský)",
+      "Box",
+      "Kickbox / K-1",
+      "Grappling"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "MMA (profesionální)"
+    },
+    {
+     "n": "vaha",
+     "l": "Váhová kategorie",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Do 57 kg (flyweight)",
+      "Do 61 kg (bantamweight)",
+      "Do 66 kg (featherweight)",
+      "Do 70 kg (lightweight)",
+      "Do 77 kg (welterweight)",
+      "Do 84 kg (middleweight)",
+      "Do 93 kg (light heavyweight)",
+      "Do 120 kg (heavyweight)",
+      "Smluvní váha"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Do 77 kg (welterweight)"
+    },
+    {
+     "n": "delka",
+     "l": "Požadovaná délka zápasu",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "3 × 5 minut (profesionální)",
+      "5 × 5 minut (titulový)",
+      "3 × 3 minuty",
+      "Jiná"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "3 × 5 minut (profesionální)"
+    },
+    {
+     "n": "souper",
+     "l": "Požadovaný soupeř / profil protivníka",
+     "t": "area",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "c": 500,
+     "v": "Rád bych zkušeného a atraktivního soupeře s podobnou bilancí. Preferuji bojovníka z EU, ideálně s aktivní kariérou a mediální přítomností."
+    },
+    {
+     "n": "vyhry",
+     "l": "Bilance soupeře: výhry",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Nerozhoduje",
+      "5+",
+      "10+",
+      "15+",
+      "20+"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "10+"
+    },
+    {
+     "n": "prohry",
+     "l": "Bilance soupeře: prohry",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Nerozhoduje",
+      "max. 3",
+      "max. 5",
+      "max. 10"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "max. 5"
+    },
+    {
+     "n": "odmena",
+     "l": "Nabízená odměna (purse) v CZK",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "150 000"
+    },
+    {
+     "n": "odmena_za",
+     "l": "Odměna je",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Za zápas",
+      "Za celou akci"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Za zápas"
+    },
+    {
+     "n": "dalsi",
+     "l": "Další informace / specifické požadavky",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "c": 1000,
+     "v": "Zajistit lékařskou prohlídku, vážení den před zápasem a veškerou logistiku (ubytování, dopravu). Možné navýšení odměny při atraktivní bilanci nebo mediálním jméně."
+    }
+   ],
+   "dal": "Pokračovat na výběr sportovce"
+  },
+  {
+   "ikona": "user",
+   "nazev": "Požadovaný sportovec",
+   "popis": "Upřesněte, koho hledáte. Když máte konkrétní jméno, napište ho.",
+   "pole": [
+    {
+     "n": "sportovec",
+     "l": "Konkrétní sportovec ESM (nepovinné)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Jméno, nebo nechte výběr na nás",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "pocet",
+     "l": "Počet sportovců",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "1",
+      "2",
+      "3",
+      "4 a více"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "1"
+    },
+    {
+     "n": "pohlavi",
+     "l": "Kategorie",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Muži",
+      "Ženy"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Muži"
+    },
+    {
+     "n": "puvod",
+     "l": "Odkud",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Česko a Slovensko",
+      "Evropská unie",
+      "Celý svět"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Evropská unie"
+    },
+    {
+     "n": "uroven",
+     "l": "Úroveň",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Amatér",
+      "Poloprofesionál",
+      "Profesionál"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Profesionál"
+    },
+    {
+     "n": "styl",
+     "l": "Styl zápasníka",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Nerozhoduje",
+      "Postoj",
+      "Zápas a parter",
+      "Univerzální"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Nerozhoduje"
+    },
+    {
+     "n": "media",
+     "l": "Co má sportovec udělat pro propagaci",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Tisková konference",
+      "Rozhovor nebo podcast",
+      "Příspěvky na sítích",
+      "Autogramiáda"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ],
+   "dal": "Pokračovat na finanční podmínky"
+  },
+  {
+   "ikona": "mince",
+   "nazev": "Finanční podmínky",
+   "popis": "Co je v odměně a co platíte navíc. Podle toho připravíme nabídku.",
+   "pole": [
+    {
+     "n": "bonus_vyhra",
+     "l": "Bonus za výhru v CZK (nepovinné)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Např. 50 000",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "bonus_dalsi",
+     "l": "Další bonusy (nepovinné)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Např. zápas večera",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "splatnost",
+     "l": "Termín výplaty",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "V den zápasu",
+      "Do 14 dnů po akci",
+      "Část předem, zbytek po akci"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Do 14 dnů po akci"
+    },
+    {
+     "n": "hradi",
+     "l": "Pořadatel navíc hradí",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Cestu",
+      "Ubytování",
+      "Stravu",
+      "Lékařskou prohlídku",
+      "Doprovod trenéra"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "reklama",
+     "l": "Reklama na vybavení sportovce",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Vyberte",
+     "m": [
+      "Partneři akce i sportovce",
+      "Jen partneři akce",
+      "Domluvíme se"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Domluvíme se"
+    },
+    {
+     "n": "finance",
+     "l": "Poznámka k financím",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "c": 500
+    }
+   ],
+   "dal": "Pokračovat na odeslání žádosti"
+  },
+  {
+   "ikona": "check",
+   "nazev": "Odeslání žádosti",
+   "popis": "Zkontrolujte žádost a řekněte nám, komu máme poslat nabídku.",
+   "pole": [
+    {
+     "n": "kontakt",
+     "l": "Kontaktní osoba",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Jméno a příjmení",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "name"
+    },
+    {
+     "n": "kontakt_email",
+     "l": "E-mail",
+     "t": "email",
+     "r": 1,
+     "s": 1,
+     "p": "Zadejte e-mail",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "email"
+    },
+    {
+     "n": "kontakt_tel",
+     "l": "Telefon",
+     "t": "tel",
+     "r": 0,
+     "s": 1,
+     "p": "+420 …",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "tel"
+    },
+    {
+     "n": "potvrzeni",
+     "l": "Potvrzuji, že údaje o akci jsou správné a mohu za pořadatele jednat.",
+     "t": "souhlas",
+     "r": 1,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ],
+   "dal": "Odeslat žádost"
+  }
+ ],
+ "prehled": "Přehled akce",
+ "potreba": "Co bude ESM potřebovat?",
+ "potreba_body": [
+  "Detailní informace o zápase",
+  "Požadovaný profil soupeře",
+  "Váhová kategorie a délka zápasu",
+  "Nabízená odměna (purse)",
+  "Případné logistické požadavky"
+ ],
+ "jak": "Jak to funguje?",
+ "jak_body": [
+  "Vyplníte požadované informace o zápase.",
+  "ESM prověří dostupnost vhodných sportovců.",
+  "Připravíme vám nabídku (jméno, bilance, podmínky).",
+  "Po potvrzení zajistíme veškerou koordinaci zápasu."
+ ],
+ "souhrn": "Souhrn žádosti",
+ "znaku": "znaků",
+ "hotovo": "Žádost je vyplněná správně. V ukázce portálu se nic neodesílá, v ostrém portálu dorazí do administrace ESM.",
+ "zpet": "Zpět",
+ "dal": "Pokračovat",
+ "odeslat": "Odeslat žádost",
+ "krok": "Krok",
+ "z": "z"
+}

@@ -1,0 +1,73 @@
+{# Portál investora, portál organizátora a žádost o sportovce podle maket klienta (29. 12. 2026) #}
+{% from '_makra.html' import ik %}
+{% from '_registrace_sportovec.html' import pole %}
+{% macro cil(x, tr='') -%}
+{% if x.na is defined %}<a class="{{ tr }}" href="{{ url(x.na) }}">{{ caller() }}</a>
+{% elif x.pohled is defined %}<button type="button" class="{{ tr }}" data-pohled="{{ x.pohled }}"{% if x.akt is defined %} aria-current="page"{% endif %}>{{ caller() }}</button>
+{% elif x.akt is defined %}<span class="{{ tr }}" aria-current="page">{{ caller() }}</span>
+{% else %}<button type="button" class="{{ tr }}" data-ukazka>{{ caller() }}</button>{% endif %}
+{%- endmacro %}
+{% macro portal(id, u, d, z=None) -%}
+<div class="pt" id="up-{{ id }}" role="tabpanel" aria-labelledby="u-{{ id }}" data-hlaska="{{ d.ukazka }}" hidden>
+  <nav class="pt-menu" aria-label="{{ u.ucet }}"><ul role="list">
+    {% for m in u.menu %}<li{% if m.delic is defined %} class="pt-delic"{% endif %}>{% call cil(m) %}{{ ik(m.ik) }}<span>{{ m.t }}</span>{% if m.o is defined %}<em>{{ m.o }}</em>{% endif %}{% endcall %}</li>
+    {% endfor %}</ul></nav>
+  <div class="pt-telo">
+    <div class="pt-lista">
+      <form class="pt-hledat" role="search">{{ ik('lupa') }}<input type="search" placeholder="{{ u.hledat }}" aria-label="{{ d.hledat_popis }}"><button type="submit" class="sr" data-ukazka>{{ d.hledat_popis }}</button></form>
+      <button type="button" class="pt-zvonek" data-ukazka aria-label="{{ d.upozorneni }}">{{ ik('zvonek') }}<em aria-hidden="true">3</em></button>
+      <span class="pt-ucet">{{ ik('user') }}{{ u.ucet }}</span>
+    </div>
+    <div data-pohled-blok="prehled">
+      <header class="pt-hlava">{{ img('arena.jpg', '', sizes='(max-width: 860px) 100vw, 60vw') }}<h2 tabindex="-1">{{ u.nadpis }} <b>{{ u.nadpis2 }}</b></h2><p>{{ u.uvod }}</p></header>
+      <dl class="pt-cisla">{% for c in u.cisla %}<div>{{ ik(c.ik) }}<dt>{{ c.l }}</dt><dd>{{ c.h }}</dd></div>{% endfor %}</dl>
+      <ul class="pt-karty" role="list">{% for k in u.karty %}<li>{% call cil(k, 'pt-karta') %}{{ img(k.f, '', sizes='(max-width: 620px) 50vw, 20vw') }}<strong>{{ k.t }}</strong><span>{{ k.p }}</span>{{ ik('sipka') }}{% endcall %}</li>{% endfor %}</ul>
+      <div class="pt-tri">
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3>{{ ik(u.seznam.ik) }}{{ u.seznam.t }}</h3><button type="button" data-ukazka>{{ u.seznam.vse }}</button></div>
+          <ul class="pt-seznam" role="list">{% for r in u.seznam.radky %}<li>{{ img(r.f, '', sizes='5rem') }}<div><strong>{{ r.t }}</strong><small>{{ r.p }}</small></div><div class="pt-kdy"><span>{{ ik('kalendar') }}{{ r.d }}</span><span>{{ ik(r.mi) }}{{ r.m }}</span></div><em class="pt-stav pt-stav--{{ r.b }}">{{ r.s }}</em></li>{% endfor %}</ul></section>
+        {% if u.graf is defined %}{% set g = u.graf %}
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3>{{ ik('graf') }}{{ g.t }}</h3></div>
+          <svg class="pt-graf" viewBox="0 0 320 200" role="img" aria-label="{{ g.popis }}">
+            <defs><linearGradient id="pt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b92e" stop-opacity=".38"/><stop offset="1" stop-color="#f6b92e" stop-opacity="0"/></linearGradient></defs>
+            {% for v in [0, 5, 10, 15, 20] %}<path class="m" d="M46 {{ 170 - v * 7.5 }}H312"/><text x="38" y="{{ 174 - v * 7.5 }}" text-anchor="end">{{ '+' if v }}{{ v }}{{ '%' if jazyk == 'en' else ' %' }}</text>{% endfor %}
+            {% set b = namespace(s='') %}{% for v in g.body %}{% set b.s = b.s ~ ('L' if not loop.first else '') ~ (54 + loop.index0 * 31) ~ ' ' ~ (170 - v * 7.5) %}{% endfor %}
+            <path fill="url(#pt-g)" d="M{{ b.s }}V170H54Z"/><path class="c" d="M{{ b.s }}"/>
+            {% for v in g.body %}{% if loop.index0 % 2 == 0 %}<circle cx="{{ 54 + loop.index0 * 31 }}" cy="{{ 170 - v * 7.5 }}" r="3.5"/><text x="{{ 54 + loop.index0 * 31 }}" y="192" text-anchor="middle">{{ g.mes[loop.index0 // 2] }}</text>{% endif %}{% endfor %}
+          </svg></section>
+        {% else %}{% set c = u.checklist %}
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3>{{ ik('check') }}{{ c.t }}</h3></div>
+          <ul class="pt-check" role="list">{% for x in c.p %}<li{% if x.a %} class="ano"{% endif %}><i aria-hidden="true">{% if x.a %}{{ ik('check') }}{% endif %}</i>{{ x.t }}<span class="sr"> – {{ c.ano if x.a else c.ne }}</span></li>{% endfor %}</ul></section>
+        {% endif %}
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3>{{ ik(u.rychle.ik) if u.rychle.ik }}{{ u.rychle.t }}</h3></div>
+          <ul class="pt-rychle" role="list">{% for x in u.rychle.p %}<li>{% call cil(x, 'hl' if x.hl is defined else '') %}{{ ik(x.ik) }}<span>{{ x.t }}</span>{{ ik('sipka') }}{% endcall %}</li>{% endfor %}</ul></section>
+      </div>
+      <p class="pozn-navrh">{{ u.pozn }}</p>
+    </div>
+    {% if z %}<div data-pohled-blok="zadost" hidden>{{ zadost(z) }}</div>{% endif %}
+  </div>
+  <p class="pt-hlaska" role="status"></p>
+</div>
+{%- endmacro %}
+{% macro zadost(z) -%}
+<p class="zad-drobky"><button type="button" data-pohled="prehled">{{ z.drobky[0] }}</button>{% for x in z.drobky[1:] %}{{ ik('sipka') }}<span>{{ x }}</span>{% endfor %}</p>
+<header class="pt-hlava zad-hlava">{{ img('ring.jpg', '', sizes='(max-width: 860px) 100vw, 60vw') }}<h2 tabindex="-1">{{ z.nadpis }} <b>{{ z.nadpis2 }}</b></h2><p>{{ z.uvod }}</p></header>
+<div class="rs zad">
+  <ol class="rs-kroky" role="list">{% for k in z.kroky %}<li><button type="button" data-na="{{ loop.index0 }}"><span class="rs-cislo">{{ loop.index }}</span><strong>{{ k.nazev }}</strong></button></li>{% endfor %}</ol>
+  <form class="rs-form" id="zadost-sportovec" data-demo-text="{{ z.hotovo }}">
+    <div class="past" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="–"></div>
+    {% for k in z.kroky %}
+    <section class="rs-panel" data-dal="{{ k.dal }}"><h2 tabindex="-1">{{ ik(k.ikona) }}<span><strong>{{ loop.index }}. {{ k.nazev }}</strong><small>{{ k.popis }}</small></span></h2>
+      <div class="rs-telo">{% if loop.last %}<div class="zad-souhrn rs-s3"><h3>{{ z.souhrn }}</h3><dl data-souhrn></dl></div>{% endif %}{% for f in k.pole %}{{ pole(f, 'zad') }}{% endfor %}</div></section>
+    {% endfor %}
+    <p class="formular-stav" role="status" aria-live="polite"></p>
+    <div class="rs-lista"><button type="button" class="btn btn--obrys rs-zpet">{{ ik('sipka') }}{{ z.zpet }}</button>
+      <div class="rs-postup"><span>{{ z.krok }} <b data-krok>1</b> {{ z.z }} {{ z.kroky|length }}</span><i aria-hidden="true">{% for k in z.kroky %}<em></em>{% endfor %}</i></div>
+      <button type="submit" class="btn rs-dal" data-dal="{{ z.dal }}" data-odeslat="{{ z.odeslat }}"><span>{{ z.dal }}</span>{{ ik('sipka') }}</button></div>
+  </form>
+  <aside class="zad-bok">
+    <section class="pt-panel zad-akce"><h3>{{ z.prehled }}</h3>{{ img('uder.jpg', '', sizes='20rem') }}<strong data-z-pole="akce"></strong><p>{{ ik('kalendar') }}<span data-z-pole="datum"></span></p><p>{{ ik('misto') }}<span data-z-pole="misto"></span></p><p>{{ ik('ruce') }}<span data-z-pole="typ_zapasu"></span></p></section>
+    <section class="pt-panel"><h3>{{ z.potreba }}</h3><ul class="zad-body" role="list">{% for x in z.potreba_body %}<li>{{ ik('check') }}{{ x }}</li>{% endfor %}</ul></section>
+    <section class="pt-panel"><h3>{{ z.jak }}</h3><ol class="zad-jak" role="list">{% for x in z.jak_body %}<li><span class="rs-cislo">{{ loop.index }}</span>{{ x }}</li>{% endfor %}</ol></section>
+  </aside>
+</div>
+{%- endmacro %}

@@ -1,7 +1,8 @@
 {% extends "_base.html" %}
 {% from '_makra.html' import hlava %}
+{% from '_portal_ucet.html' import portal %}
 {% set titulek = 'Ukázka portálu – European Sports Management' %}
-{% set popis = 'Jak vypadá účet sportovce, firmy, organizace a investora na platformě ESM a co obsahuje administrace. Ukázka s ilustračními daty.' %}
+{% set popis = 'Jak vypadá účet sportovce, reklamního partnera, organizátora a investora na platformě ESM a co obsahuje administrace. Ukázka s ilustračními daty.' %}
 {% set cesta = 'portal/' %}
 {% set aktivni = 'portal' %}
 {% macro menu(nadpis, polozky, odznak={}) %}
@@ -11,14 +12,14 @@
 </div>
 {% endmacro %}
 {% block obsah %}
-{% call hlava('Co uvidíte po přihlášení', 'Každý typ účtu má vlastní prostředí. Tady je ukázka všech pěti – sportovec, firma, organizace, investor a administrace ESM. Data jsou ilustrační.', 'Ukázka portálu') %}
+{% call hlava('Co uvidíte po přihlášení', 'Každý typ účtu má vlastní prostředí. Tady je ukázka všech pěti – sportovec, reklamní partner, organizátor, investor a administrace ESM. Data jsou ilustrační.', 'Ukázka portálu') %}
 <div class="tlacitka"><a class="btn" href="{{ url('registrace') }}">Založit účet</a><a class="btn btn--obrys" href="#faze">Jak platformu postavíme</a></div>
 {% endcall %}
 
 <section class="sekce" style="padding-top:0">
   <div class="wrap">
     <div class="role-taby portal-taby" data-taby data-param="ucet" role="tablist" aria-label="Typ účtu">
-      {% for t in [('sportovec','Sportovec'),('firma','Firma a sponzor'),('organizace','Organizace'),('investor','Investor'),('admin','Administrace ESM')] %}
+      {% for t in [('sportovec','Sportovec'),('firma','Reklamní partner'),('organizace','Organizátor'),('investor','Investor'),('admin','Administrace ESM')] %}
       <button type="button" role="tab" id="u-{{ t[0] }}" data-hodnota="{{ t[0] }}" aria-controls="up-{{ t[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><span>{{ t[1] }}</span></button>
       {% endfor %}
     </div>
@@ -73,7 +74,7 @@
 
     {# ---------- FIRMA ---------- #}
     <div class="portal" id="up-firma" role="tabpanel" aria-labelledby="u-firma" hidden>
-      {{ menu('Účet firmy', ['Přehled','Profil firmy','Objednávky','Reklamní kampaně','Reklamní plochy','Sponzorství','Faktury','Platby','Komunikace'], {'Faktury': 1}) }}
+      {{ menu('Reklamní partner', ['Přehled','Profil firmy','Objednávky','Reklamní kampaně','Reklamní plochy','Sponzorství','Faktury','Platby','Komunikace'], {'Faktury': 1}) }}
       <div class="portal-telo">
         <div class="dlazdice">
           <div><span class="uzke">Běžící kampaně</span><strong>2</strong></div>
@@ -101,52 +102,9 @@
       </div>
     </div>
 
-    {# ---------- ORGANIZACE ---------- #}
-    <div class="portal" id="up-organizace" role="tabpanel" aria-labelledby="u-organizace" hidden>
-      {{ menu('Účet organizace', ['Přehled','Profil organizace','Sportovci','Akce a soutěže','Reklamní nabídky','Sponzorské nabídky','Kontakty']) }}
-      <div class="portal-telo">
-        <div class="dlazdice">
-          <div><span class="uzke">Sportovci v profilu</span><strong>14</strong></div>
-          <div><span class="uzke">Nadcházející akce</span><strong>2</strong></div>
-          <div><span class="uzke">Nabízené plochy</span><strong>6</strong></div>
-          <div><span class="uzke">Poptávky firem</span><strong>1 nová</strong></div>
-        </div>
-        <div>
-          <h2 class="portal-nadpis">Akce a soutěže</h2>
-          <div class="tabulka-obal">
-            <table class="tabulka">
-              <thead><tr><th>Akce</th><th>Termín</th><th>Reklamní plochy</th><th>Stav</th></tr></thead>
-              <tbody>
-                <tr><td>Galavečer – jaro</td><td>doplní organizace</td><td>ring, banner, šatna</td><td>2 plochy volné</td></tr>
-                <tr><td>Juniorský turnaj</td><td>doplní organizace</td><td>dresy, mantinel</td><td>vše volné</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {# ---------- INVESTOR ---------- #}
-    <div class="portal" id="up-investor" role="tabpanel" aria-labelledby="u-investor" hidden>
-      {{ menu('Účet investora', ['Přehled','Profil','Investiční preference','Projekty','Vybraní sportovci','Žádosti o přístup','Komunikace'], {'Žádosti o přístup': 1}) }}
-      <div class="portal-telo">
-        <div class="upozorneni">Žádost o&nbsp;přístup k&nbsp;projektu <strong>Akademie bojových sportů</strong> čeká na schválení ESM a&nbsp;souhlas organizace.</div>
-        <div>
-          <h2 class="portal-nadpis">Projekty podle vašich preferencí</h2>
-          <div class="tabulka-obal">
-            <table class="tabulka">
-              <thead><tr><th>Projekt</th><th>Sport</th><th>Typ příležitosti</th><th>Přístup</th></tr></thead>
-              <tbody>
-                <tr><td>Akademie bojových sportů</td><td>MMA, box</td><td>rozvoj organizace</td><td>na žádost</td></tr>
-                <tr><td>Juniorský hokejový tým</td><td>hokej</td><td>dlouhodobá podpora</td><td>veřejné shrnutí</td></tr>
-                <tr><td>Talent – atletika</td><td>atletika</td><td>podpora sportovce</td><td>na žádost</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <p class="pozn-navrh">Neveřejné profily a&nbsp;podklady se investorovi zobrazí až po schválení ESM a&nbsp;se souhlasem sportovce nebo organizace.</p>
-      </div>
-    </div>
+    {# ---------- ORGANIZÁTOR a INVESTOR podle maket klienta z 29. 12. 2026, data: portaly.json, zadost.json ---------- #}
+    {{ portal('organizace', data.portaly.organizace, data.portaly, data.zadost) }}
+    {{ portal('investor', data.portaly.investor, data.portaly) }}
 
     {# ---------- ADMIN ---------- #}
     <div class="portal" id="up-admin" role="tabpanel" aria-labelledby="u-admin" hidden>

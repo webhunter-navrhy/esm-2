@@ -5,7 +5,7 @@
  "uvod_ostatni": "Vyplňte krátký formulář. ESM každou registraci zkontroluje a schválí.",
  "nadpisy": {
   "sportovec": "Registrace sportovce",
-  "firma": "Registrace firmy",
+  "firma": "Registrace reklamního partnera",
   "organizace": "Registrace organizace",
   "investor": "Registrace investora"
  },
@@ -1153,5 +1153,6 @@
  "odeslat": "Odeslat žádost",
  "krok": "Krok",
  "z": "z",
- "demo": "Formulář je vyplněný správně. Jde o ukázku, takže se nic neodeslalo. Po spuštění webu žádost dorazí do administrace ESM ke kontrole."
+ "demo": "Formulář je vyplněný správně. Jde o ukázku, takže se nic neodeslalo. Po spuštění webu žádost dorazí do administrace ESM ke kontrole.",
+ "typ": "sportovec"
 }

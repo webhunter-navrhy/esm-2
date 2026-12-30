@@ -1,0 +1,538 @@
+{
+ "typ": "firma",
+ "nadpis": "Advertising partner registration",
+ "podnadpis": "For ESM advertising and business partners",
+ "uvod": "Tell us about your company and how you want to be seen in sport. We will prepare a tailored offer of advertising space, athletes and events.",
+ "proces_nadpis": "How the partnership starts",
+ "proces": [
+  "Partner registration",
+  "Company checked and verified",
+  "Tailored partnership proposal",
+  "Approval and contract",
+  "Partner account activated",
+  "Campaign launch"
+ ],
+ "kroky": [
+  {
+   "ikona": "dokument",
+   "nazev": "Company details",
+   "podtitul": "Name, ID, industry",
+   "popis": "Basic information about your company",
+   "sekce": "Company details",
+   "pole": [
+    {
+     "n": "firma_1",
+     "l": "Company name",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Enter the company name",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "organization"
+    },
+    {
+     "n": "ico",
+     "l": "Company ID",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Enter the company ID",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "dic",
+     "l": "VAT number",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "If you have one",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "sidlo",
+     "l": "Country of registration",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select a country",
+     "m": [
+      "Czechia",
+      "Slovakia",
+      "Albania",
+      "Andorra",
+      "Austria",
+      "Belarus",
+      "Belgium",
+      "Bosnia and Herzegovina",
+      "Bulgaria",
+      "Croatia",
+      "Cyprus",
+      "Denmark",
+      "Estonia",
+      "Finland",
+      "France",
+      "Germany",
+      "Greece",
+      "Hungary",
+      "Iceland",
+      "Ireland",
+      "Italy",
+      "Kosovo",
+      "Latvia",
+      "Liechtenstein",
+      "Lithuania",
+      "Luxembourg",
+      "Malta",
+      "Moldova",
+      "Monaco",
+      "Montenegro",
+      "Netherlands",
+      "North Macedonia",
+      "Norway",
+      "Poland",
+      "Portugal",
+      "Romania",
+      "San Marino",
+      "Serbia",
+      "Slovenia",
+      "Spain",
+      "Sweden",
+      "Switzerland",
+      "Turkey",
+      "Ukraine",
+      "United Kingdom",
+      "Other country"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "mesto",
+     "l": "City",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Enter the city",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "address-level2"
+    },
+    {
+     "n": "adresa",
+     "l": "Address (optional)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "Street and number",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "street-address"
+    },
+    {
+     "n": "obor",
+     "l": "Industry",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Sports equipment and clothing",
+      "Nutrition and health",
+      "Food and drinks",
+      "Cars and transport",
+      "Finance and insurance",
+      "Technology and media",
+      "Construction and property",
+      "Services",
+      "Other"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "web",
+     "l": "Website",
+     "t": "url",
+     "r": 0,
+     "s": 1,
+     "p": "https://",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "foto",
+     "l": "Company logo",
+     "t": "foto",
+     "r": 0,
+     "s": 1,
+     "p": "Upload a logo",
+     "m": [],
+     "h": "JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "user",
+   "nazev": "Contact person",
+   "podtitul": "Who we will talk to",
+   "popis": "Who is in charge of the partnership",
+   "sekce": "Contact person",
+   "pole": [
+    {
+     "n": "jmeno",
+     "l": "First name",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Enter your first name",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "given-name"
+    },
+    {
+     "n": "prijmeni",
+     "l": "Surname",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Enter your surname",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "family-name"
+    },
+    {
+     "n": "funkce",
+     "l": "Position",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "E.g. director, marketing",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "email",
+     "l": "E-mail",
+     "t": "email",
+     "r": 1,
+     "s": 1,
+     "p": "Enter your e-mail",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "email"
+    },
+    {
+     "n": "telefon",
+     "l": "Phone",
+     "t": "tel",
+     "r": 1,
+     "s": 1,
+     "p": "+420 … / international format",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "tel"
+    },
+    {
+     "n": "jazyk",
+     "l": "Preferred language",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select a language",
+     "m": [
+      "English",
+      "Czech",
+      "Slovak",
+      "German",
+      "Polish",
+      "Other"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "ruce",
+   "nazev": "Type of partnership",
+   "podtitul": "Advertising or business",
+   "popis": "Where you want to be seen and what you offer",
+   "sekce": "Type of partnership",
+   "pole": [
+    {
+     "n": "partnerstvi",
+     "l": "Kind of partnership",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Advertising partner",
+      "Business partner (products and services)",
+      "Both"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "plochy",
+     "l": "Which advertising interests you",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "ESM website",
+      "Athletes’ social media",
+      "Podcasts and media",
+      "Equipment and clothing",
+      "Sports events",
+      "Ring and cage"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "sporty",
+     "l": "Sports",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "MMA",
+      "Boxing",
+      "Kickboxing / K-1",
+      "Grappling",
+      "Ice hockey",
+      "Football",
+      "Athletics",
+      "Fitness",
+      "Another sport"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "nabidka",
+     "l": "What you offer athletes and ESM",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "Products, services, discounts – fill in if you want to be a business partner",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "megafon",
+   "nazev": "Campaign and budget",
+   "podtitul": "Goal, markets, amount",
+   "popis": "A rough idea we will base the offer on",
+   "sekce": "Campaign and budget",
+   "pole": [
+    {
+     "n": "cil",
+     "l": "Main goal",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Raise brand awareness",
+      "Sell products",
+      "Launch something new",
+      "Work with a specific athlete",
+      "Other"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "rozpocet",
+     "l": "Approximate yearly budget",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Up to CZK 50,000",
+      "CZK 50,000 – 200,000",
+      "CZK 200,000 – 500,000",
+      "Over CZK 500,000",
+      "Not sure yet"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "kdy",
+     "l": "When you want to start",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "As soon as possible",
+      "Within 3 months",
+      "Within 6 months",
+      "Just exploring options"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "trhy",
+     "l": "Target markets",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Czechia",
+      "Slovakia",
+      "Germany",
+      "Austria",
+      "Poland",
+      "All of Europe"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "kampan",
+     "l": "Your idea of the campaign",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "What you want to promote and who you want to reach",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  },
+  {
+   "ikona": "check",
+   "nazev": "Documents and confirmation",
+   "podtitul": "Files, consent, submission",
+   "popis": "Supporting files and data consent",
+   "sekce": "Documents and confirmation",
+   "pole": [
+    {
+     "n": "dok_cv",
+     "l": "Company presentation",
+     "t": "file",
+     "r": 0,
+     "s": 1,
+     "p": "Choose a file",
+     "m": [],
+     "h": "PDF, JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "dok_vysledky",
+     "l": "Company register extract",
+     "t": "file",
+     "r": 0,
+     "s": 1,
+     "p": "Choose a file",
+     "m": [],
+     "h": "PDF, JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "dok_smlouvy",
+     "l": "Campaign materials",
+     "t": "file",
+     "r": 0,
+     "s": 1,
+     "p": "Choose a file",
+     "m": [],
+     "h": "PDF, JPG, PNG (max. 10 MB)",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "poznamka",
+     "l": "Notes",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "Anything else we should know",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "pravdivost",
+     "l": "I confirm that the information provided is true and complete.",
+     "t": "souhlas",
+     "r": 1,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "souhlas",
+     "l": "I consent to the processing of my personal data for the assessment of my partnership application.",
+     "t": "souhlas",
+     "r": 1,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ]
+  }
+ ],
+ "kroky_popis": "Registration steps",
+ "zpet": "Back",
+ "dal": "Continue",
+ "odeslat": "Submit application",
+ "krok": "Step",
+ "z": "of",
+ "demo": "The form is filled in correctly. This is a preview, so nothing was sent."
+}

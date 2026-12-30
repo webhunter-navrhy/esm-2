@@ -1,8 +1,8 @@
-{# Osmikroková registrace sportovce podle makety klienta (28. 12. 2026). Pole a texty: _data/reg_sportovec.json #}
+{# Kroková registrace (sportovec podle makety klienta 28. 12. 2026, investor a reklamní partner 30. 12. 2026). Pole a texty: _data/reg_sportovec.json, reg_investor.json, reg_partner.json #}
 {% from '_makra.html' import ik %}
 {% macro hvezda(f) %}{% if f.r %}<b class="rs-hv" aria-hidden="true">*</b>{% endif %}{% endmacro %}
-{% macro pole(f) -%}
-{% set id = 'rs-' ~ f.n %}
+{% macro pole(f, pred='rs') -%}
+{% set id = pred ~ '-' ~ f.n %}
 {% if f.t == 'info' %}<p class="rs-info rs-s3">{{ f.p }}</p>
 {% elif f.t == 'checks' %}
 <fieldset class="rs-pole rs-s3"><legend>{{ f.l }}</legend><div class="rs-checks">{% for m in f.m %}<label class="chip"><input type="checkbox" name="{{ f.n }}" value="{{ m }}"> {{ m }}</label>{% endfor %}</div></fieldset>
@@ -14,14 +14,14 @@
     <div><label class="rs-nahrat">{{ ik('nahrat') }}<span data-nazev-souboru>{{ f.p }}</span><input type="file" id="{{ id }}" name="{{ f.n }}" aria-labelledby="{{ id }}-l" accept="{{ '.jpg,.jpeg,.png' if f.t == 'foto' else '.pdf,.jpg,.jpeg,.png' }}"{% if f.r %} required{% endif %}></label><small>{{ f.h }}</small></div></div></div>
 {% else %}
 <div class="rs-pole rs-s{{ f.s }}"><label for="{{ id }}">{{ f.l }}{{ hvezda(f) }}</label>
-{% if f.t == 'select' %}<select id="{{ id }}" name="{{ f.n }}"{% if f.r %} required{% endif %}{% if f.z %} data-zdravi{% endif %}><option value="">{{ f.p }}</option>{% for m in f.m %}<option>{{ m }}</option>{% endfor %}</select>
-{% elif f.t == 'area' %}<textarea id="{{ id }}" name="{{ f.n }}" rows="3" placeholder="{{ f.p }}"{% if f.r %} required{% endif %}{% if f.z %} data-zdravi{% endif %}></textarea>
-{% else %}<input id="{{ id }}" name="{{ f.n }}" type="{{ f.t }}"{% if f.p %} placeholder="{{ f.p }}"{% endif %}{% if f.a %} autocomplete="{{ f.a }}"{% endif %}{% if f.min is defined %} min="{{ f.min }}"{% endif %}{% if f.max is defined %} max="{{ f.max }}"{% endif %}{% if f.t == 'number' %} inputmode="numeric"{% endif %}{% if f.r %} required{% endif %}{% if f.z %} data-zdravi{% endif %}>{% endif %}
+{% if f.t == 'select' %}<select id="{{ id }}" name="{{ f.n }}"{% if f.r %} required{% endif %}{% if f.z %} data-zdravi{% endif %}><option value="">{{ f.p }}</option>{% for m in f.m %}<option{% if f.v is defined and f.v == m %} selected{% endif %}>{{ m }}</option>{% endfor %}</select>
+{% elif f.t == 'area' %}<textarea id="{{ id }}" name="{{ f.n }}" rows="3" placeholder="{{ f.p }}"{% if f.r %} required{% endif %}{% if f.c is defined %} maxlength="{{ f.c }}" aria-describedby="{{ id }}-pocet"{% endif %}{% if f.z %} data-zdravi{% endif %}>{{ f.v if f.v is defined else '' }}</textarea>{% if f.c is defined %}<small class="rs-pocet" id="{{ id }}-pocet" data-pocet>max. {{ f.c }}</small>{% endif %}
+{% else %}<input id="{{ id }}" name="{{ f.n }}" type="{{ f.t }}"{% if f.v is defined %} value="{{ f.v }}"{% endif %}{% if f.p %} placeholder="{{ f.p }}"{% endif %}{% if f.a %} autocomplete="{{ f.a }}"{% endif %}{% if f.min is defined %} min="{{ f.min }}"{% endif %}{% if f.max is defined %} max="{{ f.max }}"{% endif %}{% if f.t == 'number' %} inputmode="numeric"{% endif %}{% if f.r %} required{% endif %}{% if f.z %} data-zdravi{% endif %}>{% endif %}
 </div>
 {% endif %}
 {%- endmacro %}
 {% macro pruvodce(d, site) -%}
-<div class="rs" data-jen="sportovec">
+<div class="rs" data-jen="{{ d.typ }}"{% if d.typ != 'sportovec' %} hidden{% endif %}>
   <aside class="rs-bok">
     <ol class="rs-kroky" role="list" aria-label="{{ d.kroky_popis }}">
       {% for k in d.kroky %}<li><button type="button" data-na="{{ loop.index0 }}"><span class="rs-cislo">{{ loop.index }}</span>{{ ik(k.ikona) }}<span class="rs-krok-text"><strong>{{ k.nazev }}</strong><small>{{ k.podtitul }}</small></span></button></li>
@@ -29,14 +29,14 @@
     </ol>
     <div class="rs-proces"><h2>{{ ik('ruce') }}{{ d.proces_nadpis }}</h2><ol role="list">{% for p in d.proces %}<li><span>{{ loop.index }}</span>{{ p }}</li>{% endfor %}</ol></div>
   </aside>
-  <form class="rs-form" id="registrace-sportovec" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}" data-demo-text="{{ d.demo }}"{% if site.registrace.endpoint %} data-registrace="{{ site.registrace.endpoint }}" data-administrace="{{ url('administrace') }}"{% endif %}>
+  <form class="rs-form" id="registrace-{{ d.typ }}" data-typ-reg="{{ d.typ }}" method="post" data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}" data-demo-text="{{ d.demo }}"{% if site.registrace.endpoint %} data-registrace="{{ site.registrace.endpoint }}" data-administrace="{{ url('administrace') }}"{% endif %}>
     <input type="hidden" name="typ" value="{{ d.nadpis }}">
     <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
     {% for k in d.kroky %}
-    <section class="rs-panel" id="krok-{{ loop.index }}">
-      <h2><button type="button" data-na="{{ loop.index0 }}" aria-expanded="true" aria-controls="krok-{{ loop.index }}-telo">{{ ik(k.ikona) }}<span><strong>{{ loop.index }}. {{ k.sekce }}</strong><small>{{ k.popis }}</small></span>{{ ik('dolu') }}</button></h2>
-      <div class="rs-telo{% if k.sloupce is defined %} rs-telo--sloupce{% endif %}" id="krok-{{ loop.index }}-telo">
-        {% for f in k.pole %}{{ pole(f) }}{% endfor %}
+    <section class="rs-panel" id="{{ d.typ }}-krok-{{ loop.index }}">
+      <h2><button type="button" data-na="{{ loop.index0 }}" aria-expanded="true" aria-controls="{{ d.typ }}-krok-{{ loop.index }}-telo">{{ ik(k.ikona) }}<span><strong>{{ loop.index }}. {{ k.sekce }}</strong><small>{{ k.popis }}</small></span>{{ ik('dolu') }}</button></h2>
+      <div class="rs-telo{% if k.sloupce is defined %} rs-telo--sloupce{% endif %}" id="{{ d.typ }}-krok-{{ loop.index }}-telo">
+        {% for f in k.pole %}{{ pole(f, 'rs-' ~ d.typ) }}{% endfor %}
       </div>
     </section>
     {% endfor %}

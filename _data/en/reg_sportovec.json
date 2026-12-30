@@ -5,7 +5,7 @@
  "uvod_ostatni": "Fill in a short form. ESM reviews and approves every registration.",
  "nadpisy": {
   "sportovec": "Athlete registration",
-  "firma": "Company registration",
+  "firma": "Advertising partner registration",
   "organizace": "Organisation registration",
   "investor": "Investor registration"
  },
@@ -1153,5 +1153,6 @@
  "odeslat": "Submit application",
  "krok": "Step",
  "z": "of",
- "demo": "The form is complete. This is a preview, so nothing was sent. Once the site is live, applications will arrive in the ESM admin for review."
+ "demo": "The form is complete. This is a preview, so nothing was sent. Once the site is live, applications will arrive in the ESM admin for review.",
+ "typ": "sportovec"
 }

@@ -1,0 +1,403 @@
+{
+ "ukazka": "Tahle část se zapne až s ostrým portálem.",
+ "hledat_popis": "Hledat",
+ "upozorneni": "Upozornění: 3 nová",
+ "investor": {
+  "ucet": "Investor",
+  "hledat": "Hledat sportovce, klub, projekt…",
+  "nadpis": "Vítejte v ESM",
+  "nadpis2": "Investor Portálu",
+  "uvod": "Investice • Sponzoring • Rozvoj sportovců • Exkluzivní projekty",
+  "menu": [
+   {
+    "ik": "dum",
+    "t": "Přehled",
+    "akt": 1
+   },
+   {
+    "ik": "lide",
+    "t": "Sportovci",
+    "na": "sportovci"
+   },
+   {
+    "ik": "stit",
+    "t": "Kluby a týmy",
+    "na": "organizace"
+   },
+   {
+    "ik": "rust",
+    "t": "Investiční příležitosti",
+    "na": "investori"
+   },
+   {
+    "ik": "hvezda",
+    "t": "Sponzorské balíčky",
+    "na": "sponzoring"
+   },
+   {
+    "ik": "kalendar",
+    "t": "Domluvené schůzky"
+   },
+   {
+    "ik": "graf",
+    "t": "Reporty a výsledky"
+   },
+   {
+    "ik": "dokument",
+    "t": "Smlouvy a dokumenty"
+   },
+   {
+    "ik": "zprava",
+    "t": "Zprávy od ESM",
+    "o": 2
+   },
+   {
+    "ik": "nastaveni",
+    "t": "Nastavení účtu",
+    "delic": 1
+   }
+  ],
+  "cisla": [
+   {
+    "ik": "mince",
+    "l": "Aktivní projekty",
+    "h": "12"
+   },
+   {
+    "ik": "lide",
+    "l": "Podporovaní sportovci",
+    "h": "28"
+   },
+   {
+    "ik": "rust",
+    "l": "Očekávaná návratnost",
+    "h": "12–18 %"
+   },
+   {
+    "ik": "kalendar",
+    "l": "Domluvené schůzky",
+    "h": "5"
+   }
+  ],
+  "karty": [
+   {
+    "f": "zapasnik-1.jpg",
+    "t": "Sportovci",
+    "p": "Profily, výsledky, plány a podpora",
+    "na": "sportovci"
+   },
+   {
+    "f": "hokej.jpg",
+    "t": "Kluby a týmy",
+    "p": "Spolupráce, rozvoj a projekty",
+    "na": "organizace"
+   },
+   {
+    "f": "investor.jpg",
+    "t": "Investiční příležitosti",
+    "p": "Aktuální projekty a podmínky",
+    "na": "investori"
+   },
+   {
+    "f": "arena.jpg",
+    "t": "Sponzorské balíčky",
+    "p": "Podpora sportovců, klubů a akcí",
+    "na": "sponzoring"
+   }
+  ],
+  "seznam": {
+   "ik": "kalendar",
+   "t": "Domluvené schůzky",
+   "vse": "Zobrazit kalendář",
+   "radky": [
+    {
+     "f": "zapasnik-1.jpg",
+     "t": "Jan Novák – MMA",
+     "p": "Osobní schůzka – trénink / agent",
+     "d": "15. 1. 2027",
+     "m": "10:00",
+     "mi": "hodiny",
+     "s": "Potvrzeno",
+     "b": "ok"
+    },
+    {
+     "f": "hokej.jpg",
+     "t": "HC Sever – vedení klubu",
+     "p": "Projektové jednání / rozpočet",
+     "d": "16. 1. 2027",
+     "m": "14:00",
+     "mi": "hodiny",
+     "s": "V přípravě",
+     "b": "pr"
+    },
+    {
+     "f": "rukavice.jpg",
+     "t": "Eva Kovářová – box",
+     "p": "Představení plánu / podpora",
+     "d": "20. 1. 2027",
+     "m": "11:00",
+     "mi": "hodiny",
+     "s": "Potvrzeno",
+     "b": "ok"
+    }
+   ]
+  },
+  "graf": {
+   "t": "Vývoj projektů ESM",
+   "popis": "Ilustrační graf: od září do ledna růst ze 4 na 19 procent.",
+   "mes": [
+    "Zář",
+    "Říj",
+    "Lis",
+    "Pro",
+    "Led"
+   ],
+   "body": [
+    4,
+    6,
+    8,
+    9.2,
+    10.2,
+    12,
+    14,
+    16,
+    19
+   ]
+  },
+  "rychle": {
+   "ik": "",
+   "t": "Rychlé odkazy",
+   "p": [
+    {
+     "ik": "dokument",
+     "t": "Prezentace ESM"
+    },
+    {
+     "ik": "stahnout",
+     "t": "Investorský materiál (PDF)"
+    },
+    {
+     "ik": "play",
+     "t": "Video – Jak to funguje"
+    },
+    {
+     "ik": "kalendar",
+     "t": "Domluvit schůzku s ESM",
+     "na": "kontakt"
+    },
+    {
+     "ik": "sluchatka",
+     "t": "Kontaktní osoba",
+     "na": "kontakt"
+    }
+   ]
+  },
+  "pozn": "Všechna čísla jsou ilustrační, včetně návratnosti: ta není nabídkou ani příslibem výnosu. Neveřejné podklady se investorovi zobrazí až po schválení ESM a se souhlasem sportovce nebo organizace."
+ },
+ "organizace": {
+  "ucet": "Organizátor",
+  "hledat": "Hledat sportovce, klub, akci…",
+  "nadpis": "Vítejte v ESM –",
+  "nadpis2": "Portál Organizátorů",
+  "uvod": "Plánujte, organizujte a realizujte sportovní akce s podporou ESM.",
+  "menu": [
+   {
+    "ik": "dum",
+    "t": "Přehled",
+    "pohled": "prehled",
+    "akt": 1
+   },
+   {
+    "ik": "plus",
+    "t": "Vytvořit akci"
+   },
+   {
+    "ik": "kalendar",
+    "t": "Moje akce"
+   },
+   {
+    "ik": "lide",
+    "t": "Žádosti o sportovce",
+    "pohled": "zadost"
+   },
+   {
+    "ik": "user",
+    "t": "Sportovci ESM",
+    "na": "sportovci"
+   },
+   {
+    "ik": "clen",
+    "t": "Registry a nominace"
+   },
+   {
+    "ik": "megafon",
+    "t": "Marketing a propagace",
+    "na": "media"
+   },
+   {
+    "ik": "ruce",
+    "t": "Partneři a reklama",
+    "na": "reklama"
+   },
+   {
+    "ik": "dokument",
+    "t": "Smlouvy a dokumenty"
+   },
+   {
+    "ik": "graf",
+    "t": "Reporty a vyúčtování"
+   },
+   {
+    "ik": "zprava",
+    "t": "Komunikace s ESM",
+    "o": 2
+   },
+   {
+    "ik": "nastaveni",
+    "t": "Nastavení účtu",
+    "delic": 1
+   }
+  ],
+  "cisla": [
+   {
+    "ik": "kalendar",
+    "l": "Moje akce",
+    "h": "3"
+   },
+   {
+    "ik": "lide",
+    "l": "Registrovaní sportovci",
+    "h": "24"
+   },
+   {
+    "ik": "ruce",
+    "l": "Reklamní partneři",
+    "h": "6"
+   },
+   {
+    "ik": "graf",
+    "l": "Očekávaný dosah",
+    "h": "1,4 mil."
+   }
+  ],
+  "karty": [
+   {
+    "f": "ring.jpg",
+    "t": "Vytvořit novou akci",
+    "p": "Založte turnaj, galavečer nebo event"
+   },
+   {
+    "f": "uder.jpg",
+    "t": "Vybrat sportovce ESM",
+    "p": "Nominace a booking zápasníků",
+    "pohled": "zadost"
+   },
+   {
+    "f": "investor.jpg",
+    "t": "Reklamní spolupráce",
+    "p": "Zapojení partnerů a brandů",
+    "na": "reklama"
+   },
+   {
+    "f": "kamera.jpg",
+    "t": "Propagace a média",
+    "p": "Marketing, livestream, podcasty",
+    "na": "media"
+   }
+  ],
+  "seznam": {
+   "ik": "kalendar",
+   "t": "Nadcházející akce",
+   "vse": "Zobrazit všechny akce",
+   "radky": [
+    {
+     "f": "arena.jpg",
+     "t": "ESM Fight Night 6",
+     "p": "MMA / Box",
+     "d": "28. 2. 2027",
+     "m": "Praha – O2 universum",
+     "mi": "misto",
+     "s": "Potvrzeno",
+     "b": "ok"
+    },
+    {
+     "f": "ring.jpg",
+     "t": "ESM Combat Series",
+     "p": "MMA / K-1",
+     "d": "22. 3. 2027",
+     "m": "Brno – Winning Group Arena",
+     "mi": "misto",
+     "s": "V přípravě",
+     "b": "pr"
+    },
+    {
+     "f": "nastup.jpg",
+     "t": "ESM Championship",
+     "p": "MMA / Grappling",
+     "d": "25. 4. 2027",
+     "m": "Ostrava – RT Torax Arena",
+     "mi": "misto",
+     "s": "Registrace",
+     "b": "re"
+    }
+   ]
+  },
+  "checklist": {
+   "t": "Checklist organizátora",
+   "ano": "hotovo",
+   "ne": "zbývá",
+   "p": [
+    {
+     "t": "Založení akce",
+     "a": 1
+    },
+    {
+     "t": "Výběr sportovců",
+     "a": 1
+    },
+    {
+     "t": "Potvrzení partnerů",
+     "a": 1
+    },
+    {
+     "t": "Marketingová kampaň",
+     "a": 0
+    },
+    {
+     "t": "Finální produkce",
+     "a": 0
+    }
+   ]
+  },
+  "rychle": {
+   "ik": "blesk",
+   "t": "Rychlé akce",
+   "p": [
+    {
+     "ik": "kalendar",
+     "t": "Vytvořit novou akci",
+     "hl": 1
+    },
+    {
+     "ik": "lide",
+     "t": "Nominovat sportovce",
+     "pohled": "zadost"
+    },
+    {
+     "ik": "ruce",
+     "t": "Přidat reklamního partnera"
+    },
+    {
+     "ik": "dokument",
+     "t": "Nahrát dokumenty"
+    },
+    {
+     "ik": "sluchatka",
+     "t": "Domluvit schůzku s ESM",
+     "na": "kontakt"
+    }
+   ]
+  },
+  "pozn": "Akce, termíny a čísla jsou ilustrační."
+ }
+}

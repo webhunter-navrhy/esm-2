@@ -2,7 +2,7 @@
 {% from '_registrace_sportovec.html' import pruvodce %}
 {% from '_formular.html' import formular %}
 {% set titulek = 'Sign up – European Sports Management' %}
-{% set popis = 'Sign up to the ESM platform as an athlete, a company or sponsor, a sports organisation or an investor. Each account type has its own workspace.' %}
+{% set popis = 'Sign up to the ESM platform as an athlete, an advertising partner, a sports organisation or an investor. Each account type has its own workspace.' %}
 {% set cesta = 'registrace/' %}
 {% set aktivni = 'registrace' %}
 {% block obsah %}
@@ -12,7 +12,9 @@
     <h1 data-reg-nadpis>{{ rs.nadpis }}</h1>
     <p class="rs-podnadpis" data-jen="sportovec">{{ rs.podnadpis }}</p>
     <p class="lead" data-jen="sportovec">{{ rs.uvod }}</p>
-    <p class="lead" data-mimo="sportovec" hidden>{{ rs.uvod_ostatni }}</p>
+    {% for d in [data.reg_partner, data.reg_investor] %}<p class="rs-podnadpis" data-jen="{{ d.typ }}" hidden>{{ d.podnadpis }}</p>
+    <p class="lead" data-jen="{{ d.typ }}" hidden>{{ d.uvod }}</p>
+    {% endfor %}<p class="lead" data-jen="organizace" hidden>{{ rs.uvod_ostatni }}</p>
   </div>
   <div class="rs-hlava-foto" aria-hidden="true">
     <div>{{ img('zapasnik-1.jpg', '', sizes='(max-width: 940px) 40vw, 24vw', eager=True) }}</div>
@@ -25,7 +27,7 @@
   <div class="wrap">
     <div class="reg-test">
       <p><strong>Test mode.</strong> Registrations are really saved and appear in the admin. Please enter made-up details only and do not upload real documents.</p>
-      <button type="button" class="btn btn--obrys" data-vyplnit data-jen="sportovec">Fill in test details</button>
+      <button type="button" class="btn btn--obrys" data-vyplnit data-jen="sportovec firma investor">Fill in test details</button>
       <p role="status"></p>
     </div>
     <p class="rs-typ-popis">{{ rs.typ_popis }}</p>
@@ -37,9 +39,12 @@
       </button>
       {% endfor %}
     </div>
+    <p class="reg-sponzor" data-jen="firma" hidden>Want to sponsor a specific athlete or event? Sponsor registration is still being prepared, so please <a href="{{ url('kontakt') }}?typ=sponzoring">write to us</a> for now.</p>
     {{ pruvodce(rs, site) }}
-    <div class="kontakt-grid" data-mimo="sportovec" hidden>
-      {{ formular('registrace', tlacitko='Submit registration', typy=data.registrace, zprava='Notes', zprava_ph='Anything else we should know', info=' ', registrace=True) }}
+    {{ pruvodce(data.reg_partner, site) }}
+    {{ pruvodce(data.reg_investor, site) }}
+    <div class="kontakt-grid" data-jen="organizace" hidden>
+      {{ formular('registrace', tlacitko='Submit registration', typy=data.registrace|selectattr('id', 'equalto', 'organizace')|list, zprava='Notes', zprava_ph='Anything else we should know', info=' ', registrace=True) }}
       <dl class="kontakt-boky">
         <div><dt>What happens next</dt><dd>ESM reviews your registration and sends you access to your account. Public details appear on the website only after approval.</dd></div>
         <div><dt>Partners</dt><dd>Partners (physiotherapy, nutrition, equipment and so on) get a dedicated account type, or a company account with partner permissions. Get in touch via the <a href="{{ url('kontakt') }}?typ=partner">contact page</a>.</dd></div>

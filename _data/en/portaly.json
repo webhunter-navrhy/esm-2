@@ -1,0 +1,403 @@
+{
+ "ukazka": "This part will be switched on with the live portal.",
+ "hledat_popis": "Search",
+ "upozorneni": "Notifications: 3 new",
+ "investor": {
+  "ucet": "Investor",
+  "hledat": "Search athletes, clubs, projects…",
+  "nadpis": "Welcome to the ESM",
+  "nadpis2": "Investor Portal",
+  "uvod": "Investment • Sponsorship • Athlete development • Exclusive projects",
+  "menu": [
+   {
+    "ik": "dum",
+    "t": "Overview",
+    "akt": 1
+   },
+   {
+    "ik": "lide",
+    "t": "Athletes",
+    "na": "sportovci"
+   },
+   {
+    "ik": "stit",
+    "t": "Clubs and teams",
+    "na": "organizace"
+   },
+   {
+    "ik": "rust",
+    "t": "Investment opportunities",
+    "na": "investori"
+   },
+   {
+    "ik": "hvezda",
+    "t": "Sponsorship packages",
+    "na": "sponzoring"
+   },
+   {
+    "ik": "kalendar",
+    "t": "Meetings"
+   },
+   {
+    "ik": "graf",
+    "t": "Reports and results"
+   },
+   {
+    "ik": "dokument",
+    "t": "Contracts and documents"
+   },
+   {
+    "ik": "zprava",
+    "t": "Messages from ESM",
+    "o": 2
+   },
+   {
+    "ik": "nastaveni",
+    "t": "Account settings",
+    "delic": 1
+   }
+  ],
+  "cisla": [
+   {
+    "ik": "mince",
+    "l": "Active projects",
+    "h": "12"
+   },
+   {
+    "ik": "lide",
+    "l": "Supported athletes",
+    "h": "28"
+   },
+   {
+    "ik": "rust",
+    "l": "Expected return",
+    "h": "12–18%"
+   },
+   {
+    "ik": "kalendar",
+    "l": "Meetings arranged",
+    "h": "5"
+   }
+  ],
+  "karty": [
+   {
+    "f": "zapasnik-1.jpg",
+    "t": "Athletes",
+    "p": "Profiles, results, plans and support",
+    "na": "sportovci"
+   },
+   {
+    "f": "hokej.jpg",
+    "t": "Clubs and teams",
+    "p": "Partnership, growth and projects",
+    "na": "organizace"
+   },
+   {
+    "f": "investor.jpg",
+    "t": "Investment opportunities",
+    "p": "Current projects and terms",
+    "na": "investori"
+   },
+   {
+    "f": "arena.jpg",
+    "t": "Sponsorship packages",
+    "p": "Supporting athletes, clubs and events",
+    "na": "sponzoring"
+   }
+  ],
+  "seznam": {
+   "ik": "kalendar",
+   "t": "Meetings arranged",
+   "vse": "View calendar",
+   "radky": [
+    {
+     "f": "zapasnik-1.jpg",
+     "t": "Jan Novák – MMA",
+     "p": "In person – training / agent",
+     "d": "15 Jan 2027",
+     "m": "10:00",
+     "mi": "hodiny",
+     "s": "Confirmed",
+     "b": "ok"
+    },
+    {
+     "f": "hokej.jpg",
+     "t": "HC Sever – club management",
+     "p": "Project meeting / budget",
+     "d": "16 Jan 2027",
+     "m": "14:00",
+     "mi": "hodiny",
+     "s": "In progress",
+     "b": "pr"
+    },
+    {
+     "f": "rukavice.jpg",
+     "t": "Eva Kovářová – boxing",
+     "p": "Plan presentation / support",
+     "d": "20 Jan 2027",
+     "m": "11:00",
+     "mi": "hodiny",
+     "s": "Confirmed",
+     "b": "ok"
+    }
+   ]
+  },
+  "graf": {
+   "t": "ESM project growth",
+   "popis": "Illustrative chart: growth from 4 to 19 percent between September and January.",
+   "mes": [
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+    "Jan"
+   ],
+   "body": [
+    4,
+    6,
+    8,
+    9.2,
+    10.2,
+    12,
+    14,
+    16,
+    19
+   ]
+  },
+  "rychle": {
+   "ik": "",
+   "t": "Quick links",
+   "p": [
+    {
+     "ik": "dokument",
+     "t": "ESM presentation"
+    },
+    {
+     "ik": "stahnout",
+     "t": "Investor pack (PDF)"
+    },
+    {
+     "ik": "play",
+     "t": "Video – how it works"
+    },
+    {
+     "ik": "kalendar",
+     "t": "Arrange a meeting with ESM",
+     "na": "kontakt"
+    },
+    {
+     "ik": "sluchatka",
+     "t": "Contact person",
+     "na": "kontakt"
+    }
+   ]
+  },
+  "pozn": "All figures are illustrative, including the return, which is neither an offer nor a promise of profit. Private materials are shown only after ESM approval and with the consent of the athlete or organisation."
+ },
+ "organizace": {
+  "ucet": "Organiser",
+  "hledat": "Search athletes, clubs, events…",
+  "nadpis": "Welcome to the ESM",
+  "nadpis2": "Organiser Portal",
+  "uvod": "Plan, organise and run sports events with the support of ESM.",
+  "menu": [
+   {
+    "ik": "dum",
+    "t": "Overview",
+    "pohled": "prehled",
+    "akt": 1
+   },
+   {
+    "ik": "plus",
+    "t": "Create event"
+   },
+   {
+    "ik": "kalendar",
+    "t": "My events"
+   },
+   {
+    "ik": "lide",
+    "t": "Athlete requests",
+    "pohled": "zadost"
+   },
+   {
+    "ik": "user",
+    "t": "ESM athletes",
+    "na": "sportovci"
+   },
+   {
+    "ik": "clen",
+    "t": "Registers and nominations"
+   },
+   {
+    "ik": "megafon",
+    "t": "Marketing and promotion",
+    "na": "media"
+   },
+   {
+    "ik": "ruce",
+    "t": "Partners and advertising",
+    "na": "reklama"
+   },
+   {
+    "ik": "dokument",
+    "t": "Contracts and documents"
+   },
+   {
+    "ik": "graf",
+    "t": "Reports and billing"
+   },
+   {
+    "ik": "zprava",
+    "t": "Messages with ESM",
+    "o": 2
+   },
+   {
+    "ik": "nastaveni",
+    "t": "Account settings",
+    "delic": 1
+   }
+  ],
+  "cisla": [
+   {
+    "ik": "kalendar",
+    "l": "My events",
+    "h": "3"
+   },
+   {
+    "ik": "lide",
+    "l": "Registered athletes",
+    "h": "24"
+   },
+   {
+    "ik": "ruce",
+    "l": "Advertising partners",
+    "h": "6"
+   },
+   {
+    "ik": "graf",
+    "l": "Expected reach",
+    "h": "1.4 m"
+   }
+  ],
+  "karty": [
+   {
+    "f": "ring.jpg",
+    "t": "Create a new event",
+    "p": "Set up a tournament, gala or event"
+   },
+   {
+    "f": "uder.jpg",
+    "t": "Choose ESM athletes",
+    "p": "Nominating and booking fighters",
+    "pohled": "zadost"
+   },
+   {
+    "f": "investor.jpg",
+    "t": "Advertising partnerships",
+    "p": "Bringing in partners and brands",
+    "na": "reklama"
+   },
+   {
+    "f": "kamera.jpg",
+    "t": "Promotion and media",
+    "p": "Marketing, livestream, podcasts",
+    "na": "media"
+   }
+  ],
+  "seznam": {
+   "ik": "kalendar",
+   "t": "Upcoming events",
+   "vse": "View all events",
+   "radky": [
+    {
+     "f": "arena.jpg",
+     "t": "ESM Fight Night 6",
+     "p": "MMA / Boxing",
+     "d": "28 Feb 2027",
+     "m": "Prague – O2 universum",
+     "mi": "misto",
+     "s": "Confirmed",
+     "b": "ok"
+    },
+    {
+     "f": "ring.jpg",
+     "t": "ESM Combat Series",
+     "p": "MMA / K-1",
+     "d": "22 Mar 2027",
+     "m": "Brno – Winning Group Arena",
+     "mi": "misto",
+     "s": "In progress",
+     "b": "pr"
+    },
+    {
+     "f": "nastup.jpg",
+     "t": "ESM Championship",
+     "p": "MMA / Grappling",
+     "d": "25 Apr 2027",
+     "m": "Ostrava – RT Torax Arena",
+     "mi": "misto",
+     "s": "Registration",
+     "b": "re"
+    }
+   ]
+  },
+  "checklist": {
+   "t": "Organiser checklist",
+   "ano": "done",
+   "ne": "to do",
+   "p": [
+    {
+     "t": "Event created",
+     "a": 1
+    },
+    {
+     "t": "Athletes selected",
+     "a": 1
+    },
+    {
+     "t": "Partners confirmed",
+     "a": 1
+    },
+    {
+     "t": "Marketing campaign",
+     "a": 0
+    },
+    {
+     "t": "Final production",
+     "a": 0
+    }
+   ]
+  },
+  "rychle": {
+   "ik": "blesk",
+   "t": "Quick actions",
+   "p": [
+    {
+     "ik": "kalendar",
+     "t": "Create a new event",
+     "hl": 1
+    },
+    {
+     "ik": "lide",
+     "t": "Nominate an athlete",
+     "pohled": "zadost"
+    },
+    {
+     "ik": "ruce",
+     "t": "Add an advertising partner"
+    },
+    {
+     "ik": "dokument",
+     "t": "Upload documents"
+    },
+    {
+     "ik": "sluchatka",
+     "t": "Arrange a meeting with ESM",
+     "na": "kontakt"
+    }
+   ]
+  },
+  "pozn": "Events, dates and figures are illustrative."
+ }
+}

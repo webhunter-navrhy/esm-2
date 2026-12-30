@@ -2,7 +2,7 @@
 {% from '_registrace_sportovec.html' import pruvodce %}
 {% from '_formular.html' import formular %}
 {% set titulek = 'Registrace – European Sports Management' %}
-{% set popis = 'Registrace na platformu ESM pro sportovce, firmy a sponzory, sportovní organizace a investory. Každý typ účtu má vlastní prostředí.' %}
+{% set popis = 'Registrace na platformu ESM pro sportovce, reklamní partnery, sportovní organizace a investory. Každý typ účtu má vlastní prostředí.' %}
 {% set cesta = 'registrace/' %}
 {% set aktivni = 'registrace' %}
 {% block obsah %}
@@ -12,7 +12,9 @@
     <h1 data-reg-nadpis>{{ rs.nadpis }}</h1>
     <p class="rs-podnadpis" data-jen="sportovec">{{ rs.podnadpis }}</p>
     <p class="lead" data-jen="sportovec">{{ rs.uvod }}</p>
-    <p class="lead" data-mimo="sportovec" hidden>{{ rs.uvod_ostatni }}</p>
+    {% for d in [data.reg_partner, data.reg_investor] %}<p class="rs-podnadpis" data-jen="{{ d.typ }}" hidden>{{ d.podnadpis }}</p>
+    <p class="lead" data-jen="{{ d.typ }}" hidden>{{ d.uvod }}</p>
+    {% endfor %}<p class="lead" data-jen="organizace" hidden>{{ rs.uvod_ostatni }}</p>
   </div>
   <div class="rs-hlava-foto" aria-hidden="true">
     <div>{{ img('zapasnik-1.jpg', '', sizes='(max-width: 940px) 40vw, 24vw', eager=True) }}</div>
@@ -25,7 +27,7 @@
   <div class="wrap">
     <div class="reg-test">
       <p><strong>Zkušební provoz.</strong> Registrace se opravdu uloží a objeví v administraci. Zadávejte jen smyšlené údaje a nenahrávejte skutečné doklady.</p>
-      <button type="button" class="btn btn--obrys" data-vyplnit data-jen="sportovec">Vyplnit zkušebními údaji</button>
+      <button type="button" class="btn btn--obrys" data-vyplnit data-jen="sportovec firma investor">Vyplnit zkušebními údaji</button>
       <p role="status"></p>
     </div>
     <p class="rs-typ-popis">{{ rs.typ_popis }}</p>
@@ -37,9 +39,12 @@
       </button>
       {% endfor %}
     </div>
+    <p class="reg-sponzor" data-jen="firma" hidden>Chcete být sponzorem konkrétního sportovce nebo akce? Registraci sponzorů teprve připravujeme, zatím nám <a href="{{ url('kontakt') }}?typ=sponzoring">napište</a>.</p>
     {{ pruvodce(rs, site) }}
-    <div class="kontakt-grid" data-mimo="sportovec" hidden>
-      {{ formular('registrace', tlacitko='Odeslat registraci', typy=data.registrace, zprava='Poznámka', zprava_ph='Cokoli, co bychom měli vědět', info=' ', registrace=True) }}
+    {{ pruvodce(data.reg_partner, site) }}
+    {{ pruvodce(data.reg_investor, site) }}
+    <div class="kontakt-grid" data-jen="organizace" hidden>
+      {{ formular('registrace', tlacitko='Odeslat registraci', typy=data.registrace|selectattr('id', 'equalto', 'organizace')|list, zprava='Poznámka', zprava_ph='Cokoli, co bychom měli vědět', info=' ', registrace=True) }}
       <dl class="kontakt-boky">
         <div><dt>Co bude dál</dt><dd>ESM registraci zkontroluje a&nbsp;pošle vám přístup do účtu. Veřejné údaje se zobrazí na webu až po schválení.</dd></div>
         <div><dt>Partneři</dt><dd>Partner (fyzioterapeut, výživa, vybavení…) dostane samostatný typ účtu, případně firemní účet s&nbsp;oprávněním partnera. Napište nám přes <a href="{{ url('kontakt') }}?typ=partner">kontakt</a>.</dd></div>

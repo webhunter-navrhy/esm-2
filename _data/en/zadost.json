@@ -1,0 +1,513 @@
+{
+ "drobky": [
+  "Overview",
+  "Athlete requests",
+  "New request"
+ ],
+ "nadpis": "New request",
+ "nadpis2": "for an athlete",
+ "uvod": "Ask ESM to arrange a fighter for your event.",
+ "kroky": [
+  {
+   "ikona": "ruce",
+   "nazev": "Fight details",
+   "popis": "Enter the basic fight details so we can choose a suitable opponent and prepare an offer.",
+   "pole": [
+    {
+     "n": "akce",
+     "l": "Event name",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "ESM Fight Night 7"
+    },
+    {
+     "n": "datum",
+     "l": "Event date",
+     "t": "date",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "2027-02-28"
+    },
+    {
+     "n": "misto",
+     "l": "Venue",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "O2 universum, Prague"
+    },
+    {
+     "n": "typ_zapasu",
+     "l": "Fight type",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "MMA (professional)",
+      "MMA (amateur)",
+      "Boxing",
+      "Kickboxing / K-1",
+      "Grappling"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "MMA (professional)"
+    },
+    {
+     "n": "vaha",
+     "l": "Weight class",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Up to 57 kg (flyweight)",
+      "Up to 61 kg (bantamweight)",
+      "Up to 66 kg (featherweight)",
+      "Up to 70 kg (lightweight)",
+      "Up to 77 kg (welterweight)",
+      "Up to 84 kg (middleweight)",
+      "Up to 93 kg (light heavyweight)",
+      "Up to 120 kg (heavyweight)",
+      "Catchweight"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Up to 77 kg (welterweight)"
+    },
+    {
+     "n": "delka",
+     "l": "Fight length",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "3 × 5 minutes (professional)",
+      "5 × 5 minutes (title fight)",
+      "3 × 3 minutes",
+      "Other"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "3 × 5 minutes (professional)"
+    },
+    {
+     "n": "souper",
+     "l": "Opponent wanted / opponent profile",
+     "t": "area",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "c": 500,
+     "v": "I would like an experienced and attractive opponent with a similar record. Preferably an EU fighter with an active career and media presence."
+    },
+    {
+     "n": "vyhry",
+     "l": "Opponent record: wins",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Any",
+      "5+",
+      "10+",
+      "15+",
+      "20+"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "10+"
+    },
+    {
+     "n": "prohry",
+     "l": "Opponent record: losses",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Any",
+      "max. 3",
+      "max. 5",
+      "max. 10"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "max. 5"
+    },
+    {
+     "n": "odmena",
+     "l": "Purse offered in CZK",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "150,000"
+    },
+    {
+     "n": "odmena_za",
+     "l": "The purse is",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Per fight",
+      "For the whole event"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Per fight"
+    },
+    {
+     "n": "dalsi",
+     "l": "Further information / specific requirements",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "c": 1000,
+     "v": "Arrange a medical check, weigh-in the day before the fight and all logistics (accommodation, transport). The purse may be increased for an attractive record or a well-known name."
+    }
+   ],
+   "dal": "Continue to athlete selection"
+  },
+  {
+   "ikona": "user",
+   "nazev": "Athlete wanted",
+   "popis": "Tell us who you are looking for. If you have a specific name, write it down.",
+   "pole": [
+    {
+     "n": "sportovec",
+     "l": "Specific ESM athlete (optional)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "A name, or leave the choice to us",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "pocet",
+     "l": "Number of athletes",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "1",
+      "2",
+      "3",
+      "4 or more"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "1"
+    },
+    {
+     "n": "pohlavi",
+     "l": "Category",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Men",
+      "Women"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Men"
+    },
+    {
+     "n": "puvod",
+     "l": "Region",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Czechia and Slovakia",
+      "European Union",
+      "Worldwide"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "European Union"
+    },
+    {
+     "n": "uroven",
+     "l": "Level",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Amateur",
+      "Semi-professional",
+      "Professional"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Professional"
+    },
+    {
+     "n": "styl",
+     "l": "Fighting style",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Any",
+      "Striking",
+      "Wrestling and ground",
+      "All-round"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Any"
+    },
+    {
+     "n": "media",
+     "l": "What the athlete should do for promotion",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Press conference",
+      "Interview or podcast",
+      "Social media posts",
+      "Autograph session"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ],
+   "dal": "Continue to financial terms"
+  },
+  {
+   "ikona": "mince",
+   "nazev": "Financial terms",
+   "popis": "What the purse covers and what you pay on top. We will base our offer on this.",
+   "pole": [
+    {
+     "n": "bonus_vyhra",
+     "l": "Win bonus in CZK (optional)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "E.g. 50,000",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "bonus_dalsi",
+     "l": "Other bonuses (optional)",
+     "t": "text",
+     "r": 0,
+     "s": 1,
+     "p": "E.g. fight of the night",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "splatnost",
+     "l": "Payment date",
+     "t": "select",
+     "r": 1,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "On fight day",
+      "Within 14 days of the event",
+      "Part upfront, the rest after the event"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "Within 14 days of the event"
+    },
+    {
+     "n": "hradi",
+     "l": "The organiser also covers",
+     "t": "checks",
+     "r": 0,
+     "s": 1,
+     "p": "",
+     "m": [
+      "Travel",
+      "Accommodation",
+      "Meals",
+      "Medical check",
+      "Accompanying coach"
+     ],
+     "h": "",
+     "z": 0,
+     "a": ""
+    },
+    {
+     "n": "reklama",
+     "l": "Advertising on the athlete’s kit",
+     "t": "select",
+     "r": 0,
+     "s": 1,
+     "p": "Select",
+     "m": [
+      "Event and athlete partners",
+      "Event partners only",
+      "To be agreed"
+     ],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "v": "To be agreed"
+    },
+    {
+     "n": "finance",
+     "l": "Notes on finances",
+     "t": "area",
+     "r": 0,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "",
+     "c": 500
+    }
+   ],
+   "dal": "Continue to submission"
+  },
+  {
+   "ikona": "check",
+   "nazev": "Submission",
+   "popis": "Check the request and tell us who should receive the offer.",
+   "pole": [
+    {
+     "n": "kontakt",
+     "l": "Contact person",
+     "t": "text",
+     "r": 1,
+     "s": 1,
+     "p": "Full name",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "name"
+    },
+    {
+     "n": "kontakt_email",
+     "l": "E-mail",
+     "t": "email",
+     "r": 1,
+     "s": 1,
+     "p": "Enter your e-mail",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "email"
+    },
+    {
+     "n": "kontakt_tel",
+     "l": "Phone",
+     "t": "tel",
+     "r": 0,
+     "s": 1,
+     "p": "+420 …",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": "tel"
+    },
+    {
+     "n": "potvrzeni",
+     "l": "I confirm the event details are correct and that I may act for the organiser.",
+     "t": "souhlas",
+     "r": 1,
+     "s": 3,
+     "p": "",
+     "m": [],
+     "h": "",
+     "z": 0,
+     "a": ""
+    }
+   ],
+   "dal": "Send request"
+  }
+ ],
+ "prehled": "Event summary",
+ "potreba": "What will ESM need?",
+ "potreba_body": [
+  "Detailed fight information",
+  "The opponent profile you want",
+  "Weight class and fight length",
+  "The purse offered",
+  "Any logistics requirements"
+ ],
+ "jak": "How does it work?",
+ "jak_body": [
+  "You fill in the fight details.",
+  "ESM checks which suitable athletes are available.",
+  "We prepare an offer (name, record, terms).",
+  "Once confirmed, we coordinate the whole fight."
+ ],
+ "souhrn": "Request summary",
+ "znaku": "characters",
+ "hotovo": "The request is filled in correctly. Nothing is sent in this portal preview; in the live portal it will arrive in the ESM admin.",
+ "zpet": "Back",
+ "dal": "Continue",
+ "odeslat": "Send request",
+ "krok": "Step",
+ "z": "of"
+}

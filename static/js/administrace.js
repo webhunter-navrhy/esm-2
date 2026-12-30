@@ -114,7 +114,7 @@
     detail.appendChild(tl(t('Zpět na seznam', 'Back to the list'), 'btn btn--obrys adm-zpet', function () { prazdny(); vypis(); }));
     var hl = el('header', 'adm-hlava'), foto = el('div', 'adm-foto'), txt = el('div'), nad = el('h2', '', r.jmeno), stav = el('span');
     nad.tabIndex = -1;
-    if (r.typ === 'sportovec') hl.appendChild(foto);
+    if (r.typ === 'sportovec' || r.soubory.some(function (f) { return f.pole === 'foto'; })) hl.appendChild(foto);
     txt.append(nad, el('p', 'muted', [TYPY[r.typ], r.popis].filter(Boolean).join(', ')), el('p', 'muted', t('Registrace č. ', 'Registration no. ') + r.id + ', ' + kdy(r.vytvoreno)), stav);
     hl.appendChild(txt); detail.appendChild(hl);
 
@@ -138,7 +138,9 @@
     tlacitka(); roz.append(l, tla, info); detail.appendChild(roz);
 
     // údaje
-    if (r.typ === 'sportovec') cfg.kroky.forEach(function (k) {
+    // krokové registrace mají příjmení zvlášť, starší krátký formulář ne
+    var kroky = r.typ === 'sportovec' || d.prijmeni ? cfg.kroky[r.typ] : null;
+    if (kroky) kroky.forEach(function (k) {
       skupina(k.sekce, k.pole.filter(function (f) { return f.n; }).map(function (f) { return [f.l, f.t === 'souhlas' ? (d[f.n] ? ano : '') : d[f.n]]; }));
     }); else {
       var ty = cfg.typy.filter(function (x) { return x.id === r.typ; })[0];
@@ -151,14 +153,14 @@
     if (r.soubory.length) {
       var s = el('section', 'adm-skupina'), ul = el('ul', 'adm-soubory'); ul.setAttribute('role', 'list');
       s.append(el('h3', '', t('Soubory', 'Files')), ul); detail.appendChild(s);
-      var popisy = {}; cfg.kroky.forEach(function (k) { k.pole.forEach(function (f) { popisy[f.n] = f.l; }); });
+      var popisy = {}; (cfg.kroky[r.typ] || []).forEach(function (k) { k.pole.forEach(function (f) { popisy[f.n] = f.l; }); });
       r.soubory.reduce(function (q, f) {
         var li = el('li'), a = el('a', '', f.nazev), st = el('small', '', t('načítám…', 'loading…'));
         li.append(el('span', '', popisy[f.pole] || f.pole), a, st); ul.appendChild(li);
         return q.then(function () { return stahni(f, muj); }).then(function (u) {
           if (!u) return;
           a.href = u; a.target = '_blank'; a.rel = 'noopener'; st.textContent = velikost(f.velikost);
-          if (f.pole === 'foto') { var im = el('img'); im.alt = t('Profilová fotka: ', 'Profile photo: ') + r.jmeno; im.src = u; foto.appendChild(im); }
+          if (f.pole === 'foto') { var im = el('img'); im.alt = (r.typ === 'sportovec' ? t('Profilová fotka: ', 'Profile photo: ') : 'Logo: ') + r.jmeno; im.src = u; foto.appendChild(im); }
         }).catch(function (e) { if (e.message !== 'odhlaseno') st.textContent = t('soubor se nepodařilo načíst', 'the file could not be loaded'); });
       }, Promise.resolve());
     }

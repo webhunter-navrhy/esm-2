@@ -11,6 +11,6 @@
     <div class="adm" id="adm" style="display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)"></div>
   </div>
 </section>
-<script type="application/json" id="adm-cfg">{{ {'api': site.registrace.endpoint, 'kroky': data.reg_sportovec.kroky, 'typy': data.registrace}|tojson }}</script>
+<script type="application/json" id="adm-cfg">{{ {'api': site.registrace.endpoint, 'kroky': {'sportovec': data.reg_sportovec.kroky, 'firma': data.reg_partner.kroky, 'investor': data.reg_investor.kroky}, 'typy': data.registrace}|tojson }}</script>
 <script src="{{ asset('js/administrace.js') }}" defer></script>
 {% endblock %}

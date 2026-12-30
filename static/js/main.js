@@ -278,7 +278,7 @@ var Kosik = (function () {
       tlacitka.forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
       if (!form) return;
       var h = t.dataset.hodnota;
-      $$('[data-jen]').forEach(function (x) { x.hidden = x.dataset.jen !== h; });
+      $$('[data-jen]').forEach(function (x) { x.hidden = x.dataset.jen.split(' ').indexOf(h) < 0; });
       $$('[data-mimo]').forEach(function (x) { x.hidden = x.dataset.mimo === h; });
       var nadpis = document.querySelector('[data-reg-nadpis]');
       if (nadpis && t.dataset.nadpis) nadpis.textContent = t.dataset.nadpis;
@@ -386,14 +386,17 @@ var Registrace = (function () {
   return { odesli: odesli, chyba: chyba, hotovo: hotovo };
 })();
 
-// zkušební údaje, aby šlo osm kroků projít bez vypisování
+// zkušební údaje, aby šlo kroky projít bez vypisování
 (function () {
-  var b = document.querySelector('[data-vyplnit]'), form = document.getElementById('registrace-sportovec');
-  if (!b || !form) return;
+  var b = document.querySelector('[data-vyplnit]');
+  if (!b) return;
   var h = { jmeno: 'Jan', prijmeni: 'Zkušební', narozeni: '1999-05-14', prislusnost: t('Česko', 'Czechia'), pobyt: t('Česko', 'Czechia'), mesto: 'Praha', telefon: '+420 000 000 000',
     email: 'jan.zkusebni@example.com', sport: 'MMA', klub: t('Zkušební klub', 'Test Club'), zivotopis: t('Zkušební text o kariéře.', 'Test text about the career.'), zapasy: '12', vyhry: '9', prohry: '3',
-    vyska: '182', vaha: '77', treninky: '8', cile: t('Zkušební text o cílech.', 'Test text about goals.') };
+    vyska: '182', vaha: '77', treninky: '8', cile: t('Zkušební text o cílech.', 'Test text about goals.'),
+    funkce: t('Jednatel', 'Director'), ico: '00000000', firma_1: t('Zkušební firma', 'Test Company'), investor_1: t('Zkušební investor', 'Test Investor') };
   b.addEventListener('click', function () {
+    var form = $$('.rs-form').filter(function (f) { return !f.closest('.rs').hidden; })[0];
+    if (!form) return;
     $$('input[id], select, textarea', form).forEach(function (el) {
       if (el.type === 'file') {
         if (!el.required || !window.DataTransfer) return;
@@ -446,13 +449,13 @@ var Registrace = (function () {
   });
 })();
 
-// ---------- registrace sportovce: osm kroků ----------
-(function () {
-  var form = document.getElementById('registrace-sportovec');
-  if (!form) return;
+// ---------- krokové formuláře: registrace a žádost o sportovce ----------
+$$('.rs-form').forEach(function (form) {
+  var koren = form.closest('.rs');
   var MAX = 10 * 1024 * 1024;
   var panely = $$('.rs-panel', form);
-  var boky = $$('.rs-kroky button');
+  var boky = $$('.rs-kroky button', koren);
+  koren.classList.add('bezi');
   var dal = form.querySelector('.rs-dal'), zpet = form.querySelector('.rs-zpet');
   var stav = form.querySelector('.formular-stav');
   var ted = 0;
@@ -501,7 +504,8 @@ var Registrace = (function () {
     panely.forEach(function (p, n) {
       var ano = n === i;
       p.classList.toggle('otevreny', ano);
-      p.querySelector('h2 button').setAttribute('aria-expanded', ano ? 'true' : 'false');
+      var h = p.querySelector('h2 button');
+      if (h) h.setAttribute('aria-expanded', ano ? 'true' : 'false');
       p.querySelector('.rs-telo').hidden = !ano;
     });
     boky.forEach(function (b, n) {
@@ -511,14 +515,15 @@ var Registrace = (function () {
     $$('.rs-postup em', form).forEach(function (e, n) { e.classList.toggle('plny', n <= i); });
     form.querySelector('[data-krok]').textContent = i + 1;
     zpet.disabled = i === 0;
-    dal.querySelector('span').textContent = i === panely.length - 1 ? dal.dataset.odeslat : dal.dataset.dal;
+    dal.querySelector('span').textContent = i === panely.length - 1 ? dal.dataset.odeslat : panely[i].dataset.dal || dal.dataset.dal;
     stav.textContent = '';
+    form.dispatchEvent(new CustomEvent('krok', { detail: i }));
     if (posun) {
-      panely[i].querySelector('h2 button').focus({ preventScroll: true });
+      (panely[i].querySelector('h2 button') || panely[i].querySelector('h2')).focus({ preventScroll: true });
       panely[i].scrollIntoView({ behavior: klid ? 'auto' : 'smooth', block: 'start' });
     }
   }
-  $$('.rs [data-na]').forEach(function (b) { b.addEventListener('click', function () { otevri(+b.dataset.na, true); }); });
+  $$('[data-na]', koren).forEach(function (b) { b.addEventListener('click', function () { otevri(+b.dataset.na, true); }); });
   zpet.addEventListener('click', function () { if (ted) otevri(ted - 1, true); });
 
   form.addEventListener('change', function (e) {
@@ -558,11 +563,69 @@ var Registrace = (function () {
     if (!form.dataset.registrace) { stav.textContent = form.dataset.demoText; return; }
     dal.disabled = zpet.disabled = true;
     stav.textContent = t('Odesílám…', 'Sending…');
-    Registrace.odesli(form.dataset.registrace, 'sportovec', form, function (x) { stav.textContent = x; })
+    Registrace.odesli(form.dataset.registrace, form.dataset.typReg, form, function (x) { stav.textContent = x; })
       .then(function (id) { Registrace.hotovo(form, id); })
       .catch(function (x) { dal.disabled = zpet.disabled = false; stav.textContent = Registrace.chyba(x); });
   });
+  $$('textarea[maxlength]', form).forEach(function (a) {
+    var p = document.getElementById(a.id + '-pocet');
+    function pocet() { p.textContent = a.value.length + ' / ' + a.maxLength + t(' znaků', ' characters'); }
+    a.addEventListener('input', pocet); pocet();
+  });
   otevri(0, false);
+});
+
+// ---------- ukázka portálů: přepínání pohledů a poctivá hláška u částí, které ještě neběží ----------
+$$('.pt').forEach(function (pt) {
+  var hlaska = pt.querySelector('.pt-hlaska'), casovac;
+  function pohled(id, posun) {
+    var cil = pt.querySelector('[data-pohled-blok="' + id + '"]');
+    if (!cil) return;
+    $$('[data-pohled-blok]', pt).forEach(function (b) { b.hidden = b !== cil; });
+    $$('.pt-menu [data-pohled]', pt).forEach(function (b) { if (b.dataset.pohled === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (posun) { var h = cil.querySelector('h2'); h.focus({ preventScroll: true }); pt.scrollIntoView({ block: 'start' }); }
+  }
+  pt.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pohled], [data-ukazka]');
+    if (!b) return;
+    if (b.dataset.pohled) { pohled(b.dataset.pohled, true); return; }
+    hlaska.textContent = pt.dataset.hlaska;
+    clearTimeout(casovac); casovac = setTimeout(function () { hlaska.textContent = ''; }, 4000);
+  });
+  $$('.pt-hledat', pt).forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+  var start = new URLSearchParams(location.search).get('pohled');
+  if (start) pohled(start, false);
+});
+
+// žádost o sportovce: přehled akce a závěrečný souhrn se berou z vyplněných polí
+(function () {
+  var form = document.getElementById('zadost-sportovec');
+  if (!form) return;
+  var koren = form.closest('.rs'), souhrn = form.querySelector('[data-souhrn]');
+  function hodnota(el) {
+    if (el.type === 'date' && el.value) { var d = el.value.split('-'); return EN ? new Date(+d[0], d[1] - 1, +d[2]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : +d[2] + '. ' + +d[1] + '. ' + d[0]; }
+    return el.value.trim();
+  }
+  function prehled() {
+    $$('[data-z-pole]', koren).forEach(function (x) { x.textContent = hodnota(form.elements[x.dataset.zPole]) || '–'; });
+  }
+  form.addEventListener('input', prehled); form.addEventListener('change', prehled); prehled();
+  form.addEventListener('krok', function (e) {
+    var panely = $$('.rs-panel', form);
+    if (e.detail !== panely.length - 1) return;
+    souhrn.textContent = '';
+    panely.slice(0, -1).forEach(function (p) {
+      $$('.rs-pole', p).forEach(function (pole) {
+        var volby = $$('.rs-checks input:checked', pole), el = pole.querySelector('input, select, textarea');
+        var h = pole.querySelector('.rs-checks') ? volby.map(function (v) { return v.value; }).join(', ') : hodnota(el);
+        if (!h) return;
+        var x = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = pole.querySelector('label, legend').textContent.replace('*', '').trim(); dd.textContent = h;
+        if (h.length > 60) x.className = 'siroke';
+        x.append(dt, dd); souhrn.appendChild(x);
+      });
+    });
+  });
 })();
 
 // ---------- výběr partnerského balíčku se propíše do objednávky ----------
