@@ -40,6 +40,7 @@
         {% for n in site.nav %}<a href="{{ url(n.href) }}"{% if n.href == aktivni|default('') %} aria-current="page"{% endif %}>{{ n.en if en else n.text }}</a>
         {% endfor %}
         <div class="menu-mobil-extra">
+          <a class="btn btn--obrys" href="{{ url('eshop') }}">{{ 'Shop' if en else 'E-shop' }}</a>
           <a class="btn" href="{{ url('reklama') }}">{{ 'Buy advertising' if en else 'Nakoupit reklamu' }}</a>
           <a class="btn btn--obrys" href="{{ url('registrace') }}">{{ 'Sign up' if en else 'Registrace' }}</a>
         </div>
@@ -51,6 +52,7 @@
           <a href="{{ url_en(stranka) }}" lang="en" hreflang="en"{% if en %} aria-current="true"{% endif %}>English</a>
         </div>
       </details>
+      <a class="nakup" href="{{ url('kosik') }}" data-nakup aria-label="{{ 'Cart, empty' if en else 'Košík, prázdný' }}"{% if aktivni|default('') == 'kosik' %} aria-current="page"{% endif %}><svg class="ik" aria-hidden="true"><use href="#i-kosik"/></svg><span data-nakup-pocet hidden></span></a>
       <a class="btn btn--portal" href="{{ url('prihlaseni') }}" aria-label="{{ 'Log in to the portal' if en else 'Přihlásit se do portálu' }}"><svg class="ik" aria-hidden="true"><use href="#i-user"/></svg><span class="kratke">{{ 'Log in' if en else 'Přihlásit se' }}<span class="dlouhe"> {{ 'to the portal' if en else 'do portálu' }}</span></span></a>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="{{ 'Open menu' if en else 'Otevřít menu' }}"><span></span></button>
     </div>
@@ -97,7 +99,7 @@
       </div>
     </div>
     <div class="paticka-dolni">
-      <span>© 2026 {{ site.nazev }}{% if site.get('ico') %} · IČO {{ site.ico }}{% endif %}</span>
+      <span>© 2026 {{ site.nazev }}{% if site.get('ico') %} · {{ site.firma }}, {{ 'Company ID' if en else 'IČO' }} {{ site.ico }}{% endif %}</span>
       <span>{{ 'Website proposal – prices other than basic advertising and partner packages are illustrative' if en else 'Návrh webu – ceny kromě základní reklamy a partnerských balíčků jsou ilustrační' }}</span>
     </div>
   </div>

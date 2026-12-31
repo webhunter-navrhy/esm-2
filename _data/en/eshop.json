@@ -7,7 +7,6 @@
   "Shorts",
   "Caps",
   "Sports equipment",
-  "Supplements",
   "Accessories"
  ],
  "produkty": [
@@ -76,6 +75,110 @@
    "kat": "Accessories",
    "cena": 1490,
    "foto": null,
+   "velikosti": []
+  }
+ ],
+ "cile": [
+  {
+   "id": "sila",
+   "nazev": "Strength and performance"
+  },
+  {
+   "id": "regenerace",
+   "nazev": "Recovery"
+  },
+  {
+   "id": "zdravi",
+   "nazev": "Vitamins and health"
+  }
+ ],
+ "suplementy": [
+  {
+   "id": "whey",
+   "nazev": "Whey Protein",
+   "baleni": "Isolate, chocolate, 2,000 g",
+   "cil": "sila regenerace",
+   "cena": 799,
+   "popis": "Whey protein. Protein contributes to the growth and maintenance of muscle mass.",
+   "foto": "sup-whey.jpg",
+   "alt": "ESM Whey Protein Isolate tub, chocolate",
+   "velikosti": []
+  },
+  {
+   "id": "creatine",
+   "nazev": "Creatine Monohydrate",
+   "baleni": "500 g",
+   "cil": "sila",
+   "cena": 499,
+   "popis": "Pure creatine monohydrate for short, high-intensity efforts.",
+   "foto": "sup-creatine.jpg",
+   "alt": "ESM Creatine Monohydrate tub",
+   "velikosti": []
+  },
+  {
+   "id": "electrolytes",
+   "nazev": "Electrolytes",
+   "baleni": "Lemon, 400 g",
+   "cil": "sila regenerace",
+   "cena": 449,
+   "popis": "Minerals to add to your drink for training and competition.",
+   "foto": "sup-electrolytes.jpg",
+   "alt": "ESM Electrolytes tub, lemon",
+   "velikosti": []
+  },
+  {
+   "id": "eaa",
+   "nazev": "EAA",
+   "baleni": "Forest berries, 400 g",
+   "cil": "sila regenerace",
+   "cena": 449,
+   "popis": "Essential amino acids for training.",
+   "foto": "sup-eaa.jpg",
+   "alt": "ESM EAA tub, forest berries",
+   "velikosti": []
+  },
+  {
+   "id": "omega",
+   "nazev": "Omega 3 EPA + DHA",
+   "baleni": "120 capsules",
+   "cil": "zdravi",
+   "cena": 399,
+   "popis": "EPA and DHA contribute to the normal function of the heart.",
+   "foto": "sup-omega.jpg",
+   "alt": "ESM Omega 3 EPA + DHA bottle",
+   "velikosti": []
+  },
+  {
+   "id": "magnesium",
+   "nazev": "Magnesium Bisglycinate",
+   "baleni": "120 capsules",
+   "cil": "zdravi regenerace",
+   "cena": 399,
+   "popis": "Magnesium contributes to normal muscle function.",
+   "foto": "sup-magnesium.jpg",
+   "alt": "ESM Magnesium Bisglycinate bottle",
+   "velikosti": []
+  },
+  {
+   "id": "beta-alanine",
+   "nazev": "Beta-Alanine",
+   "baleni": "300 g",
+   "cil": "sila",
+   "cena": 399,
+   "popis": "The amino acid beta-alanine in powder form for training.",
+   "foto": "sup-beta-alanine.jpg",
+   "alt": "ESM Beta-Alanine tub",
+   "velikosti": []
+  },
+  {
+   "id": "recovery",
+   "nazev": "Recovery",
+   "baleni": "Tropical, 1,000 g",
+   "cil": "regenerace",
+   "cena": 749,
+   "popis": "A post-workout drink with protein, carbohydrates and electrolytes.",
+   "foto": "sup-recovery.jpg",
+   "alt": "ESM Recovery tub, tropical",
    "velikosti": []
   }
  ]

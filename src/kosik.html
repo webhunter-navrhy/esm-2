@@ -1,0 +1,43 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import ik %}
+{% set titulek = 'Košík – European Sports Management' %}
+{% set popis = 'Košík e-shopu ESM: přehled produktů, množství a odeslání objednávky.' %}
+{% set cesta = 'kosik/' %}
+{% set aktivni = 'kosik' %}
+{% block obsah %}
+<section class="sekce nk-sekce">
+  <div class="wrap">
+    <h1 class="h2" tabindex="-1">Košík</h1>
+    <noscript><p class="pozn-navrh">Košík potřebuje zapnutý JavaScript.</p></noscript>
+    <div class="nk-prazdny" id="nk-prazdny" hidden>
+      <p class="lead">Košík je zatím prázdný.</p>
+      <a class="btn" href="{{ url('eshop') }}">Přejít do e-shopu</a>
+    </div>
+    <div class="nk" id="nk" hidden>
+      <div class="nk-obsah">
+        <ul class="nk-radky" id="nk-radky" role="list"></ul>
+        <p class="nk-soucet"><span>Celkem za zboží</span><strong id="nk-celkem" aria-live="polite"></strong></p>
+        <p class="muted nk-pozn">Cenu dopravy a&nbsp;způsob platby potvrdí ESM po přijetí objednávky.</p>
+        <a class="btn btn--text" href="{{ url('eshop') }}">Pokračovat v&nbsp;nákupu</a>
+      </div>
+      <form class="formular" id="objednavka" method="post" data-objednavka="{{ site.registrace.endpoint }}/objednavka" data-administrace="{{ url('administrace') }}">
+        <h2 class="cela">Kam to pošleme</h2>
+        <p class="cela pozn-navrh">Zkušební provoz: vyplňte jen smyšlené údaje. Objednávka se uloží do administrace, nic se neplatí ani neposílá.</p>
+        <label>Jméno a příjmení <input name="jmeno" autocomplete="name" maxlength="160" required></label>
+        <label>E-mail <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label>Telefon <input name="telefon" type="tel" autocomplete="tel" maxlength="40" required></label>
+        <label>Ulice a číslo <input name="ulice" autocomplete="street-address" maxlength="200" required></label>
+        <label>Město <input name="mesto" autocomplete="address-level2" maxlength="120" required></label>
+        <label>PSČ <input name="psc" autocomplete="postal-code" maxlength="20" required></label>
+        <label class="cela">Země <input name="zeme" autocomplete="country-name" maxlength="80" value="Česko" required></label>
+        <label class="cela">Poznámka <textarea name="poznamka" rows="3" maxlength="2000"></textarea></label>
+        <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <label class="cela zatrzitko"><input type="checkbox" name="souhlas" required> Souhlasím se zpracováním osobních údajů pro vyřízení této objednávky.</label>
+        <button class="btn" type="submit">Odeslat objednávku</button>
+        <p class="formular-stav" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="nk-katalog">{ {% for p in data.eshop.suplementy + data.eshop.produkty %}{{ p.id|tojson }}: {{ {'nazev': p.nazev, 'cena': p.cena, 'velikosti': p.velikosti, 'baleni': p.baleni|default(''), 'foto': img_url(p.foto, 640) if p.foto else ''}|tojson }}{% if not loop.last %}, {% endif %}{% endfor %} }</script>
+{% endblock %}

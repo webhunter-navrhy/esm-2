@@ -7,7 +7,6 @@
   "Trenýrky",
   "Kšiltovky",
   "Sportovní vybavení",
-  "Suplementy",
   "Doplňky"
  ],
  "produkty": [
@@ -76,6 +75,110 @@
    "kat": "Doplňky",
    "cena": 1490,
    "foto": null,
+   "velikosti": []
+  }
+ ],
+ "cile": [
+  {
+   "id": "sila",
+   "nazev": "Síla a výkon"
+  },
+  {
+   "id": "regenerace",
+   "nazev": "Regenerace"
+  },
+  {
+   "id": "zdravi",
+   "nazev": "Vitamíny a zdraví"
+  }
+ ],
+ "suplementy": [
+  {
+   "id": "whey",
+   "nazev": "Whey Protein",
+   "baleni": "Izolát, čokoláda, 2 000 g",
+   "cil": "sila regenerace",
+   "cena": 799,
+   "popis": "Syrovátkový protein. Bílkoviny přispívají k růstu a udržení svalové hmoty.",
+   "foto": "sup-whey.jpg",
+   "alt": "Dóza ESM Whey Protein Isolate, čokoláda",
+   "velikosti": []
+  },
+  {
+   "id": "creatine",
+   "nazev": "Creatine Monohydrate",
+   "baleni": "500 g",
+   "cil": "sila",
+   "cena": 499,
+   "popis": "Čistý kreatin monohydrát pro krátký a intenzivní výkon.",
+   "foto": "sup-creatine.jpg",
+   "alt": "Dóza ESM Creatine Monohydrate",
+   "velikosti": []
+  },
+  {
+   "id": "electrolytes",
+   "nazev": "Electrolytes",
+   "baleni": "Citron, 400 g",
+   "cil": "sila regenerace",
+   "cena": 449,
+   "popis": "Minerály do pití k tréninku i závodu.",
+   "foto": "sup-electrolytes.jpg",
+   "alt": "Dóza ESM Electrolytes, citron",
+   "velikosti": []
+  },
+  {
+   "id": "eaa",
+   "nazev": "EAA",
+   "baleni": "Lesní plody, 400 g",
+   "cil": "sila regenerace",
+   "cena": 449,
+   "popis": "Esenciální aminokyseliny k tréninku.",
+   "foto": "sup-eaa.jpg",
+   "alt": "Dóza ESM EAA, lesní plody",
+   "velikosti": []
+  },
+  {
+   "id": "omega",
+   "nazev": "Omega 3 EPA + DHA",
+   "baleni": "120 kapslí",
+   "cil": "zdravi",
+   "cena": 399,
+   "popis": "EPA a DHA přispívají k normální činnosti srdce.",
+   "foto": "sup-omega.jpg",
+   "alt": "Dóza ESM Omega 3 EPA + DHA",
+   "velikosti": []
+  },
+  {
+   "id": "magnesium",
+   "nazev": "Magnesium Bisglycinate",
+   "baleni": "120 kapslí",
+   "cil": "zdravi regenerace",
+   "cena": 399,
+   "popis": "Hořčík přispívá k normální činnosti svalů.",
+   "foto": "sup-magnesium.jpg",
+   "alt": "Dóza ESM Magnesium Bisglycinate",
+   "velikosti": []
+  },
+  {
+   "id": "beta-alanine",
+   "nazev": "Beta-Alanine",
+   "baleni": "300 g",
+   "cil": "sila",
+   "cena": 399,
+   "popis": "Aminokyselina beta-alanin v prášku k tréninku.",
+   "foto": "sup-beta-alanine.jpg",
+   "alt": "Dóza ESM Beta-Alanine",
+   "velikosti": []
+  },
+  {
+   "id": "recovery",
+   "nazev": "Recovery",
+   "baleni": "Tropické ovoce, 1 000 g",
+   "cil": "regenerace",
+   "cena": 749,
+   "popis": "Nápoj po tréninku s bílkovinami, sacharidy a elektrolyty.",
+   "foto": "sup-recovery.jpg",
+   "alt": "Dóza ESM Recovery, tropické ovoce",
    "velikosti": []
   }
  ]

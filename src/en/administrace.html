@@ -1,13 +1,13 @@
 {% extends "_base.html" %}
-{% set titulek = 'Registrations admin – European Sports Management' %}
-{% set popis = 'ESM test admin: list of registrations, application detail and approval.' %}
+{% set titulek = 'Admin – European Sports Management' %}
+{% set popis = 'ESM test admin: registrations, their approval and shop orders.' %}
 {% set cesta = 'administrace/' %}
 {% set aktivni = 'administrace' %}
 {% block obsah %}
 <section class="sekce" style="padding-top:clamp(2rem,4vw,3.4rem)">
   <div class="wrap" style="display:grid;gap:1.4rem;grid-template-columns:minmax(0,1fr)">
-    <h1 class="h2">Registrations admin</h1>
-    <p class="muted" style="max-width:46rem">Test mode. Registrations from the <a href="{{ url('registrace') }}">website form</a> arrive here. Please enter made-up details only.</p>
+    <h1 class="h2">Admin</h1>
+    <p class="muted" style="max-width:46rem">Test mode. Registrations from the <a href="{{ url('registrace') }}">website form</a> and orders from the <a href="{{ url('eshop') }}">shop</a> arrive here. Please enter made-up details only.</p>
     <div class="adm" id="adm" style="display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr)"></div>
   </div>
 </section>

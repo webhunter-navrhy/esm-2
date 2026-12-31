@@ -664,10 +664,8 @@ button.plocha:hover, .plocha.zvyrazneno { border-color: var(--zlata); color: var
 .velikosti { display: flex; flex-wrap: wrap; gap: .3rem; }
 .velikosti .chip { min-height: 2.3rem; min-width: 2.6rem; padding: .2rem .55rem; justify-content: center; }
 .produkt .btn { justify-self: start; }
-.eshop-kosik { position: sticky; top: 7.5rem; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.1rem; background: var(--plocha-2); border: 1px solid var(--linka-2); margin-bottom: 2rem; font-size: .92rem; }
-.eshop-kosik strong { color: var(--zlata-svetla); }
 @media (max-width: 900px) { .produkty { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .produkty { grid-template-columns: 1fr; } .eshop-kosik { top: 6.6rem; } }
+@media (max-width: 520px) { .produkty { grid-template-columns: 1fr; } }
 
 /* profil sportovce */
 .profil { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
@@ -1418,4 +1416,82 @@ h1 { font-size: clamp(2.2rem, 1.2rem + 3.3vw, 4.2rem); }
   .zad .rs-kroky { grid-template-columns: repeat(4, minmax(0, 1fr)); } .zad .rs-kroky strong { display: none; } .zad .rs-kroky button { grid-template-columns: 2rem; justify-content: center; padding: .4rem !important; }
   .zad .rs-telo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zad-souhrn dl { grid-template-columns: minmax(0, 1fr); }
   .zad .rs-lista .btn { white-space: normal; }
+}
+
+/* ---------- e-shop: suplementy, košík, objednávky (31. 12. 2026) ---------- */
+.nakup { position: relative; flex: none; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; color: #f6f1e7; }
+.nakup:hover, .nakup[aria-current] { color: var(--zlata-svetla); }
+.nakup .ik { width: 1.55rem; height: 1.55rem; stroke-width: 1.6; }
+.nakup span { position: absolute; top: .05rem; right: -.1rem; min-width: 1.25rem; height: 1.25rem; padding: 0 .3rem; border-radius: 1rem; background: #f6b92e; color: #1a1408; font-size: .74rem; font-weight: 700; line-height: 1.25rem; text-align: center; }
+.sup-hero { position: relative; isolation: isolate; overflow: clip; background: #000; }
+.sup-hero .wrap { display: grid; gap: 1.3rem; justify-items: start; align-content: center; min-height: clamp(26rem, 37vw, 40rem); padding-block: 3rem; }
+.sup-hero .wrap > * { max-width: 27rem; }
+.sup-hero h1 { font-size: clamp(2.3rem, 1rem + 3.2vw, 4rem); text-wrap: balance; }
+.sup-hero-foto { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 66%; }
+.sup-hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+.ikony-pas--4 ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ikony-pas--4 li span { font-size: .9rem; color: var(--muted); }
+.ikony-pas--4 li strong { display: block; font-size: 1.02rem; color: #f6f1e7; }
+.obchod-sekce { scroll-margin-top: 4rem; padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+.obchod-sekce .h2 { margin-bottom: 1.4rem; }
+.obchod-sekce > .wrap > .lead { margin-bottom: 1.8rem; }
+.obchod-sekce .pozn-navrh { margin-top: 2rem; }
+.produkty--sup { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2.4rem; }
+.produkt--sup { grid-template-rows: auto auto auto 1fr; gap: .55rem; align-content: stretch; }
+.produkt--sup .produkt-foto { aspect-ratio: 1; border-radius: .7rem; margin-bottom: .35rem; }
+.produkt-baleni { font-size: .86rem; }
+.produkt-popis { font-size: .93rem; line-height: 1.45; color: #d9d0be; }
+.produkt--sup .btn { justify-self: stretch; padding-inline: .6rem; font-size: .95rem; }
+.produkt-hlaska { font-size: .9rem; min-height: 1.4em; }
+.produkt-hlaska a { color: var(--zlata-svetla); display: inline-block; padding-block: .2rem; }
+.obchod-dva { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid rgba(244,180,42,.28); }
+.obchod-dva > div { display: grid; gap: .8rem; justify-items: start; align-content: start; }
+.obchod-dva h3 { font-size: var(--step-1); }
+.nk-sekce { padding-block: clamp(2.4rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem); min-height: 60svh; }
+.nk-sekce h1 { margin-bottom: 1.8rem; outline: none; }
+.nk-prazdny { display: grid; gap: 1.4rem; justify-items: start; }
+.nk { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.nk .formular h2 { font-size: var(--step-1); font-weight: 700; }
+.nk .formular .pozn-navrh { max-width: none; }
+.nk-radky { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linka); }
+.nk-radek { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: .5rem 1.2rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--linka); }
+.nk-foto { grid-row: 1 / 3; width: 6rem; height: 6rem; border-radius: .5rem; overflow: hidden; background: var(--plocha-2) url(../img/logo-esm.png) center / 3.4rem no-repeat; }
+.nk-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nk-text { display: grid; gap: .2rem; } .nk-text small { font-size: .88rem; }
+.nk-cena { grid-column: 3; grid-row: 1; white-space: nowrap; color: var(--zlata-svetla); }
+.nk-ks { grid-column: 2; grid-row: 2; justify-self: start; display: inline-flex; align-items: center; border-radius: .45rem; box-shadow: inset 0 0 0 1px var(--linka-2); }
+.nk-ks button { width: 2.75rem; height: 2.75rem; font-size: 1.2rem; color: var(--zlata-svetla); }
+.nk-ks button:disabled { opacity: .35; cursor: default; }
+.nk-ks output { min-width: 1.8rem; text-align: center; font-weight: 600; }
+.nk-pryc { grid-column: 3; grid-row: 2; justify-self: end; min-height: 2.75rem; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
+.nk-pryc:hover { color: var(--text); }
+.nk-soucet { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.3rem 0 .5rem; font-size: 1.1rem; }
+.nk-soucet strong { font-size: 1.6rem; color: var(--zlata-svetla); white-space: nowrap; }
+.nk-pozn { font-size: .92rem; margin-bottom: .6rem; }
+.adm-rezim { display: flex; flex-wrap: wrap; gap: .5rem; }
+.adm-rezim .chip { min-height: 2.9rem; font-size: 1rem; padding-inline: 1.3rem; }
+.adm-stav--vyrizena { color: var(--ok); }
+.adm-stav--zrusena { color: #ffa28f; }
+.adm-polozky { list-style: none; margin: 0; padding: 0; }
+.adm-polozky li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid rgba(244,180,42,.16); }
+.adm-polozky li:last-child { border: 0; font-weight: 700; }
+.adm-polozky span:last-child { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .ikony-pas--4 ul { grid-template-columns: 1fr 1fr; }
+  .ikony-pas--4 li:nth-child(odd) { border-left: 0; } .ikony-pas--4 li:nth-child(4) { border-left: 1px solid rgba(244,180,42,.22); } .ikony-pas--4 li:nth-child(n+3) { border-top: 1px solid rgba(244,180,42,.16); }
+  .produkty--sup { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .sup-hero-foto { position: static; width: 100%; }
+  .sup-hero-foto img { height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
+  .sup-hero .wrap { min-height: 0; padding-block: .6rem 2.6rem; }
+  .sup-hero .wrap > * { max-width: 34rem; }
+  .produkty--sup { grid-template-columns: 1fr 1fr; }
+  .nk { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .obchod-dva { grid-template-columns: 1fr; }
+  .ikony-pas--4 li { align-items: flex-start; }
+  .nk-radek { grid-template-columns: 4.6rem minmax(0, 1fr) auto; column-gap: .9rem; }
+  .nk-foto { width: 4.6rem; height: 4.6rem; align-self: start; }
 }

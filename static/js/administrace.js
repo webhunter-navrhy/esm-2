@@ -1,4 +1,4 @@
-// ESM – administrace registrací (testovací provoz). Data jdou z workeru esm-registrace, vše se vkládá jako text.
+// ESM – administrace registrací a objednávek (testovací provoz). Data jdou z workeru esm-registrace, vše se vkládá jako text.
 (function () {
   var koren = document.getElementById('adm');
   if (!koren) return;
@@ -7,7 +7,25 @@
   var cfg = JSON.parse(document.getElementById('adm-cfg').textContent), api = cfg.api;
   var token = '', seznam = [], filtr = 'vse', hledat = '', otevrene = 0, dny = 14, adresy = [], beh = 0;
   try { token = sessionStorage.getItem('esm-adm') || ''; } catch (e) { /* iframe bez úložiště */ }
-  var STAVY = { nova: t('Čeká na schválení', 'Awaiting approval'), schvaleno: t('Schváleno', 'Approved'), zamitnuto: t('Zamítnuto', 'Rejected') };
+  var REZIMY = {
+    registrace: { nazev: t('Registrace', 'Registrations'), stavy: { nova: t('Čeká na schválení', 'Awaiting approval'), schvaleno: t('Schváleno', 'Approved'), zamitnuto: t('Zamítnuto', 'Rejected') },
+      chipy: [['nova', t('Čekají', 'Awaiting')], ['schvaleno', t('Schválené', 'Approved')], ['zamitnuto', t('Zamítnuté', 'Rejected')]],
+      hledat: t('Hledat jméno, e-mail, sport', 'Search name, e-mail, sport'), vyber: t('Vyberte registraci ze seznamu.', 'Select a registration from the list.'),
+      nic: t('Zatím žádná registrace. Vyplňte formulář na stránce Registrace a objeví se tady.', 'No registrations yet. Fill in the form on the Sign up page and it will appear here.'),
+      cislo: t('Registrace č. ', 'Registration no. '),
+      akce: [['schvaleno', t('Schválit', 'Approve'), t('Schváleno. Během testu se žadateli e-mail neposílá.', 'Approved. No e-mail is sent to the applicant during the test.')], ['zamitnuto', t('Zamítnout', 'Reject'), t('Zamítnuto. Během testu se žadateli e-mail neposílá.', 'Rejected. No e-mail is sent to the applicant during the test.')], ['nova', t('Vrátit mezi čekající', 'Move back to awaiting'), t('Registrace zase čeká na schválení.', 'The registration is awaiting approval again.')]],
+      samo: t('Zkušební registrace se samy smažou po ', 'Test registrations are deleted automatically after '), smaz: t('Smazat registraci', 'Delete registration'), opravdu: t('Opravdu smazat registraci i se soubory? Vrátit to nejde.', 'Delete this registration and its files? This cannot be undone.'), smazano: t('Registrace je smazaná.', 'Registration deleted.') },
+    objednavky: { nazev: t('Objednávky', 'Orders'), stavy: { nova: t('Nová', 'New'), vyrizena: t('Vyřízená', 'Completed'), zrusena: t('Zrušená', 'Cancelled') },
+      chipy: [['nova', t('Nové', 'New')], ['vyrizena', t('Vyřízené', 'Completed')], ['zrusena', t('Zrušené', 'Cancelled')]],
+      hledat: t('Hledat jméno, e-mail, číslo', 'Search name, e-mail, number'), vyber: t('Vyberte objednávku ze seznamu.', 'Select an order from the list.'),
+      nic: t('Zatím žádná objednávka. Objednejte něco v e-shopu a objeví se tady.', 'No orders yet. Order something in the shop and it will appear here.'),
+      cislo: t('Objednávka č. ', 'Order no. '),
+      akce: [['vyrizena', t('Označit jako vyřízenou', 'Mark as completed'), t('Objednávka je vyřízená. Během testu se zákazníkovi e-mail neposílá.', 'Order completed. No e-mail is sent to the customer during the test.')], ['zrusena', t('Zrušit objednávku', 'Cancel order'), t('Objednávka je zrušená. Během testu se zákazníkovi e-mail neposílá.', 'Order cancelled. No e-mail is sent to the customer during the test.')], ['nova', t('Vrátit mezi nové', 'Move back to new'), t('Objednávka je zase mezi novými.', 'The order is new again.')]],
+      samo: t('Zkušební objednávky se samy smažou po ', 'Test orders are deleted automatically after '), smaz: t('Smazat objednávku', 'Delete order'), opravdu: t('Opravdu smazat objednávku? Vrátit to nejde.', 'Delete this order? This cannot be undone.'), smazano: t('Objednávka je smazaná.', 'Order deleted.') }
+  };
+  var dotaz = new URLSearchParams(location.search), rezim = dotaz.has('objednavka') ? 'objednavky' : 'registrace', R = REZIMY[rezim];
+  function kc(n) { return n.toLocaleString(EN ? 'en-GB' : 'cs-CZ') + (EN ? ' CZK' : ' Kč'); }
+  function druh(r) { return rezim === 'objednavky' ? [r.kusu + t(' ks', r.kusu === 1 ? ' item' : ' items'), kc(r.celkem)] : [TYPY[r.typ], r.popis]; }
   var TYPY = {}; cfg.typy.forEach(function (x) { TYPY[x.id] = x.nazev; });
 
   function el(tag, trida, text) { var e = document.createElement(tag); if (trida) e.className = trida; if (text != null) e.textContent = text; return e; }
@@ -46,42 +64,48 @@
   var chipy, radky, detail, hlaska, plocha;
   function prehled() {
     koren.textContent = '';
+    var prep = el('div', 'adm-rezim'); prep.setAttribute('role', 'group'); prep.setAttribute('aria-label', t('Co zobrazit', 'What to show'));
+    Object.keys(REZIMY).forEach(function (k) {
+      var b = tl(REZIMY[k].nazev, 'chip', function () { if (k === rezim) return; rezim = k; R = REZIMY[k]; seznam = []; filtr = 'vse'; hledat = ''; prehled(); koren.querySelector('.adm-rezim [aria-pressed="true"]').focus(); });
+      b.setAttribute('aria-pressed', k === rezim ? 'true' : 'false'); prep.appendChild(b);
+    });
     var lista = el('div', 'adm-lista'), h = el('input'), akce = el('div', 'adm-akce');
     chipy = el('div', 'adm-filtr'); chipy.setAttribute('role', 'group'); chipy.setAttribute('aria-label', t('Stav', 'Status'));
-    h.type = 'search'; h.placeholder = t('Hledat jméno, e-mail, sport', 'Search name, e-mail, sport'); h.setAttribute('aria-label', h.placeholder); h.value = hledat;
+    h.type = 'search'; h.placeholder = R.hledat; h.setAttribute('aria-label', h.placeholder); h.value = hledat;
     h.addEventListener('input', function () { hledat = h.value; vypis(); });
     akce.append(tl(t('Obnovit', 'Refresh'), 'btn btn--obrys', nacti), tl(t('Odhlásit', 'Log out'), 'btn btn--text', function () { volej('/admin/odhlasit', { method: 'POST' }).catch(function () {}); uloz(''); otevrene = 0; prihlaseni(); }));
     lista.append(chipy, h, akce);
     hlaska = el('p', 'formular-stav'); hlaska.setAttribute('role', 'status');
     plocha = el('div', 'adm-plocha'); radky = el('ul', 'adm-seznam'); radky.setAttribute('role', 'list'); detail = el('div', 'adm-detail');
-    plocha.append(radky, detail); koren.append(lista, hlaska, plocha);
+    plocha.append(radky, detail); koren.append(prep, lista, hlaska, plocha);
     prazdny(); nacti().then(function () {
-      var id = +new URLSearchParams(location.search).get('id');
+      var id = +dotaz.get(rezim === 'objednavky' ? 'objednavka' : 'id');
       if (id && seznam.some(function (r) { return r.id === id; })) otevri(id);
     });
   }
-  function prazdny() { otevrene = 0; beh++; uvolni(); plocha.classList.remove('ma-detail'); detail.textContent = ''; detail.appendChild(el('p', 'muted', t('Vyberte registraci ze seznamu.', 'Select a registration from the list.'))); }
+  function prazdny() { otevrene = 0; beh++; uvolni(); plocha.classList.remove('ma-detail'); detail.textContent = ''; detail.appendChild(el('p', 'muted', R.vyber)); }
   function nacti() {
     hlaska.textContent = t('Načítám…', 'Loading…');
-    return volej('/admin/registrace').then(function (d) { seznam = d.registrace; dny = d.drzet_dnu; hlaska.textContent = ''; vypis(); }).catch(vypadek(hlaska));
+    var muj = rezim;
+    return volej('/admin/' + muj).then(function (d) { if (muj !== rezim) return; seznam = d[muj]; dny = d.drzet_dnu; hlaska.textContent = ''; vypis(); }).catch(vypadek(hlaska));
   }
   function vypis() {
     chipy.textContent = '';
-    [['vse', t('Vše', 'All')], ['nova', t('Čekají', 'Awaiting')], ['schvaleno', t('Schválené', 'Approved')], ['zamitnuto', t('Zamítnuté', 'Rejected')]].forEach(function (f) {
+    [['vse', t('Vše', 'All')]].concat(R.chipy).forEach(function (f) {
       var n = seznam.filter(function (r) { return f[0] === 'vse' || r.stav === f[0]; }).length;
       var b = tl(f[1] + ' ' + n, 'chip', function () { filtr = f[0]; vypis(); });
       b.setAttribute('aria-pressed', filtr === f[0] ? 'true' : 'false'); chipy.appendChild(b);
     });
     var q = hledat.trim().toLowerCase();
-    var vidim = seznam.filter(function (r) { return (filtr === 'vse' || r.stav === filtr) && (!q || [r.jmeno, r.email, r.popis, TYPY[r.typ], r.id].join(' ').toLowerCase().indexOf(q) >= 0); });
+    var vidim = seznam.filter(function (r) { return (filtr === 'vse' || r.stav === filtr) && (!q || [r.jmeno, r.email, r.id].concat(druh(r)).join(' ').toLowerCase().indexOf(q) >= 0); });
     radky.textContent = '';
     vidim.forEach(function (r) {
       var li = el('li'), b = tl('', 'adm-radek', function () { otevri(r.id, true); });
       b.setAttribute('aria-current', r.id === otevrene ? 'true' : 'false');
-      b.append(el('strong', '', r.jmeno), el('span', 'adm-stav adm-stav--' + r.stav, STAVY[r.stav]), el('small', '', [TYPY[r.typ], r.popis].filter(Boolean).join(', ')), el('small', 'adm-kdy', kdy(r.vytvoreno)));
+      b.append(el('strong', '', r.jmeno), el('span', 'adm-stav adm-stav--' + r.stav, R.stavy[r.stav]), el('small', '', druh(r).filter(Boolean).join(', ')), el('small', 'adm-kdy', kdy(r.vytvoreno)));
       li.appendChild(b); radky.appendChild(li);
     });
-    if (!vidim.length) radky.appendChild(el('li', 'adm-nic muted', seznam.length ? t('Nic takového tu není.', 'Nothing matches.') : t('Zatím žádná registrace. Vyplňte formulář na stránce Registrace a objeví se tady.', 'No registrations yet. Fill in the form on the Sign up page and it will appear here.')));
+    if (!vidim.length) radky.appendChild(el('li', 'adm-nic muted', seznam.length ? t('Nic takového tu není.', 'Nothing matches.') : R.nic));
   }
 
   // ---- detail ----
@@ -89,7 +113,7 @@
   function otevri(id, klik) {
     var muj = ++beh;
     hlaska.textContent = t('Načítám…', 'Loading…');
-    volej('/admin/registrace/' + id).then(function (r) {
+    volej('/admin/' + rezim + '/' + id).then(function (r) {
       if (muj !== beh) return;
       hlaska.textContent = ''; otevrene = id; uvolni(); vypis(); kresli(r, muj); plocha.classList.add('ma-detail');
       if (klik && plocha.getBoundingClientRect().top < 0 || klik && window.innerWidth <= 940) koren.scrollIntoView({ block: 'start' });
@@ -110,12 +134,12 @@
   }
   function kresli(r, muj) {
     detail.textContent = '';
-    var d = r.data, ano = t('Ano', 'Yes');
+    var d = r.data, ano = t('Ano', 'Yes'), cesta = rezim;
     detail.appendChild(tl(t('Zpět na seznam', 'Back to the list'), 'btn btn--obrys adm-zpet', function () { prazdny(); vypis(); }));
     var hl = el('header', 'adm-hlava'), foto = el('div', 'adm-foto'), txt = el('div'), nad = el('h2', '', r.jmeno), stav = el('span');
     nad.tabIndex = -1;
-    if (r.typ === 'sportovec' || r.soubory.some(function (f) { return f.pole === 'foto'; })) hl.appendChild(foto);
-    txt.append(nad, el('p', 'muted', [TYPY[r.typ], r.popis].filter(Boolean).join(', ')), el('p', 'muted', t('Registrace č. ', 'Registration no. ') + r.id + ', ' + kdy(r.vytvoreno)), stav);
+    if (rezim === 'registrace' && (r.typ === 'sportovec' || r.soubory.some(function (f) { return f.pole === 'foto'; }))) hl.appendChild(foto);
+    txt.append(nad, el('p', 'muted', druh(r).filter(Boolean).join(', ')), el('p', 'muted', R.cislo + r.id + ', ' + kdy(r.vytvoreno)), stav);
     hl.appendChild(txt); detail.appendChild(hl);
 
     // rozhodnutí
@@ -123,20 +147,26 @@
     info.setAttribute('role', 'status'); p.rows = 2; p.value = r.poznamka; l.appendChild(p);
     function uprav(zmena, text) {
       info.textContent = t('Ukládám…', 'Saving…'); zmena.poznamka = p.value;
-      volej('/admin/registrace/' + r.id, { method: 'POST', body: JSON.stringify(zmena) }).then(function (o) {
-        r.stav = o.stav; r.poznamka = o.poznamka; seznam.forEach(function (x) { if (x.id === r.id) x.stav = o.stav; });
+      volej('/admin/' + cesta + '/' + r.id, { method: 'POST', body: JSON.stringify(zmena) }).then(function (o) {
+        r.stav = o.stav; r.poznamka = o.poznamka; if (cesta === rezim) seznam.forEach(function (x) { if (x.id === r.id) x.stav = o.stav; });
+        if (cesta !== rezim) return;
         vypis(); tlacitka(); info.textContent = text;
       }).catch(vypadek(info));
     }
     function tlacitka() {
-      stav.className = 'adm-stav adm-stav--' + r.stav; stav.textContent = STAVY[r.stav]; tla.textContent = '';
-      if (r.stav !== 'schvaleno') tla.appendChild(tl(t('Schválit', 'Approve'), 'btn', function () { uprav({ stav: 'schvaleno' }, t('Schváleno. Během testu se žadateli e-mail neposílá.', 'Approved. No e-mail is sent to the applicant during the test.')); }));
-      if (r.stav !== 'zamitnuto') tla.appendChild(tl(t('Zamítnout', 'Reject'), 'btn btn--obrys', function () { uprav({ stav: 'zamitnuto' }, t('Zamítnuto. Během testu se žadateli e-mail neposílá.', 'Rejected. No e-mail is sent to the applicant during the test.')); }));
-      if (r.stav !== 'nova') tla.appendChild(tl(t('Vrátit mezi čekající', 'Move back to awaiting'), 'btn btn--obrys', function () { uprav({ stav: 'nova' }, t('Registrace zase čeká na schválení.', 'The registration is awaiting approval again.')); }));
+      stav.className = 'adm-stav adm-stav--' + r.stav; stav.textContent = R.stavy[r.stav]; tla.textContent = '';
+      R.akce.forEach(function (a, i) { if (r.stav !== a[0]) tla.appendChild(tl(a[1], i ? 'btn btn--obrys' : 'btn', function () { uprav({ stav: a[0] }, a[2]); })); });
       tla.appendChild(tl(t('Uložit poznámku', 'Save note'), 'btn btn--text', function () { uprav({}, t('Poznámka je uložená.', 'Note saved.')); }));
     }
     tlacitka(); roz.append(l, tla, info); detail.appendChild(roz);
 
+    if (rezim === 'objednavky') {
+      var zb = el('section', 'adm-skupina'), po = el('ul', 'adm-polozky'); po.setAttribute('role', 'list');
+      d.polozky.forEach(function (x) { var li = el('li'); li.append(el('span', '', x.ks + '× ' + x.nazev + (x.velikost ? ', ' + t('velikost ', 'size ') + x.velikost : '')), el('span', '', kc(x.cena * x.ks))); po.appendChild(li); });
+      var ce = el('li'); ce.append(el('span', '', t('Celkem za zboží', 'Items total')), el('span', '', kc(r.celkem))); po.appendChild(ce);
+      zb.append(el('h3', '', t('Zboží', 'Items')), po); detail.appendChild(zb);
+      skupina(t('Doručení a kontakt', 'Delivery and contact'), [[t('Jméno a příjmení', 'Full name'), d.jmeno], ['E-mail', d.email], [t('Telefon', 'Phone'), d.telefon], [t('Adresa', 'Address'), d.ulice + ', ' + d.psc + ' ' + d.mesto + ', ' + d.zeme], [t('Poznámka', 'Notes'), d.poznamka]]);
+    } else {
     // údaje
     // krokové registrace mají příjmení zvlášť, starší krátký formulář ne
     var kroky = r.typ === 'sportovec' || d.prijmeni ? cfg.kroky[r.typ] : null;
@@ -165,16 +195,18 @@
       }, Promise.resolve());
     }
 
+    }
+
     // smazání s potvrzením přímo ve stránce
     var sm = el('div', 'adm-smazat');
     function klid() {
       sm.textContent = '';
-      if (dny) sm.appendChild(el('p', 'muted', t('Zkušební registrace se samy smažou po ', 'Test registrations are deleted automatically after ') + dny + t(' dnech.', ' days.')));
-      sm.appendChild(tl(t('Smazat registraci', 'Delete registration'), 'btn btn--text adm-nebezpeci', function () {
+      if (dny) sm.appendChild(el('p', 'muted', R.samo + dny + t(' dnech.', ' days.')));
+      sm.appendChild(tl(R.smaz, 'btn btn--text adm-nebezpeci', function () {
         sm.textContent = '';
         var ne = tl(t('Nechat', 'Keep'), 'btn btn--obrys', klid), i2 = el('p', 'formular-stav');
-        sm.append(el('p', '', t('Opravdu smazat registraci i se soubory? Vrátit to nejde.', 'Delete this registration and its files? This cannot be undone.')), tl(t('Ano, smazat', 'Yes, delete'), 'btn', function () {
-          volej('/admin/registrace/' + r.id, { method: 'DELETE' }).then(function () { prazdny(); nacti().then(function () { hlaska.textContent = t('Registrace je smazaná.', 'Registration deleted.'); }); }).catch(vypadek(i2));
+        sm.append(el('p', '', R.opravdu), tl(t('Ano, smazat', 'Yes, delete'), 'btn', function () {
+          volej('/admin/' + cesta + '/' + r.id, { method: 'DELETE' }).then(function () { if (cesta !== rezim) return; prazdny(); nacti().then(function () { hlaska.textContent = R.smazano; }); }).catch(vypadek(i2));
         }), ne, i2); ne.focus();
       }));
     }

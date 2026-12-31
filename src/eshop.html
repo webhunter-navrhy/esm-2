@@ -1,21 +1,55 @@
 {% extends "_base.html" %}
-{% from '_makra.html' import hlava %}
+{% from '_makra.html' import ik %}
+{% from '_produkt.html' import produkt, slug %}
 {% set titulek = 'E-shop – European Sports Management' %}
-{% set popis = 'Oficiální e-shop ESM: sportovní oblečení, trička, mikiny, teplákové soupravy, trenýrky, kšiltovky, vybavení, suplementy a doplňky.' %}
+{% set popis = 'Oficiální e-shop ESM: doplňky stravy ESM Performance Nutrition, sportovní oblečení, mikiny, trička, kšiltovky a vybavení.' %}
 {% set cesta = 'eshop/' %}
 {% set aktivni = 'eshop' %}
-{% macro slug(t) %}{{ t|lower|replace(' ', '-') }}{% endmacro %}
 {% block obsah %}
-{% call hlava('Oblečení a vybavení ESM', 'Oficiální kolekce European Sports Management. Oblečení, ve kterém trénují naši sportovci, vybavení a doplňky.', 'E-shop', foto='mikina.jpg', alt='Černá mikina s kapucí') %}
-{% endcall %}
-
-<section class="sekce">
+<section class="sup-hero">
+  <div class="sup-hero-foto">{{ img('sup-hero.jpg', 'Osm doplňků stravy ESM Performance Nutrition v černých dózách se zlatým logem', sizes='(max-width: 900px) 100vw, 64vw', eager=True) }}</div>
   <div class="wrap">
-    <div class="eshop-kosik" aria-live="polite">
-      <span>V&nbsp;košíku: <strong data-s="pocet">0</strong> ks · <strong data-s="suma">0 Kč</strong></span>
-      <span class="eshop-hlaska muted">Košík je zatím prázdný.</span>
-      <button type="button" class="btn btn--obrys">Do pokladny</button>
+    <p class="nadpis-maly">ESM Performance Nutrition</p>
+    <h1>Výživa pro skutečný výkon</h1>
+    <p class="lead">Prémiové doplňky stravy vyvinuté pro sportovce, bojovníky a všechny, kteří chtějí víc.</p>
+    <div class="tlacitka"><a class="btn" href="#suplementy">Prohlédnout produkty</a><a class="btn btn--obrys" href="#obleceni">Oblečení a vybavení</a></div>
+  </div>
+</section>
+
+<section class="ikony-pas ikony-pas--4" aria-label="Přednosti">
+  <div class="wrap"><ul role="list">
+    <li>{{ ik('blesk') }}<span><strong>Výkon</strong>Síla, vytrvalost a energie</span></li>
+    <li>{{ ik('hodiny') }}<span><strong>Regenerace</strong>Obnova po náročném tréninku</span></li>
+    <li>{{ ik('stit') }}<span><strong>Jasné značení</strong>Příchuť i gramáž hned na obalu</span></li>
+    <li>{{ ik('lide') }}<span><strong>Pro profesionály i amatéry</strong>Bojové sporty, fitness, týmové sporty i vytrvalost</span></li>
+  </ul></div>
+</section>
+
+<section class="sekce obchod-sekce" id="suplementy">
+  <div class="wrap">
+    <h2 class="h2">Naše produkty</h2>
+    <div class="filtry" data-pro="#supl">
+      <div class="filtr-rada" data-klic="cil">
+        <span>Cíl</span>
+        <button type="button" class="chip" data-hodnota="vse">Všechny</button>
+        {% for c in data.eshop.cile %}<button type="button" class="chip" data-hodnota="{{ c.id }}">{{ c.nazev }}</button>{% endfor %}
+      </div>
     </div>
+    <div class="produkty produkty--sup" id="supl">
+      {% for p in data.eshop.suplementy %}{{ produkt(p) }}{% endfor %}
+    </div>
+    <p class="pozn-navrh">Doplňky stravy nenahrazují pestrou a vyváženou stravu.</p>
+    <div class="obchod-dva">
+      <div class="odhal"><h3>ESM Balíčky</h3><p>Výhodné sety pro maximální výkon. Složení a ceny sad připravujeme.</p><a class="btn btn--obrys" href="{{ url('kontakt') }}">Zeptat se na balíčky</a></div>
+      <div class="odhal"><h3>Program pro sportovce ESM</h3><p>Speciální podmínky a podpora pro členy týmu ESM.</p><a class="btn btn--obrys" href="{{ url('registrace') }}?typ=sportovec">Registrovat se jako sportovec</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha obchod-sekce" id="obleceni">
+  <div class="wrap">
+    <h2 class="h2">Oblečení a vybavení ESM</h2>
+    <p class="lead">Oblečení, ve kterém trénují naši sportovci, vybavení a doplňky.</p>
     <div class="filtry" data-pro="#produkty">
       <div class="filtr-rada" data-klic="kat">
         <span>Kategorie</span>
@@ -24,27 +58,14 @@
       </div>
     </div>
     <div class="produkty" id="produkty">
-      {% for p in data.eshop.produkty %}
-      <article class="produkt odhal" data-filtrovat data-kat="{{ slug(p.kat) }}{% if p.kat in ['Trička','Mikiny','Teplákové soupravy','Trenýrky','Kšiltovky'] %} sportovní-oblečení{% endif %}" data-cena="{{ p.cena }}">
-        <div class="produkt-foto">
-          {% if p.foto %}{{ img(p.foto, p.alt, sizes='(max-width: 520px) 100vw, (max-width: 900px) 50vw, 30vw') }}
-          {% else %}<div class="bez"><img src="{{ asset('img/logo-esm.png') }}" alt="" width="130" height="130" loading="lazy">Fotku produktu doplníme</div>{% endif %}
-        </div>
-        <span class="uzke muted">{{ p.kat }}</span>
-        <h3>{{ p.nazev }}</h3>
-        <span class="cena">{{ '{:,}'.format(p.cena).replace(',', ' ') }} Kč</span>
-        {% if p.velikosti %}<div class="velikosti" role="group" aria-label="Velikost">{% for v in p.velikosti %}<button type="button" class="chip" aria-pressed="false">{{ v }}</button>{% endfor %}</div>{% endif %}
-        <button type="button" class="btn" data-do-kosiku>Do košíku</button>
-        <p class="produkt-hlaska muted" role="status"></p>
-      </article>
-      {% endfor %}
+      {% for p in data.eshop.produkty %}{{ produkt(p, ['Sportovní oblečení','Trička','Mikiny','Teplákové soupravy','Trenýrky','Kšiltovky']) }}{% endfor %}
     </div>
     <p class="prazdne" id="produkty-prazdne" hidden>V&nbsp;této kategorii zatím nic není. Kolekci doplníme před spuštěním e-shopu.</p>
-    <p class="pozn-navrh" style="margin-top:2rem">Produkty a&nbsp;ceny jsou v&nbsp;návrhu ilustrační. Košík je ukázka – nic se neobjednává.</p>
+    <p class="pozn-navrh">Ceny a&nbsp;balení jsou pracovní, ESM je před spuštěním potvrdí. Košík běží ve zkušebním provozu: objednávka se uloží do administrace, nic se neplatí ani neposílá.</p>
   </div>
 </section>
 
-<section class="sekce sekce--plocha">
+<section class="sekce">
   <div class="wrap dva">
     <div class="blok odhal">
       <p class="nadpis-maly">Co e-shop umí</p>

@@ -1,0 +1,43 @@
+{% extends "_base.html" %}
+{% from '_makra.html' import ik %}
+{% set titulek = 'Cart – European Sports Management' %}
+{% set popis = 'ESM shop cart: your products, quantities and order form.' %}
+{% set cesta = 'kosik/' %}
+{% set aktivni = 'kosik' %}
+{% block obsah %}
+<section class="sekce nk-sekce">
+  <div class="wrap">
+    <h1 class="h2" tabindex="-1">Cart</h1>
+    <noscript><p class="pozn-navrh">The cart needs JavaScript to be enabled.</p></noscript>
+    <div class="nk-prazdny" id="nk-prazdny" hidden>
+      <p class="lead">Your cart is empty.</p>
+      <a class="btn" href="{{ url('eshop') }}">Go to the shop</a>
+    </div>
+    <div class="nk" id="nk" hidden>
+      <div class="nk-obsah">
+        <ul class="nk-radky" id="nk-radky" role="list"></ul>
+        <p class="nk-soucet"><span>Items total</span><strong id="nk-celkem" aria-live="polite"></strong></p>
+        <p class="muted nk-pozn">ESM will confirm the shipping cost and payment method after receiving your order.</p>
+        <a class="btn btn--text" href="{{ url('eshop') }}">Continue shopping</a>
+      </div>
+      <form class="formular" id="objednavka" method="post" data-objednavka="{{ site.registrace.endpoint }}/objednavka" data-administrace="{{ url('administrace') }}">
+        <h2 class="cela">Where should we send it?</h2>
+        <p class="cela pozn-navrh">Test mode: please enter made-up details only. The order is saved in the admin; nothing is charged or shipped.</p>
+        <label>Full name <input name="jmeno" autocomplete="name" maxlength="160" required></label>
+        <label>E-mail <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label>Phone <input name="telefon" type="tel" autocomplete="tel" maxlength="40" required></label>
+        <label>Street and number <input name="ulice" autocomplete="street-address" maxlength="200" required></label>
+        <label>City <input name="mesto" autocomplete="address-level2" maxlength="120" required></label>
+        <label>Postcode <input name="psc" autocomplete="postal-code" maxlength="20" required></label>
+        <label class="cela">Country <input name="zeme" autocomplete="country-name" maxlength="80" value="Czech Republic" required></label>
+        <label class="cela">Notes <textarea name="poznamka" rows="3" maxlength="2000"></textarea></label>
+        <div class="past" aria-hidden="true"><label>Leave blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <label class="cela zatrzitko"><input type="checkbox" name="souhlas" required> I agree to the processing of my personal data to handle this order.</label>
+        <button class="btn" type="submit">Send order</button>
+        <p class="formular-stav" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="nk-katalog">{ {% for p in data.eshop.suplementy + data.eshop.produkty %}{{ p.id|tojson }}: {{ {'nazev': p.nazev, 'cena': p.cena, 'velikosti': p.velikosti, 'baleni': p.baleni|default(''), 'foto': img_url(p.foto, 640) if p.foto else ''}|tojson }}{% if not loop.last %}, {% endif %}{% endfor %} }</script>
+{% endblock %}

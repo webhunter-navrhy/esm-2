@@ -1,0 +1,19 @@
+{# Karta produktu e-shopu: suplement (popis + balení, fotka 1:1) nebo oblečení (velikosti). Společná pro CZ i EN. #}
+{% macro kc(n) %}{% if jazyk == 'en' %}{{ '{:,}'.format(n) }}&nbsp;CZK{% else %}{{ '{:,}'.format(n).replace(',', '\u00a0') }}&nbsp;Kč{% endif %}{% endmacro %}
+{% macro slug(t) %}{{ t|lower|replace(' ', '-') }}{% endmacro %}
+{% macro produkt(p, odev=()) %}
+{%- set en = jazyk == 'en' -%}
+<article class="produkt{% if p.popis is defined %} produkt--sup{% endif %} odhal" data-filtrovat data-id="{{ p.id }}"{% if p.cil is defined %} data-cil="{{ p.cil }}"{% else %} data-kat="{{ slug(p.kat) }}{% if p.kat in odev %} {{ slug(odev[0]) }}{% endif %}"{% endif %}>
+  <div class="produkt-foto">
+    {% if p.foto %}{{ img(p.foto, p.alt, sizes='(max-width: 900px) 50vw, 22vw' if p.popis is defined else '(max-width: 520px) 100vw, (max-width: 900px) 50vw, 30vw', eager=False) }}
+    {% else %}<div class="bez"><img src="{{ asset('img/logo-esm.png') }}" alt="" width="130" height="130" loading="lazy">{{ 'Product photo to follow' if en else 'Fotku produktu doplníme' }}</div>{% endif %}
+  </div>
+  <span class="{{ 'produkt-baleni' if p.popis is defined else 'uzke' }} muted">{{ p.baleni if p.popis is defined else p.kat }}</span>
+  <h3>{{ p.nazev }}</h3>
+  {% if p.popis is defined %}<p class="produkt-popis">{{ p.popis }}</p>{% endif %}
+  <span class="cena">{{ kc(p.cena) }}</span>
+  {% if p.velikosti %}<div class="velikosti" role="group" aria-label="{{ 'Size' if en else 'Velikost' }}">{% for v in p.velikosti %}<button type="button" class="chip" aria-pressed="{{ 'true' if p.velikosti|length == 1 else 'false' }}">{{ v }}</button>{% endfor %}</div>{% endif %}
+  <button type="button" class="btn" data-do-kosiku aria-label="{{ 'Add to cart' if en else 'Přidat do košíku' }}: {{ p.nazev }}">{{ 'Add to cart' if en else 'Přidat do košíku' }}</button>
+  <p class="produkt-hlaska muted" role="status"></p>
+</article>
+{% endmacro %}

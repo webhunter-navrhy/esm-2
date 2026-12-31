@@ -1,21 +1,55 @@
 {% extends "_base.html" %}
-{% from '_makra.html' import hlava %}
+{% from '_makra.html' import ik %}
+{% from '_produkt.html' import produkt, slug %}
 {% set titulek = 'Shop – European Sports Management' %}
-{% set popis = 'The official ESM shop: sportswear, T-shirts, hoodies, tracksuits, shorts, caps, equipment, supplements and accessories.' %}
+{% set popis = 'The official ESM shop: ESM Performance Nutrition supplements, sportswear, hoodies, T-shirts, caps and equipment.' %}
 {% set cesta = 'eshop/' %}
 {% set aktivni = 'eshop' %}
-{% macro slug(t) %}{{ t|lower|replace(' ', '-') }}{% endmacro %}
 {% block obsah %}
-{% call hlava('ESM apparel and equipment', 'The official European Sports Management collection. The kit our athletes train in, plus equipment and accessories.', 'Shop', foto='mikina.jpg', alt='Black hooded sweatshirt') %}
-{% endcall %}
-
-<section class="sekce">
+<section class="sup-hero">
+  <div class="sup-hero-foto">{{ img('sup-hero.jpg', 'Eight ESM Performance Nutrition supplements in black tubs with a gold logo', sizes='(max-width: 900px) 100vw, 64vw', eager=True) }}</div>
   <div class="wrap">
-    <div class="eshop-kosik" aria-live="polite">
-      <span>Items in cart: <strong data-s="pocet">0</strong> · <strong data-s="suma">0&nbsp;CZK</strong></span>
-      <span class="eshop-hlaska muted">Your cart is empty.</span>
-      <button type="button" class="btn btn--obrys">Checkout</button>
+    <p class="nadpis-maly">ESM Performance Nutrition</p>
+    <h1>Nutrition for real performance</h1>
+    <p class="lead">Premium supplements developed for athletes, fighters and everyone who wants more.</p>
+    <div class="tlacitka"><a class="btn" href="#suplementy">Browse products</a><a class="btn btn--obrys" href="#obleceni">Apparel and equipment</a></div>
+  </div>
+</section>
+
+<section class="ikony-pas ikony-pas--4" aria-label="Benefits">
+  <div class="wrap"><ul role="list">
+    <li>{{ ik('blesk') }}<span><strong>Performance</strong>Strength, endurance and energy</span></li>
+    <li>{{ ik('hodiny') }}<span><strong>Recovery</strong>Getting back after hard training</span></li>
+    <li>{{ ik('stit') }}<span><strong>Clear labels</strong>Flavour and size right on the pack</span></li>
+    <li>{{ ik('lide') }}<span><strong>For professionals and amateurs</strong>Combat sports, fitness, team sports and endurance</span></li>
+  </ul></div>
+</section>
+
+<section class="sekce obchod-sekce" id="suplementy">
+  <div class="wrap">
+    <h2 class="h2">Our products</h2>
+    <div class="filtry" data-pro="#supl">
+      <div class="filtr-rada" data-klic="cil">
+        <span>Goal</span>
+        <button type="button" class="chip" data-hodnota="vse">All</button>
+        {% for c in data.eshop.cile %}<button type="button" class="chip" data-hodnota="{{ c.id }}">{{ c.nazev }}</button>{% endfor %}
+      </div>
     </div>
+    <div class="produkty produkty--sup" id="supl">
+      {% for p in data.eshop.suplementy %}{{ produkt(p) }}{% endfor %}
+    </div>
+    <p class="pozn-navrh">Food supplements are not a substitute for a varied and balanced diet.</p>
+    <div class="obchod-dva">
+      <div class="odhal"><h3>ESM Bundles</h3><p>Great-value sets for maximum performance. We are preparing their contents and prices.</p><a class="btn btn--obrys" href="{{ url('kontakt') }}">Ask about bundles</a></div>
+      <div class="odhal"><h3>ESM athlete programme</h3><p>Special terms and support for ESM team members.</p><a class="btn btn--obrys" href="{{ url('registrace') }}?typ=sportovec">Sign up as an athlete</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha obchod-sekce" id="obleceni">
+  <div class="wrap">
+    <h2 class="h2">ESM apparel and equipment</h2>
+    <p class="lead">The kit our athletes train in, plus equipment and accessories.</p>
     <div class="filtry" data-pro="#produkty">
       <div class="filtr-rada" data-klic="kat">
         <span>Category</span>
@@ -24,27 +58,14 @@
       </div>
     </div>
     <div class="produkty" id="produkty">
-      {% for p in data.eshop.produkty %}
-      <article class="produkt odhal" data-filtrovat data-kat="{{ slug(p.kat) }}{% if p.kat in ['T-shirts','Hoodies','Tracksuits','Shorts','Caps'] %} sportswear{% endif %}" data-cena="{{ p.cena }}">
-        <div class="produkt-foto">
-          {% if p.foto %}{{ img(p.foto, p.alt, sizes='(max-width: 520px) 100vw, (max-width: 900px) 50vw, 30vw') }}
-          {% else %}<div class="bez"><img src="{{ asset('img/logo-esm.png') }}" alt="" width="130" height="130" loading="lazy">Product photo to follow</div>{% endif %}
-        </div>
-        <span class="uzke muted">{{ p.kat }}</span>
-        <h3>{{ p.nazev }}</h3>
-        <span class="cena">{{ '{:,}'.format(p.cena) }}&nbsp;CZK</span>
-        {% if p.velikosti %}<div class="velikosti" role="group" aria-label="Size">{% for v in p.velikosti %}<button type="button" class="chip" aria-pressed="false">{{ v }}</button>{% endfor %}</div>{% endif %}
-        <button type="button" class="btn" data-do-kosiku>Add to cart</button>
-        <p class="produkt-hlaska muted" role="status"></p>
-      </article>
-      {% endfor %}
+      {% for p in data.eshop.produkty %}{{ produkt(p, ['Sportswear','T-shirts','Hoodies','Tracksuits','Shorts','Caps']) }}{% endfor %}
     </div>
     <p class="prazdne" id="produkty-prazdne" hidden>Nothing in this category yet. We will complete the collection before the shop launches.</p>
-    <p class="pozn-navrh" style="margin-top:2rem">Products and prices in this proposal are illustrative. The cart is a preview – nothing is ordered.</p>
+    <p class="pozn-navrh">Prices and pack sizes are provisional and will be confirmed by ESM before launch. The cart is in test mode: orders are saved in the admin, nothing is charged or shipped.</p>
   </div>
 </section>
 
-<section class="sekce sekce--plocha">
+<section class="sekce">
   <div class="wrap dva">
     <div class="blok odhal">
       <p class="nadpis-maly">What the shop can do</p>

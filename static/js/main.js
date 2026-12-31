@@ -240,31 +240,119 @@ var Kosik = (function () {
   });
 })();
 
-// ---------- e-shop (ukázkový košík) ----------
-(function () {
-  var lista = document.querySelector('.eshop-kosik');
-  if (!lista) return;
-  var pocet = 0, suma = 0;
-  $$('.produkt').forEach(function (p) {
-    var vel = $$('.velikosti .chip', p);
-    vel.forEach(function (c) {
-      c.addEventListener('click', function () { vel.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); });
+// ---------- e-shop: košík (společný pro CZ i EN, v prohlížeči) ----------
+var Nakup = (function () {
+  var KLIC = 'esm-obchod', MAX = 20, pamet = [];
+  function nacti() {
+    var x;
+    try { x = JSON.parse(localStorage.getItem(KLIC) || '[]'); } catch (e) { x = pamet; }
+    return (Array.isArray(x) ? x : []).filter(function (p) { return p && typeof p.id === 'string' && p.v >= 0 && p.ks >= 1; })
+      .slice(0, 40).map(function (p) { return { id: p.id, v: Math.floor(p.v), ks: Math.min(MAX, Math.floor(p.ks)) }; });
+  }
+  function uloz(x) { pamet = x; try { localStorage.setItem(KLIC, JSON.stringify(x)); } catch (e) { /* zůstane v paměti stránky */ } odznak(); }
+  function odznak() {
+    var n = nacti().reduce(function (s, p) { return s + p.ks; }, 0);
+    $$('[data-nakup]').forEach(function (o) {
+      var b = o.querySelector('[data-nakup-pocet]');
+      b.hidden = !n; b.textContent = n > 99 ? '99+' : n;
+      o.setAttribute('aria-label', n ? t('Košík, počet kusů: ', 'Cart, items: ') + n : t('Košík, prázdný', 'Cart, empty'));
     });
-    var btn = p.querySelector('[data-do-kosiku]');
-    var hlaska = p.querySelector('.produkt-hlaska');
-    btn.addEventListener('click', function () {
-      var zvolena = vel.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })[0];
-      if (vel.length && !zvolena) { hlaska.textContent = t('Vyberte prosím velikost.', 'Please choose a size.'); return; }
-      pocet++;
-      suma += parseInt(p.dataset.cena, 10);
-      hlaska.textContent = t('Přidáno do košíku', 'Added to cart') + (zvolena ? ' (' + zvolena.textContent + ')' : '') + '.';
-      lista.querySelector('[data-s="pocet"]').textContent = pocet;
-      lista.querySelector('[data-s="suma"]').textContent = kc(suma);
-    });
+  }
+  function pridej(id, v) {
+    var x = nacti(), p = x.filter(function (r) { return r.id === id && r.v === v; })[0];
+    if (p) { if (p.ks >= MAX) return false; p.ks++; } else x.push({ id: id, v: v, ks: 1 });
+    uloz(x); return true;
+  }
+  window.addEventListener('storage', function (e) { if (e.key === KLIC || e.key === null) odznak(); });
+  window.addEventListener('pageshow', odznak);
+  odznak();
+  return { KLIC: KLIC, MAX: MAX, nacti: nacti, uloz: uloz, pridej: pridej };
+})();
+
+$$('.produkt[data-id]').forEach(function (p) {
+  var vel = $$('.velikosti .chip', p), hlaska = p.querySelector('.produkt-hlaska');
+  vel.forEach(function (c) {
+    c.addEventListener('click', function () { vel.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); }); });
   });
-  var pokladna = lista.querySelector('button');
-  if (pokladna) pokladna.addEventListener('click', function () {
-    lista.querySelector('.eshop-hlaska').textContent = pocet ? t('Ukázka: tady naváže pokladna s dopravou a platební bránou. Nic se neobjednává.', 'Preview: checkout with shipping and a payment gateway follows here. Nothing is ordered.') : t('Košík je zatím prázdný.', 'Your cart is empty.');
+  p.querySelector('[data-do-kosiku]').addEventListener('click', function () {
+    var v = 0;
+    if (vel.length) {
+      v = vel.map(function (c) { return c.getAttribute('aria-pressed'); }).indexOf('true');
+      if (v < 0) { hlaska.textContent = t('Vyberte prosím velikost.', 'Please choose a size.'); return; }
+    }
+    hlaska.textContent = Nakup.pridej(p.dataset.id, v) ? t('Přidáno. ', 'Added. ') : t('Víc než 20 kusů jedné položky přidat nejde. ', 'You can add up to 20 of one item. ');
+    var o = document.createElement('a'); o.href = document.querySelector('[data-nakup]').href; o.textContent = t('Zobrazit košík', 'View cart');
+    hlaska.appendChild(o);
+  });
+});
+
+// ---------- stránka košíku a odeslání objednávky ----------
+(function () {
+  var nk = document.getElementById('nk');
+  if (!nk) return;
+  var katalog = JSON.parse(document.getElementById('nk-katalog').textContent);
+  var radky = document.getElementById('nk-radky'), prazdny = document.getElementById('nk-prazdny'), celkem = document.getElementById('nk-celkem');
+  var form = document.getElementById('objednavka'), nadpis = document.querySelector('.nk-sekce h1'), odesilam = false, hotovo = false;
+  function el(tag, trida, text) { var e = document.createElement(tag); if (trida) e.className = trida; if (text != null) e.textContent = text; return e; }
+  function platne() { return Nakup.nacti().filter(function (p) { var k = katalog[p.id]; return k && (k.velikosti.length ? p.v < k.velikosti.length : p.v === 0); }); }
+  function suma(x) { return x.reduce(function (s, p) { return s + katalog[p.id].cena * p.ks; }, 0); }
+  function souhrn(x) { celkem.textContent = kc(suma(x)); nk.hidden = !x.length; prazdny.hidden = !!x.length; }
+  function vykresli() {
+    if (hotovo) return;
+    var x = platne();
+    if (x.length !== Nakup.nacti().length) Nakup.uloz(x);
+    radky.textContent = '';
+    x.forEach(function (p) {
+      var k = katalog[p.id], li = el('li', 'nk-radek'), foto = el('div', 'nk-foto'), txt = el('div', 'nk-text'), ks = el('div', 'nk-ks'), cena = el('strong', 'nk-cena');
+      var jmeno = k.nazev + (k.velikosti.length ? ', ' + k.velikosti[p.v] : '');
+      if (k.foto) { var im = el('img'); im.src = k.foto; im.alt = ''; im.width = im.height = 96; foto.appendChild(im); }
+      txt.append(el('strong', '', k.nazev), el('small', 'muted', [k.velikosti.length ? t('Velikost ', 'Size ') + k.velikosti[p.v] : k.baleni, kc(k.cena) + t(' / ks', ' each')].filter(Boolean).join(' · ')));
+      var min = el('button', '', '−'), poc = el('output', '', p.ks), plus = el('button', '', '+'), pryc = el('button', 'nk-pryc', t('Odebrat', 'Remove'));
+      min.type = plus.type = pryc.type = 'button';
+      min.setAttribute('aria-label', t('Ubrat kus: ', 'Decrease quantity: ') + jmeno); plus.setAttribute('aria-label', t('Přidat kus: ', 'Increase quantity: ') + jmeno); pryc.setAttribute('aria-label', t('Odebrat: ', 'Remove: ') + jmeno);
+      function ukaz() { poc.textContent = p.ks; cena.textContent = kc(k.cena * p.ks); min.disabled = p.ks <= 1; plus.disabled = p.ks >= Nakup.MAX; }
+      function zmen(o) {
+        if (odesilam) return;
+        var a = platne(), r = a.filter(function (y) { return y.id === p.id && y.v === p.v; })[0];
+        if (!r) { vykresli(); return; }
+        r.ks = p.ks = Math.max(1, Math.min(Nakup.MAX, r.ks + o)); Nakup.uloz(a); ukaz(); souhrn(a);
+      }
+      min.addEventListener('click', function () { zmen(-1); }); plus.addEventListener('click', function () { zmen(1); });
+      pryc.addEventListener('click', function () {
+        if (odesilam) return;
+        Nakup.uloz(platne().filter(function (y) { return !(y.id === p.id && y.v === p.v); })); vykresli(); nadpis.focus();
+      });
+      ks.append(min, poc, plus); li.append(foto, txt, ks, cena, pryc); radky.appendChild(li); ukaz();
+    });
+    souhrn(x);
+  }
+  window.addEventListener('storage', function (e) { if (!odesilam && (e.key === Nakup.KLIC || e.key === null)) vykresli(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) vykresli(); });
+  vykresli();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (odesilam || form.querySelector('.past input').value) return;
+    var stav = form.querySelector('.formular-stav'), tlac = form.querySelector('[type="submit"]'), x = platne(), data = {};
+    if (!x.length) { vykresli(); return; }
+    ['jmeno', 'email', 'telefon', 'ulice', 'mesto', 'psc', 'zeme', 'poznamka'].forEach(function (n) { data[n] = form.elements[n].value.trim(); });
+    odesilam = true; tlac.disabled = true; stav.textContent = t('Odesílám…', 'Sending…');
+    fetch(form.dataset.objednavka, { method: 'POST', body: JSON.stringify({ jazyk: EN ? 'en' : 'cs', souhlas: form.elements.souhlas.checked, data: data, polozky: x, celkem: suma(x) }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        hotovo = true; Nakup.uloz([]);
+        var b = el('div', 'reg-hotovo'), tl = el('div', 'tlacitka'), a = el('a', 'btn', t('Zobrazit v administraci', 'View in the admin')), z = el('a', 'btn btn--obrys', t('Zpět do e-shopu', 'Back to the shop'));
+        b.tabIndex = -1; b.setAttribute('role', 'status');
+        a.href = form.dataset.administrace + '?objednavka=' + d.id; z.href = prazdny.querySelector('a').href; tl.append(a, z);
+        b.append(el('h2', '', t('Objednávka č. ', 'Order no. ') + d.id + t(' je přijatá', ' has been received')), el('p', '', t('Celkem za zboží ', 'Items total ') + kc(d.celkem) + t('. Během zkušebního provozu se nic neplatí, neposílá a nechodí ani potvrzovací e-mail.', '. During the test nothing is charged or shipped and no confirmation e-mail is sent.')), tl);
+        nk.replaceWith(b); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'center' });
+      }).catch(function (c) {
+        odesilam = false; tlac.disabled = false;
+        stav.textContent = c.message === '409' ? t('Ceny se mezitím změnily. Obnovte prosím stránku a objednávku zkontrolujte.', 'Prices have changed in the meantime. Please refresh the page and check your order.')
+          : c.message === '429' ? t('Příliš mnoho objednávek za sebou. Zkuste to za hodinu.', 'Too many orders in a row. Please try again in an hour.')
+          : c.message === '400' ? t('Zkontrolujte prosím vyplněné údaje.', 'Please check the details you entered.')
+          : t('Objednávku se nepodařilo odeslat. Košík zůstal uložený, zkuste to prosím znovu.', 'The order could not be sent. Your cart is saved, please try again.');
+      });
   });
 })();
 
@@ -422,7 +510,7 @@ var Registrace = (function () {
 
 // ---------- formuláře: demo režim neodesílá nic ----------
 (function () {
-  $$('form.formular').forEach(function (f) {
+  $$('form.formular:not([data-objednavka])').forEach(function (f) {
     var stav = f.querySelector('.formular-stav');
     f.addEventListener('submit', function (e) {
       var endpoint = f.getAttribute('data-endpoint');
