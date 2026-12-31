@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka portálu – European Sports Management</title>
+<meta name="description" content="Jak vypadá účet sportovce, reklamního partnera, organizátora a investora na platformě ESM a co obsahuje administrace. Ukázka s ilustračními daty.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a08">
+<link rel="canonical" href="https://webhunter-navrhy.github.io/esm-2/portal/">
+<link rel="alternate" hreflang="cs" href="https://webhunter-navrhy.github.io/esm-2/portal/">
+<link rel="alternate" hreflang="en" href="https://webhunter-navrhy.github.io/esm-2/en/portal/">
+<link rel="alternate" hreflang="x-default" href="https://webhunter-navrhy.github.io/esm-2/portal/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Ukázka portálu – European Sports Management">
+<meta property="og:description" content="Jak vypadá účet sportovce, reklamního partnera, organizátora a investora na platformě ESM a co obsahuje administrace. Ukázka s ilustračními daty.">
+<meta property="og:url" content="https://webhunter-navrhy.github.io/esm-2/portal/">
+<meta property="og:image" content="https://webhunter-navrhy.github.io/esm-2/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/esm-2/fonts/archivo.woff2?v=510b810080" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/esm-2/fonts/archivo-italic.woff2?v=f32b712bb7" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/esm-2/img/favicon.png?v=65d611cd18">
+<link rel="apple-touch-icon" href="/esm-2/img/apple-touch-icon.png?v=76d3c3bf9f">
+<link rel="stylesheet" href="/esm-2/css/style.css?v=fdcc867885">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsOrganization", "name": "European Sports Management", "url": "https://webhunter-navrhy.github.io/esm-2/", "description": "ESM propojuje sportovce, sportovní organizace, firmy, sponzory a investory. Reklama na webu, v podcastech, na vybavení i na akcích od 9 990 Kč ročně.", "taxID": "29511186", "logo": "https://webhunter-navrhy.github.io/esm-2/img/logo-hlavicka.webp", "image": "https://webhunter-navrhy.github.io/esm-2/og.jpg"}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="i-sipka" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+<symbol id="i-dolu" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-srdce" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.5 2.7c0 6.2-8.5 11.1-8.5 11.1Z"/><path d="M6.5 12h3l1.5-2.5 2 4.5 1.5-2h3"/></symbol>
+<symbol id="i-dokument" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.500v15A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V8Z"/><path d="M14 3v5h5M8.500 14.500l2.300 2.300 4.700-4.700"/></symbol>
+<symbol id="i-nahrat" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.500 8.500M12 4l4.500 4.500M4 15.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-3.500"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-terc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="m14 10 6-6M17 4h3v3"/></symbol>
+<symbol id="i-graf" viewBox="0 0 24 24"><path d="M4 20V15M9.5 20v-7.5M15 20V10M20.5 20V6"/><path d="m3 11 6-5 4 3 7-6"/><path d="M17 3h3v3"/></symbol>
+<symbol id="i-hvezdy" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="3" r="1.3"/><circle cx="16.5" cy="4.2" r="1.3"/><circle cx="19.8" cy="7.5" r="1.3"/><circle cx="21" cy="12" r="1.3"/><circle cx="19.8" cy="16.5" r="1.3"/><circle cx="16.5" cy="19.8" r="1.3"/><circle cx="12" cy="21" r="1.3"/><circle cx="7.5" cy="19.8" r="1.3"/><circle cx="4.2" cy="16.5" r="1.3"/><circle cx="3" cy="12" r="1.3"/><circle cx="4.2" cy="7.5" r="1.3"/><circle cx="7.5" cy="4.2" r="1.3"/></g></symbol>
+<symbol id="i-lide" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-hvezda" viewBox="0 0 24 24"><path d="M12 2.5l2.94 6 6.56.95-4.75 4.63 1.12 6.53L12 17.53l-5.87 3.08 1.12-6.53L2.5 9.45l6.56-.95z"/></symbol>
+<symbol id="i-ruce" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+<symbol id="i-kamera" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+<symbol id="i-kalendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m12 13 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z"/></symbol>
+<symbol id="i-megafon" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-pohar" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+<symbol id="i-clen" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4.5"/><path d="M2 21a8 8 0 0 1 12.5-6.6"/><path d="M19 15v6M16 18h6"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-rust" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-6M14 20v-9M19 20V8"/><path d="m3 12 5-4 4 2 8-7"/><path d="M16 3h4v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
+<symbol id="i-dum" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></symbol>
+<symbol id="i-zvonek" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/></symbol>
+<symbol id="i-zprava" viewBox="0 0 24 24"><path d="M3.5 6h17v12.5h-17zM3.5 7l8.5 6.5L20.5 7"/></symbol>
+<symbol id="i-nastaveni" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-sluchatka" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3M4.5 14h3v5h-3zM16.5 14h3v5h-3zM18 19c0 1.5-2 2.3-4.5 2.3"/></symbol>
+<symbol id="i-misto" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-hodiny" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-mince" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+<symbol id="i-stahnout" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 20h15"/></symbol>
+<symbol id="i-blesk" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H11L10 21l8-11h-5.5z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/></symbol>
+<symbol id="i-stit" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+<symbol id="i-kosik" viewBox="0 0 24 24"><path d="M3 4.5h2.4l2.3 10.7h9.8l2.2-7.9H6.2"/><circle cx="9.2" cy="19" r="1.4"/><circle cx="16.2" cy="19" r="1.4"/></symbol>
+</svg>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="hlavicka">
+  <div class="lista-hlavni">
+    <div class="wrap">
+      <a href="/esm-2/" class="logo"><img src="/esm-2/img/logo-hlavicka.webp?v=efed665166" alt="European Sports Management" width="220" height="80"></a>
+      <nav class="menu" id="menu" aria-label="Hlavní">
+        <a href="/esm-2/">Domů</a>
+        <a href="/esm-2/sportovci/">Sportovci</a>
+        <a href="/esm-2/sponzoring/">Sponzoři</a>
+        <a href="/esm-2/reklama/">Reklamní partneři</a>
+        <a href="/esm-2/organizace/">Organizace</a>
+        <a href="/esm-2/investori/">Investoři</a>
+        <a href="/esm-2/media/">Média</a>
+        <a href="/esm-2/o-nas/">O nás</a>
+        <a href="/esm-2/kontakt/">Kontakt</a>
+        
+        <div class="menu-mobil-extra">
+          <a class="btn btn--obrys" href="/esm-2/eshop/">E-shop</a>
+          <a class="btn" href="/esm-2/reklama/">Nakoupit reklamu</a>
+          <a class="btn btn--obrys" href="/esm-2/registrace/">Registrace</a>
+        </div>
+      </nav>
+      <details class="jazyk-vyber">
+        <summary aria-label="Jazyk"><svg class="ik" aria-hidden="true"><use href="#i-globe"/></svg>CZ<svg class="ik" aria-hidden="true"><use href="#i-dolu"/></svg></summary>
+        <div>
+          <a href="/esm-2/portal/" lang="cs" hreflang="cs" aria-current="true">Čeština</a>
+          <a href="/esm-2/en/portal/" lang="en" hreflang="en">English</a>
+        </div>
+      </details>
+      <a class="nakup" href="/esm-2/kosik/" data-nakup aria-label="Košík, prázdný"><svg class="ik" aria-hidden="true"><use href="#i-kosik"/></svg><span data-nakup-pocet hidden></span></a>
+      <a class="btn btn--portal" href="/esm-2/prihlaseni/" aria-label="Přihlásit se do portálu"><svg class="ik" aria-hidden="true"><use href="#i-user"/></svg><span class="kratke">Přihlásit se<span class="dlouhe"> do portálu</span></span></a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Otevřít menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="obsah">
+
+<section class="hlava">
+  
+  <div class="wrap">
+    <p class="nadpis-maly">Ukázka portálu</p>
+    <h1>Co uvidíte po přihlášení</h1>
+    <p class="lead">Každý typ účtu má vlastní prostředí. Tady je ukázka všech pěti – sportovec, reklamní partner, organizátor, investor a administrace ESM. Data jsou ilustrační.</p>
+    
+<div class="tlacitka"><a class="btn" href="/esm-2/registrace/">Založit účet</a><a class="btn btn--obrys" href="#faze">Jak platformu postavíme</a></div>
+
+  </div>
+</section>
+
+<section class="sekce" style="padding-top:0">
+  <div class="wrap">
+    <div class="role-taby portal-taby" data-taby data-param="ucet" role="tablist" aria-label="Typ účtu">
+      
+      <button type="button" role="tab" id="u-sportovec" data-hodnota="sportovec" aria-controls="up-sportovec" aria-selected="true"><span>Sportovec</span></button>
+      
+      <button type="button" role="tab" id="u-firma" data-hodnota="firma" aria-controls="up-firma" aria-selected="false" tabindex="-1"><span>Reklamní partner</span></button>
+      
+      <button type="button" role="tab" id="u-organizace" data-hodnota="organizace" aria-controls="up-organizace" aria-selected="false" tabindex="-1"><span>Organizátor</span></button>
+      
+      <button type="button" role="tab" id="u-investor" data-hodnota="investor" aria-controls="up-investor" aria-selected="false" tabindex="-1"><span>Investor</span></button>
+      
+      <button type="button" role="tab" id="u-admin" data-hodnota="admin" aria-controls="up-admin" aria-selected="false" tabindex="-1"><span>Administrace ESM</span></button>
+      
+    </div>
+
+    
+    <div class="portal" id="up-sportovec" role="tabpanel" aria-labelledby="u-sportovec">
+      
+<div class="portal-menu" aria-hidden="true">
+  <p class="uzke">Účet sportovce</p>
+  <span class="pol akt">Přehled</span><span class="pol">Profil</span><span class="pol">Tréninkový deník</span><span class="pol">Reporty<em>1</em></span><span class="pol">Zdravotní informace</span><span class="pol">Cíle</span><span class="pol">Sponzoři</span><span class="pol">Dokumenty</span><span class="pol">Notifikace<em>2</em></span>
+</div>
+
+      <div class="portal-telo">
+        <div class="upozorneni upozorneni--chyba"><strong>Report za tento týden chybí.</strong> Vyplňte ho do neděle 20:00. Bez reportu ESM nepozná, jestli něco nepotřebujete.</div>
+        <div class="dlazdice">
+          <div><span class="uzke">Tréninky tento týden</span><strong>4 z 5</strong></div>
+          <div><span class="uzke">Aktuální stav</span><strong>Může trénovat</strong></div>
+          <div><span class="uzke">Nejbližší soutěž</span><strong>za 23 dní</strong></div>
+          <div><span class="uzke">Aktivní sponzoři</span><strong>2</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Týdenní report pro ESM</h2>
+          <form class="report" onsubmit="return false">
+            
+            <div class="report-ot">
+              <span>1</span>
+              <span>Jste zdravotně v pořádku?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Jste zdravotně v pořádku?">
+                <label class="chip"><input type="radio" name="r1" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r1" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>2</span>
+              <span>Máte aktuálně nějaké zranění?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Máte aktuálně nějaké zranění?">
+                <label class="chip"><input type="radio" name="r2" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r2" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>3</span>
+              <span>Můžete naplno trénovat?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Můžete naplno trénovat?">
+                <label class="chip"><input type="radio" name="r3" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r3" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>4</span>
+              <span>Probíhá příprava podle plánu?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Probíhá příprava podle plánu?">
+                <label class="chip"><input type="radio" name="r4" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r4" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>5</span>
+              <span>Máte naplánovaný zápas nebo soutěž?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Máte naplánovaný zápas nebo soutěž?">
+                <label class="chip"><input type="radio" name="r5" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r5" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>6</span>
+              <span>Potřebujete fyzioterapeuta?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Potřebujete fyzioterapeuta?">
+                <label class="chip"><input type="radio" name="r6" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r6" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>7</span>
+              <span>Potřebujete suplementy?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Potřebujete suplementy?">
+                <label class="chip"><input type="radio" name="r7" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r7" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>8</span>
+              <span>Chybí vám sportovní vybavení?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Chybí vám sportovní vybavení?">
+                <label class="chip"><input type="radio" name="r8" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r8" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>9</span>
+              <span>Potřebujete finanční nebo jinou podporu?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Potřebujete finanční nebo jinou podporu?">
+                <label class="chip"><input type="radio" name="r9" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r9" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-ot">
+              <span>10</span>
+              <span>Máte problém, který potřebujete řešit s ESM?</span>
+              <div class="ano-ne" role="radiogroup" aria-label="Máte problém, který potřebujete řešit s ESM?">
+                <label class="chip"><input type="radio" name="r10" value="ano"> Ano</label>
+                <label class="chip"><input type="radio" name="r10" value="ne"> Ne</label>
+              </div>
+            </div>
+            
+            <div class="report-dalsi">
+              <label class="pole">Komentář <textarea rows="3" placeholder="Co by měl ESM vědět?"></textarea></label>
+              <label class="pole">Dokument nebo fotka <input type="file"></label>
+            </div>
+          </form>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Tréninkový deník</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Den</th><th>Druh tréninku</th><th>Délka</th><th>Výkonnost</th><th>Poznámka</th></tr></thead>
+              <tbody>
+                <tr><td>Po</td><td>Sparing</td><td>90 min</td><td>8 / 10</td><td>6 kol, dobrá kondice</td></tr>
+                <tr><td>Út</td><td>Silový trénink</td><td>60 min</td><td>7 / 10</td><td>dřep, mrtvý tah</td></tr>
+                <tr><td>Čt</td><td>Technika – postoj</td><td>75 min</td><td>8 / 10</td><td>práce s trenérem</td></tr>
+                <tr><td>So</td><td>Regenerace</td><td>45 min</td><td>–</td><td>fyzioterapie</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="pozn-navrh">Zdravotní informace a&nbsp;deník vidí jen sportovec a&nbsp;lidé z&nbsp;ESM, kterým to sportovec povolí. Na veřejný profil se nikdy nedostanou.</p>
+      </div>
+    </div>
+
+    
+    <div class="portal" id="up-firma" role="tabpanel" aria-labelledby="u-firma" hidden>
+      
+<div class="portal-menu" aria-hidden="true">
+  <p class="uzke">Reklamní partner</p>
+  <span class="pol akt">Přehled</span><span class="pol">Profil firmy</span><span class="pol">Objednávky</span><span class="pol">Reklamní kampaně</span><span class="pol">Reklamní plochy</span><span class="pol">Sponzorství</span><span class="pol">Faktury<em>1</em></span><span class="pol">Platby</span><span class="pol">Komunikace</span>
+</div>
+
+      <div class="portal-telo">
+        <div class="dlazdice">
+          <div><span class="uzke">Běžící kampaně</span><strong>2</strong></div>
+          <div><span class="uzke">Objednávky</span><strong>3</strong></div>
+          <div><span class="uzke">Podporovaní sportovci</span><strong>1</strong></div>
+          <div><span class="uzke">K úhradě</span><strong>1 faktura</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Objednávky a kampaně</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Objednávka</th><th>Reklama</th><th>Období</th><th>Stav</th></tr></thead>
+              <tbody>
+                <tr><td>OBJ-0012</td><td>Základní reklama na webu ESM</td><td>1 rok</td><td>běží</td></tr>
+                <tr><td>OBJ-0015</td><td>Logo na trenýrkách sportovce</td><td>sezóna</td><td>čeká na výrobu</td></tr>
+                <tr><td>OBJ-0018</td><td>Partner dílu podcastu</td><td>1 díl</td><td>ve schválení ESM</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dva" style="gap:1.5rem">
+          <div><h2 class="portal-nadpis">Faktury</h2><p class="muted">Faktury a&nbsp;potvrzení plateb ke stažení v&nbsp;PDF. Platba kartou online nebo převodem.</p></div>
+          <div><h2 class="portal-nadpis">Komunikace</h2><p class="muted">Zprávy s&nbsp;ESM k&nbsp;jednotlivým objednávkám a&nbsp;podklady (logo, texty, termíny) na jednom místě.</p></div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="pt" id="up-organizace" role="tabpanel" aria-labelledby="u-organizace" data-hlaska="Tahle část se zapne až s ostrým portálem." hidden>
+  <nav class="pt-menu" aria-label="Organizátor"><ul role="list">
+    <li><button type="button" class="" data-pohled="prehled" aria-current="page"><svg class="ik " aria-hidden="true"><use href="#i-dum"/></svg><span>Přehled</span></button>
+</li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-plus"/></svg><span>Vytvořit akci</span></button></li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><span>Moje akce</span></button></li>
+    <li><button type="button" class="" data-pohled="zadost"><svg class="ik " aria-hidden="true"><use href="#i-lide"/></svg><span>Žádosti o sportovce</span></button>
+</li>
+    <li><a class="" href="/esm-2/sportovci/"><svg class="ik " aria-hidden="true"><use href="#i-user"/></svg><span>Sportovci ESM</span></a>
+</li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-clen"/></svg><span>Registry a nominace</span></button></li>
+    <li><a class="" href="/esm-2/media/"><svg class="ik " aria-hidden="true"><use href="#i-megafon"/></svg><span>Marketing a propagace</span></a>
+</li>
+    <li><a class="" href="/esm-2/reklama/"><svg class="ik " aria-hidden="true"><use href="#i-ruce"/></svg><span>Partneři a reklama</span></a>
+</li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-dokument"/></svg><span>Smlouvy a dokumenty</span></button></li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-graf"/></svg><span>Reporty a vyúčtování</span></button></li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-zprava"/></svg><span>Komunikace s ESM</span><em>2</em></button></li>
+    <li class="pt-delic"><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-nastaveni"/></svg><span>Nastavení účtu</span></button></li>
+    </ul></nav>
+  <div class="pt-telo">
+    <div class="pt-lista">
+      <form class="pt-hledat" role="search"><svg class="ik " aria-hidden="true"><use href="#i-lupa"/></svg><input type="search" placeholder="Hledat sportovce, klub, akci…" aria-label="Hledat"><button type="submit" class="sr" data-ukazka>Hledat</button></form>
+      <button type="button" class="pt-zvonek" data-ukazka aria-label="Upozornění: 3 nová"><svg class="ik " aria-hidden="true"><use href="#i-zvonek"/></svg><em aria-hidden="true">3</em></button>
+      <span class="pt-ucet"><svg class="ik " aria-hidden="true"><use href="#i-user"/></svg>Organizátor</span>
+    </div>
+    <div data-pohled-blok="prehled">
+      <header class="pt-hlava"><img src="/esm-2/img/arena-1920.webp" srcset="/esm-2/img/arena-640.webp 640w, /esm-2/img/arena-1280.webp 1280w, /esm-2/img/arena-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw" width="1920" height="1080" alt="" loading="eager" fetchpriority="high" decoding="async"><h2 tabindex="-1">Vítejte v ESM – <b>Portál Organizátorů</b></h2><p>Plánujte, organizujte a realizujte sportovní akce s podporou ESM.</p></header>
+      <dl class="pt-cisla"><div><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><dt>Moje akce</dt><dd>3</dd></div><div><svg class="ik " aria-hidden="true"><use href="#i-lide"/></svg><dt>Registrovaní sportovci</dt><dd>24</dd></div><div><svg class="ik " aria-hidden="true"><use href="#i-ruce"/></svg><dt>Reklamní partneři</dt><dd>6</dd></div><div><svg class="ik " aria-hidden="true"><use href="#i-graf"/></svg><dt>Očekávaný dosah</dt><dd>1,4 mil.</dd></div></dl>
+      <ul class="pt-karty" role="list"><li><button type="button" class="pt-karta" data-ukazka><img src="/esm-2/img/ring-1920.webp" srcset="/esm-2/img/ring-640.webp 640w, /esm-2/img/ring-1280.webp 1280w, /esm-2/img/ring-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="1280" alt="" loading="lazy" decoding="async"><strong>Vytvořit novou akci</strong><span>Založte turnaj, galavečer nebo event</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><button type="button" class="pt-karta" data-pohled="zadost"><img src="/esm-2/img/uder-1920.webp" srcset="/esm-2/img/uder-640.webp 640w, /esm-2/img/uder-1280.webp 1280w, /esm-2/img/uder-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="1280" alt="" loading="lazy" decoding="async"><strong>Vybrat sportovce ESM</strong><span>Nominace a booking zápasníků</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button>
+</li><li><a class="pt-karta" href="/esm-2/reklama/"><img src="/esm-2/img/investor-1920.webp" srcset="/esm-2/img/investor-640.webp 640w, /esm-2/img/investor-1280.webp 1280w, /esm-2/img/investor-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="2880" alt="" loading="lazy" decoding="async"><strong>Reklamní spolupráce</strong><span>Zapojení partnerů a brandů</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li><li><a class="pt-karta" href="/esm-2/media/"><img src="/esm-2/img/kamera-1920.webp" srcset="/esm-2/img/kamera-640.webp 640w, /esm-2/img/kamera-1280.webp 1280w, /esm-2/img/kamera-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="1280" alt="" loading="lazy" decoding="async"><strong>Propagace a média</strong><span>Marketing, livestream, podcasty</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li></ul>
+      <div class="pt-tri">
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>Nadcházející akce</h3><button type="button" data-ukazka>Zobrazit všechny akce</button></div>
+          <ul class="pt-seznam" role="list"><li><img src="/esm-2/img/arena-1920.webp" srcset="/esm-2/img/arena-640.webp 640w, /esm-2/img/arena-1280.webp 1280w, /esm-2/img/arena-1920.webp 1920w" sizes="5rem" width="1920" height="1080" alt="" loading="lazy" decoding="async"><div><strong>ESM Fight Night 6</strong><small>MMA / Box</small></div><div class="pt-kdy"><span><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>28. 2. 2027</span><span><svg class="ik " aria-hidden="true"><use href="#i-misto"/></svg>Praha – O2 universum</span></div><em class="pt-stav pt-stav--ok">Potvrzeno</em></li><li><img src="/esm-2/img/ring-1920.webp" srcset="/esm-2/img/ring-640.webp 640w, /esm-2/img/ring-1280.webp 1280w, /esm-2/img/ring-1920.webp 1920w" sizes="5rem" width="1920" height="1280" alt="" loading="lazy" decoding="async"><div><strong>ESM Combat Series</strong><small>MMA / K-1</small></div><div class="pt-kdy"><span><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>22. 3. 2027</span><span><svg class="ik " aria-hidden="true"><use href="#i-misto"/></svg>Brno – Winning Group Arena</span></div><em class="pt-stav pt-stav--pr">V přípravě</em></li><li><img src="/esm-2/img/nastup-1920.webp" srcset="/esm-2/img/nastup-640.webp 640w, /esm-2/img/nastup-1280.webp 1280w, /esm-2/img/nastup-1920.webp 1920w" sizes="5rem" width="1920" height="1280" alt="" loading="lazy" decoding="async"><div><strong>ESM Championship</strong><small>MMA / Grappling</small></div><div class="pt-kdy"><span><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>25. 4. 2027</span><span><svg class="ik " aria-hidden="true"><use href="#i-misto"/></svg>Ostrava – RT Torax Arena</span></div><em class="pt-stav pt-stav--re">Registrace</em></li></ul></section>
+        
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg>Checklist organizátora</h3></div>
+          <ul class="pt-check" role="list"><li class="ano"><i aria-hidden="true"><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg></i>Založení akce<span class="sr"> – hotovo</span></li><li class="ano"><i aria-hidden="true"><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg></i>Výběr sportovců<span class="sr"> – hotovo</span></li><li class="ano"><i aria-hidden="true"><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg></i>Potvrzení partnerů<span class="sr"> – hotovo</span></li><li><i aria-hidden="true"></i>Marketingová kampaň<span class="sr"> – zbývá</span></li><li><i aria-hidden="true"></i>Finální produkce<span class="sr"> – zbývá</span></li></ul></section>
+        
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3><svg class="ik " aria-hidden="true"><use href="#i-blesk"/></svg>Rychlé akce</h3></div>
+          <ul class="pt-rychle" role="list"><li><button type="button" class="hl" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><span>Vytvořit novou akci</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><button type="button" class="" data-pohled="zadost"><svg class="ik " aria-hidden="true"><use href="#i-lide"/></svg><span>Nominovat sportovce</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button>
+</li><li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-ruce"/></svg><span>Přidat reklamního partnera</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-dokument"/></svg><span>Nahrát dokumenty</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><a class="" href="/esm-2/kontakt/"><svg class="ik " aria-hidden="true"><use href="#i-sluchatka"/></svg><span>Domluvit schůzku s ESM</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li></ul></section>
+      </div>
+      <p class="pozn-navrh">Akce, termíny a čísla jsou ilustrační.</p>
+    </div>
+    <div data-pohled-blok="zadost" hidden><p class="zad-drobky"><button type="button" data-pohled="prehled">Přehled</button><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg><span>Žádosti o sportovce</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg><span>Nová žádost</span></p>
+<header class="pt-hlava zad-hlava"><img src="/esm-2/img/ring-1920.webp" srcset="/esm-2/img/ring-640.webp 640w, /esm-2/img/ring-1280.webp 1280w, /esm-2/img/ring-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw" width="1920" height="1280" alt="" loading="lazy" decoding="async"><h2 tabindex="-1">Nová žádost <b>o sportovce</b></h2><p>Požádejte ESM o zajištění zápasníka pro vaši akci.</p></header>
+<div class="rs zad">
+  <ol class="rs-kroky" role="list"><li><button type="button" data-na="0"><span class="rs-cislo">1</span><strong>Informace o zápase</strong></button></li><li><button type="button" data-na="1"><span class="rs-cislo">2</span><strong>Požadovaný sportovec</strong></button></li><li><button type="button" data-na="2"><span class="rs-cislo">3</span><strong>Finanční podmínky</strong></button></li><li><button type="button" data-na="3"><span class="rs-cislo">4</span><strong>Odeslání žádosti</strong></button></li></ol>
+  <form class="rs-form" id="zadost-sportovec" data-demo-text="Žádost je vyplněná správně. V ukázce portálu se nic neodesílá, v ostrém portálu dorazí do administrace ESM.">
+    <div class="past" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="–"></div>
+    
+    <section class="rs-panel" data-dal="Pokračovat na výběr sportovce"><h2 tabindex="-1"><svg class="ik " aria-hidden="true"><use href="#i-ruce"/></svg><span><strong>1. Informace o zápase</strong><small>Zadejte základní údaje o zápase, abychom mohli vybrat vhodného soupeře a připravit nabídku.</small></span></h2>
+      <div class="rs-telo">
+
+<div class="rs-pole rs-s1"><label for="zad-akce">Název akce<b class="rs-hv" aria-hidden="true">*</b></label>
+<input id="zad-akce" name="akce" type="text" value="ESM Fight Night 7" required>
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-datum">Datum konání<b class="rs-hv" aria-hidden="true">*</b></label>
+<input id="zad-datum" name="datum" type="date" value="2027-02-28" required>
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-misto">Místo konání<b class="rs-hv" aria-hidden="true">*</b></label>
+<input id="zad-misto" name="misto" type="text" value="O2 universum, Praha" required>
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-typ_zapasu">Typ zápasu<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-typ_zapasu" name="typ_zapasu" required><option value="">Vyberte</option><option selected>MMA (profesionální)</option><option>MMA (amatérský)</option><option>Box</option><option>Kickbox / K-1</option><option>Grappling</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-vaha">Váhová kategorie<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-vaha" name="vaha" required><option value="">Vyberte</option><option>Do 57 kg (flyweight)</option><option>Do 61 kg (bantamweight)</option><option>Do 66 kg (featherweight)</option><option>Do 70 kg (lightweight)</option><option selected>Do 77 kg (welterweight)</option><option>Do 84 kg (middleweight)</option><option>Do 93 kg (light heavyweight)</option><option>Do 120 kg (heavyweight)</option><option>Smluvní váha</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-delka">Požadovaná délka zápasu<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-delka" name="delka" required><option value="">Vyberte</option><option selected>3 × 5 minut (profesionální)</option><option>5 × 5 minut (titulový)</option><option>3 × 3 minuty</option><option>Jiná</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-souper">Požadovaný soupeř / profil protivníka</label>
+<textarea id="zad-souper" name="souper" rows="3" placeholder="" maxlength="500" aria-describedby="zad-souper-pocet">Rád bych zkušeného a atraktivního soupeře s podobnou bilancí. Preferuji bojovníka z EU, ideálně s aktivní kariérou a mediální přítomností.</textarea><small class="rs-pocet" id="zad-souper-pocet" data-pocet>max. 500</small>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-vyhry">Bilance soupeře: výhry</label>
+<select id="zad-vyhry" name="vyhry"><option value="">Vyberte</option><option>Nerozhoduje</option><option>5+</option><option selected>10+</option><option>15+</option><option>20+</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-prohry">Bilance soupeře: prohry</label>
+<select id="zad-prohry" name="prohry"><option value="">Vyberte</option><option>Nerozhoduje</option><option>max. 3</option><option selected>max. 5</option><option>max. 10</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-odmena">Nabízená odměna (purse) v CZK<b class="rs-hv" aria-hidden="true">*</b></label>
+<input id="zad-odmena" name="odmena" type="text" value="150 000" required>
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-odmena_za">Odměna je<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-odmena_za" name="odmena_za" required><option value="">Vyberte</option><option selected>Za zápas</option><option>Za celou akci</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s3"><label for="zad-dalsi">Další informace / specifické požadavky</label>
+<textarea id="zad-dalsi" name="dalsi" rows="3" placeholder="" maxlength="1000" aria-describedby="zad-dalsi-pocet">Zajistit lékařskou prohlídku, vážení den před zápasem a veškerou logistiku (ubytování, dopravu). Možné navýšení odměny při atraktivní bilanci nebo mediálním jméně.</textarea><small class="rs-pocet" id="zad-dalsi-pocet" data-pocet>max. 1000</small>
+
+</div>
+</div></section>
+    
+    <section class="rs-panel" data-dal="Pokračovat na finanční podmínky"><h2 tabindex="-1"><svg class="ik " aria-hidden="true"><use href="#i-user"/></svg><span><strong>2. Požadovaný sportovec</strong><small>Upřesněte, koho hledáte. Když máte konkrétní jméno, napište ho.</small></span></h2>
+      <div class="rs-telo">
+
+<div class="rs-pole rs-s1"><label for="zad-sportovec">Konkrétní sportovec ESM (nepovinné)</label>
+<input id="zad-sportovec" name="sportovec" type="text" placeholder="Jméno, nebo nechte výběr na nás">
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-pocet">Počet sportovců<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-pocet" name="pocet" required><option value="">Vyberte</option><option selected>1</option><option>2</option><option>3</option><option>4 a více</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-pohlavi">Kategorie<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-pohlavi" name="pohlavi" required><option value="">Vyberte</option><option selected>Muži</option><option>Ženy</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-puvod">Odkud</label>
+<select id="zad-puvod" name="puvod"><option value="">Vyberte</option><option>Česko a Slovensko</option><option selected>Evropská unie</option><option>Celý svět</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-uroven">Úroveň</label>
+<select id="zad-uroven" name="uroven"><option value="">Vyberte</option><option>Amatér</option><option>Poloprofesionál</option><option selected>Profesionál</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-styl">Styl zápasníka</label>
+<select id="zad-styl" name="styl"><option value="">Vyberte</option><option selected>Nerozhoduje</option><option>Postoj</option><option>Zápas a parter</option><option>Univerzální</option></select>
+
+</div>
+
+
+<fieldset class="rs-pole rs-s3"><legend>Co má sportovec udělat pro propagaci</legend><div class="rs-checks"><label class="chip"><input type="checkbox" name="media" value="Tisková konference"> Tisková konference</label><label class="chip"><input type="checkbox" name="media" value="Rozhovor nebo podcast"> Rozhovor nebo podcast</label><label class="chip"><input type="checkbox" name="media" value="Příspěvky na sítích"> Příspěvky na sítích</label><label class="chip"><input type="checkbox" name="media" value="Autogramiáda"> Autogramiáda</label></div></fieldset>
+</div></section>
+    
+    <section class="rs-panel" data-dal="Pokračovat na odeslání žádosti"><h2 tabindex="-1"><svg class="ik " aria-hidden="true"><use href="#i-mince"/></svg><span><strong>3. Finanční podmínky</strong><small>Co je v odměně a co platíte navíc. Podle toho připravíme nabídku.</small></span></h2>
+      <div class="rs-telo">
+
+<div class="rs-pole rs-s1"><label for="zad-bonus_vyhra">Bonus za výhru v CZK (nepovinné)</label>
+<input id="zad-bonus_vyhra" name="bonus_vyhra" type="text" placeholder="Např. 50 000">
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-bonus_dalsi">Další bonusy (nepovinné)</label>
+<input id="zad-bonus_dalsi" name="bonus_dalsi" type="text" placeholder="Např. zápas večera">
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-splatnost">Termín výplaty<b class="rs-hv" aria-hidden="true">*</b></label>
+<select id="zad-splatnost" name="splatnost" required><option value="">Vyberte</option><option>V den zápasu</option><option selected>Do 14 dnů po akci</option><option>Část předem, zbytek po akci</option></select>
+
+</div>
+
+
+<fieldset class="rs-pole rs-s3"><legend>Pořadatel navíc hradí</legend><div class="rs-checks"><label class="chip"><input type="checkbox" name="hradi" value="Cestu"> Cestu</label><label class="chip"><input type="checkbox" name="hradi" value="Ubytování"> Ubytování</label><label class="chip"><input type="checkbox" name="hradi" value="Stravu"> Stravu</label><label class="chip"><input type="checkbox" name="hradi" value="Lékařskou prohlídku"> Lékařskou prohlídku</label><label class="chip"><input type="checkbox" name="hradi" value="Doprovod trenéra"> Doprovod trenéra</label></div></fieldset>
+
+
+<div class="rs-pole rs-s1"><label for="zad-reklama">Reklama na vybavení sportovce</label>
+<select id="zad-reklama" name="reklama"><option value="">Vyberte</option><option>Partneři akce i sportovce</option><option>Jen partneři akce</option><option selected>Domluvíme se</option></select>
+
+</div>
+
+
+<div class="rs-pole rs-s3"><label for="zad-finance">Poznámka k financím</label>
+<textarea id="zad-finance" name="finance" rows="3" placeholder="" maxlength="500" aria-describedby="zad-finance-pocet"></textarea><small class="rs-pocet" id="zad-finance-pocet" data-pocet>max. 500</small>
+
+</div>
+</div></section>
+    
+    <section class="rs-panel" data-dal="Odeslat žádost"><h2 tabindex="-1"><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg><span><strong>4. Odeslání žádosti</strong><small>Zkontrolujte žádost a řekněte nám, komu máme poslat nabídku.</small></span></h2>
+      <div class="rs-telo"><div class="zad-souhrn rs-s3"><h3>Souhrn žádosti</h3><dl data-souhrn></dl></div>
+
+<div class="rs-pole rs-s1"><label for="zad-kontakt">Kontaktní osoba<b class="rs-hv" aria-hidden="true">*</b></label>
+<input id="zad-kontakt" name="kontakt" type="text" placeholder="Jméno a příjmení" autocomplete="name" required>
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-kontakt_email">E-mail<b class="rs-hv" aria-hidden="true">*</b></label>
+<input id="zad-kontakt_email" name="kontakt_email" type="email" placeholder="Zadejte e-mail" autocomplete="email" required>
+</div>
+
+
+<div class="rs-pole rs-s1"><label for="zad-kontakt_tel">Telefon</label>
+<input id="zad-kontakt_tel" name="kontakt_tel" type="tel" placeholder="+420 …" autocomplete="tel">
+</div>
+
+
+<div class="rs-pole rs-s3"><label class="rs-souhlas"><input type="checkbox" id="zad-potvrzeni" name="potvrzeni" value="1" required> <span>Potvrzuji, že údaje o akci jsou správné a mohu za pořadatele jednat.<b class="rs-hv" aria-hidden="true">*</b></span></label></div>
+</div></section>
+    
+    <p class="formular-stav" role="status" aria-live="polite"></p>
+    <div class="rs-lista"><button type="button" class="btn btn--obrys rs-zpet"><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg>Zpět</button>
+      <div class="rs-postup"><span>Krok <b data-krok>1</b> z 4</span><i aria-hidden="true"><em></em><em></em><em></em><em></em></i></div>
+      <button type="submit" class="btn rs-dal" data-dal="Pokračovat" data-odeslat="Odeslat žádost"><span>Pokračovat</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></div>
+  </form>
+  <aside class="zad-bok">
+    <section class="pt-panel zad-akce"><h3>Přehled akce</h3><img src="/esm-2/img/uder-1920.webp" srcset="/esm-2/img/uder-640.webp 640w, /esm-2/img/uder-1280.webp 1280w, /esm-2/img/uder-1920.webp 1920w" sizes="20rem" width="1920" height="1280" alt="" loading="lazy" decoding="async"><strong data-z-pole="akce"></strong><p><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><span data-z-pole="datum"></span></p><p><svg class="ik " aria-hidden="true"><use href="#i-misto"/></svg><span data-z-pole="misto"></span></p><p><svg class="ik " aria-hidden="true"><use href="#i-ruce"/></svg><span data-z-pole="typ_zapasu"></span></p></section>
+    <section class="pt-panel"><h3>Co bude ESM potřebovat?</h3><ul class="zad-body" role="list"><li><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg>Detailní informace o zápase</li><li><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg>Požadovaný profil soupeře</li><li><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg>Váhová kategorie a délka zápasu</li><li><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg>Nabízená odměna (purse)</li><li><svg class="ik " aria-hidden="true"><use href="#i-check"/></svg>Případné logistické požadavky</li></ul></section>
+    <section class="pt-panel"><h3>Jak to funguje?</h3><ol class="zad-jak" role="list"><li><span class="rs-cislo">1</span>Vyplníte požadované informace o zápase.</li><li><span class="rs-cislo">2</span>ESM prověří dostupnost vhodných sportovců.</li><li><span class="rs-cislo">3</span>Připravíme vám nabídku (jméno, bilance, podmínky).</li><li><span class="rs-cislo">4</span>Po potvrzení zajistíme veškerou koordinaci zápasu.</li></ol></section>
+  </aside>
+</div></div>
+  </div>
+  <p class="pt-hlaska" role="status"></p>
+</div>
+    <div class="pt" id="up-investor" role="tabpanel" aria-labelledby="u-investor" data-hlaska="Tahle část se zapne až s ostrým portálem." hidden>
+  <nav class="pt-menu" aria-label="Investor"><ul role="list">
+    <li><span class="" aria-current="page"><svg class="ik " aria-hidden="true"><use href="#i-dum"/></svg><span>Přehled</span></span>
+</li>
+    <li><a class="" href="/esm-2/sportovci/"><svg class="ik " aria-hidden="true"><use href="#i-lide"/></svg><span>Sportovci</span></a>
+</li>
+    <li><a class="" href="/esm-2/organizace/"><svg class="ik " aria-hidden="true"><use href="#i-stit"/></svg><span>Kluby a týmy</span></a>
+</li>
+    <li><a class="" href="/esm-2/investori/"><svg class="ik " aria-hidden="true"><use href="#i-rust"/></svg><span>Investiční příležitosti</span></a>
+</li>
+    <li><a class="" href="/esm-2/sponzoring/"><svg class="ik " aria-hidden="true"><use href="#i-hvezda"/></svg><span>Sponzorské balíčky</span></a>
+</li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><span>Domluvené schůzky</span></button></li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-graf"/></svg><span>Reporty a výsledky</span></button></li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-dokument"/></svg><span>Smlouvy a dokumenty</span></button></li>
+    <li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-zprava"/></svg><span>Zprávy od ESM</span><em>2</em></button></li>
+    <li class="pt-delic"><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-nastaveni"/></svg><span>Nastavení účtu</span></button></li>
+    </ul></nav>
+  <div class="pt-telo">
+    <div class="pt-lista">
+      <form class="pt-hledat" role="search"><svg class="ik " aria-hidden="true"><use href="#i-lupa"/></svg><input type="search" placeholder="Hledat sportovce, klub, projekt…" aria-label="Hledat"><button type="submit" class="sr" data-ukazka>Hledat</button></form>
+      <button type="button" class="pt-zvonek" data-ukazka aria-label="Upozornění: 3 nová"><svg class="ik " aria-hidden="true"><use href="#i-zvonek"/></svg><em aria-hidden="true">3</em></button>
+      <span class="pt-ucet"><svg class="ik " aria-hidden="true"><use href="#i-user"/></svg>Investor</span>
+    </div>
+    <div data-pohled-blok="prehled">
+      <header class="pt-hlava"><img src="/esm-2/img/arena-1920.webp" srcset="/esm-2/img/arena-640.webp 640w, /esm-2/img/arena-1280.webp 1280w, /esm-2/img/arena-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><h2 tabindex="-1">Vítejte v ESM <b>Investor Portálu</b></h2><p>Investice • Sponzoring • Rozvoj sportovců • Exkluzivní projekty</p></header>
+      <dl class="pt-cisla"><div><svg class="ik " aria-hidden="true"><use href="#i-mince"/></svg><dt>Aktivní projekty</dt><dd>12</dd></div><div><svg class="ik " aria-hidden="true"><use href="#i-lide"/></svg><dt>Podporovaní sportovci</dt><dd>28</dd></div><div><svg class="ik " aria-hidden="true"><use href="#i-rust"/></svg><dt>Očekávaná návratnost</dt><dd>12–18 %</dd></div><div><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><dt>Domluvené schůzky</dt><dd>5</dd></div></dl>
+      <ul class="pt-karty" role="list"><li><a class="pt-karta" href="/esm-2/sportovci/"><img src="/esm-2/img/zapasnik-1-1920.webp" srcset="/esm-2/img/zapasnik-1-640.webp 640w, /esm-2/img/zapasnik-1-1280.webp 1280w, /esm-2/img/zapasnik-1-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="2877" alt="" loading="lazy" decoding="async"><strong>Sportovci</strong><span>Profily, výsledky, plány a podpora</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li><li><a class="pt-karta" href="/esm-2/organizace/"><img src="/esm-2/img/hokej-1920.webp" srcset="/esm-2/img/hokej-640.webp 640w, /esm-2/img/hokej-1280.webp 1280w, /esm-2/img/hokej-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="1280" alt="" loading="lazy" decoding="async"><strong>Kluby a týmy</strong><span>Spolupráce, rozvoj a projekty</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li><li><a class="pt-karta" href="/esm-2/investori/"><img src="/esm-2/img/investor-1920.webp" srcset="/esm-2/img/investor-640.webp 640w, /esm-2/img/investor-1280.webp 1280w, /esm-2/img/investor-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="2880" alt="" loading="lazy" decoding="async"><strong>Investiční příležitosti</strong><span>Aktuální projekty a podmínky</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li><li><a class="pt-karta" href="/esm-2/sponzoring/"><img src="/esm-2/img/arena-1920.webp" srcset="/esm-2/img/arena-640.webp 640w, /esm-2/img/arena-1280.webp 1280w, /esm-2/img/arena-1920.webp 1920w" sizes="(max-width: 620px) 50vw, 20vw" width="1920" height="1080" alt="" loading="lazy" decoding="async"><strong>Sponzorské balíčky</strong><span>Podpora sportovců, klubů a akcí</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li></ul>
+      <div class="pt-tri">
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>Domluvené schůzky</h3><button type="button" data-ukazka>Zobrazit kalendář</button></div>
+          <ul class="pt-seznam" role="list"><li><img src="/esm-2/img/zapasnik-1-1920.webp" srcset="/esm-2/img/zapasnik-1-640.webp 640w, /esm-2/img/zapasnik-1-1280.webp 1280w, /esm-2/img/zapasnik-1-1920.webp 1920w" sizes="5rem" width="1920" height="2877" alt="" loading="lazy" decoding="async"><div><strong>Jan Novák – MMA</strong><small>Osobní schůzka – trénink / agent</small></div><div class="pt-kdy"><span><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>15. 1. 2027</span><span><svg class="ik " aria-hidden="true"><use href="#i-hodiny"/></svg>10:00</span></div><em class="pt-stav pt-stav--ok">Potvrzeno</em></li><li><img src="/esm-2/img/hokej-1920.webp" srcset="/esm-2/img/hokej-640.webp 640w, /esm-2/img/hokej-1280.webp 1280w, /esm-2/img/hokej-1920.webp 1920w" sizes="5rem" width="1920" height="1280" alt="" loading="lazy" decoding="async"><div><strong>HC Sever – vedení klubu</strong><small>Projektové jednání / rozpočet</small></div><div class="pt-kdy"><span><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>16. 1. 2027</span><span><svg class="ik " aria-hidden="true"><use href="#i-hodiny"/></svg>14:00</span></div><em class="pt-stav pt-stav--pr">V přípravě</em></li><li><img src="/esm-2/img/rukavice-1920.webp" srcset="/esm-2/img/rukavice-640.webp 640w, /esm-2/img/rukavice-1280.webp 1280w, /esm-2/img/rukavice-1920.webp 1920w" sizes="5rem" width="1920" height="1920" alt="" loading="lazy" decoding="async"><div><strong>Eva Kovářová – box</strong><small>Představení plánu / podpora</small></div><div class="pt-kdy"><span><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg>20. 1. 2027</span><span><svg class="ik " aria-hidden="true"><use href="#i-hodiny"/></svg>11:00</span></div><em class="pt-stav pt-stav--ok">Potvrzeno</em></li></ul></section>
+        
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3><svg class="ik " aria-hidden="true"><use href="#i-graf"/></svg>Vývoj projektů ESM</h3></div>
+          <svg class="pt-graf" viewBox="0 0 320 200" role="img" aria-label="Ilustrační graf: od září do ledna růst ze 4 na 19 procent.">
+            <defs><linearGradient id="pt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b92e" stop-opacity=".38"/><stop offset="1" stop-color="#f6b92e" stop-opacity="0"/></linearGradient></defs>
+            <path class="m" d="M46 170.0H312"/><text x="38" y="174.0" text-anchor="end">0 %</text><path class="m" d="M46 132.5H312"/><text x="38" y="136.5" text-anchor="end">+5 %</text><path class="m" d="M46 95.0H312"/><text x="38" y="99.0" text-anchor="end">+10 %</text><path class="m" d="M46 57.5H312"/><text x="38" y="61.5" text-anchor="end">+15 %</text><path class="m" d="M46 20.0H312"/><text x="38" y="24.0" text-anchor="end">+20 %</text>
+            
+            <path fill="url(#pt-g)" d="M54 140.0L85 125.0L116 110.0L147 101.0L178 93.5L209 80.0L240 65.0L271 50.0L302 27.5V170H54Z"/><path class="c" d="M54 140.0L85 125.0L116 110.0L147 101.0L178 93.5L209 80.0L240 65.0L271 50.0L302 27.5"/>
+            <circle cx="54" cy="140.0" r="3.5"/><text x="54" y="192" text-anchor="middle">Zář</text><circle cx="116" cy="110.0" r="3.5"/><text x="116" y="192" text-anchor="middle">Říj</text><circle cx="178" cy="93.5" r="3.5"/><text x="178" y="192" text-anchor="middle">Lis</text><circle cx="240" cy="65.0" r="3.5"/><text x="240" y="192" text-anchor="middle">Pro</text><circle cx="302" cy="27.5" r="3.5"/><text x="302" y="192" text-anchor="middle">Led</text>
+          </svg></section>
+        
+        <section class="pt-panel"><div class="pt-panel-hlava"><h3>Rychlé odkazy</h3></div>
+          <ul class="pt-rychle" role="list"><li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-dokument"/></svg><span>Prezentace ESM</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-stahnout"/></svg><span>Investorský materiál (PDF)</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><button type="button" class="" data-ukazka><svg class="ik " aria-hidden="true"><use href="#i-play"/></svg><span>Video – Jak to funguje</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></button></li><li><a class="" href="/esm-2/kontakt/"><svg class="ik " aria-hidden="true"><use href="#i-kalendar"/></svg><span>Domluvit schůzku s ESM</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li><li><a class="" href="/esm-2/kontakt/"><svg class="ik " aria-hidden="true"><use href="#i-sluchatka"/></svg><span>Kontaktní osoba</span><svg class="ik " aria-hidden="true"><use href="#i-sipka"/></svg></a>
+</li></ul></section>
+      </div>
+      <p class="pozn-navrh">Všechna čísla jsou ilustrační, včetně návratnosti: ta není nabídkou ani příslibem výnosu. Neveřejné podklady se investorovi zobrazí až po schválení ESM a se souhlasem sportovce nebo organizace.</p>
+    </div>
+    
+  </div>
+  <p class="pt-hlaska" role="status"></p>
+</div>
+
+    
+    <div class="portal" id="up-admin" role="tabpanel" aria-labelledby="u-admin" hidden>
+      
+<div class="portal-menu" aria-hidden="true">
+  <p class="uzke">Administrace ESM</p>
+  <span class="pol akt">Přehled</span><span class="pol">Schvalování<em>4</em></span><span class="pol">Obchod</span><span class="pol">Sportovci</span><span class="pol">Obsah</span><span class="pol">Nastavení</span>
+</div>
+
+      <div class="portal-telo">
+        <p class="upozorneni">Schvalování registrací si můžete vyzkoušet doopravdy: <a href="/esm-2/administrace/">otevřít administraci registrací</a>.</p>
+        <div class="dlazdice">
+          <div><span class="uzke">Čeká na schválení</span><strong>4 profily</strong></div>
+          <div><span class="uzke">Chybějící reporty</span><strong>3 sportovci</strong></div>
+          <div><span class="uzke">Nové poptávky</span><strong>5</strong></div>
+          <div><span class="uzke">Nezaplacené faktury</span><strong>2</strong></div>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Moduly administrace</h2>
+          <ol class="moduly" role="list">
+            <li>Sportovci</li><li>Sportovní organizace</li><li>Firmy</li><li>Sponzoři</li><li>Investoři</li><li>Partneři</li><li>Reklamní nabídky</li><li>Reklamní plochy</li><li>Reklamní kampaně</li><li>Sponzorské smlouvy</li><li>Objednávky</li><li>Platby</li><li>Faktury</li><li>Členské účty</li><li>Média a podcasty</li><li>E-shop</li><li>Kontaktní poptávky</li><li>Dokumenty</li><li>Reporty sportovců</li><li>Statistiky</li><li>Uživatelská oprávnění</li><li>Jazykové mutace</li><li>Nastavení webu</li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="portal-nadpis">Záznam aktivit</h2>
+          <div class="tabulka-obal">
+            <table class="tabulka">
+              <thead><tr><th>Kdy</th><th>Kdo</th><th>Co</th></tr></thead>
+              <tbody>
+                <tr><td>dnes 9:12</td><td>správce ESM</td><td>schválil profil sportovce (box, junior)</td></tr>
+                <tr><td>dnes 8:40</td><td>systém</td><td>upozornění: chybí týdenní report – 3 sportovci</td></tr>
+                <tr><td>včera 17:05</td><td>firma</td><td>objednávka OBJ-0018, partner dílu podcastu</td></tr>
+                <tr><td>včera 11:30</td><td>investor</td><td>žádost o přístup k projektu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="pozn-navrh" style="margin-top:1.5rem">Ukázka s&nbsp;ilustračními daty. Skutečný portál s&nbsp;přihlášením, oprávněními a&nbsp;databází postavíme po fázích níže.</p>
+  </div>
+</section>
+
+<section class="sekce sekce--plocha" id="faze">
+  <div class="wrap">
+    <div class="sekce-hlava sekce-hlava--split">
+      <div><p class="nadpis-maly">Postup vývoje</p><h2>Pět fází platformy</h2></div>
+      <p class="muted">Platforma je velká. Stavíme ji po částech, aby každá fáze fungovala sama a&nbsp;ESM mohlo začít prodávat co nejdřív.</p>
+    </div>
+    <ol class="faze" role="list">
+      
+      <li class="odhal"><span class="c">1</span><strong>Základ platformy</strong><ul role="list"><li>úvod a o nás</li><li>sportovci a organizace</li><li>registrace a přihlášení</li><li>základní administrace</li></ul></li>
+      
+      <li class="odhal"><span class="c">2</span><strong>Obchodní část</strong><ul role="list"><li>reklamní platforma a ceník</li><li>objednávky a platby</li><li>sponzoring</li><li>firemní účet</li></ul></li>
+      
+      <li class="odhal"><span class="c">3</span><strong>Investoři a partneři</strong><ul role="list"><li>sekce investorů a partnerů</li><li>neveřejné profily</li><li>žádosti o přístup</li></ul></li>
+      
+      <li class="odhal"><span class="c">4</span><strong>Sportovní management</strong><ul role="list"><li>interní účty sportovců</li><li>deníky a reporty</li><li>zdravotní evidence</li><li>dokumenty a smlouvy</li></ul></li>
+      
+      <li class="odhal"><span class="c">5</span><strong>Média a obchod</strong><ul role="list"><li>podcasty a média</li><li>e-shop</li><li>analytika</li><li>automatizace</li></ul></li>
+      
+    </ol>
+  </div>
+</section>
+
+</main>
+<footer class="paticka">
+  <div class="wrap">
+    <div class="paticka-horni">
+      <div class="paticka-logo">
+        <img src="/esm-2/img/logo-paticka.webp?v=a9bd8751a5" alt="European Sports Management" width="260" height="95" loading="lazy">
+        <p>Connecting Sports, Athletes and Business.<br>Propojujeme sportovce, sportovní organizace a podnikatelský svět.</p>
+      </div>
+      <div>
+        <h2>Platforma</h2>
+        <ul>
+          <li><a href="/esm-2/o-nas/">O nás</a></li>
+          <li><a href="/esm-2/sportovci/">Sportovci</a></li>
+          <li><a href="/esm-2/organizace/">Sportovní organizace</a></li>
+          <li><a href="/esm-2/media/">Média a podcasty</a></li>
+          <li><a href="/esm-2/eshop/">E-shop</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pro firmy</h2>
+        <ul>
+          <li><a href="/esm-2/reklama/">Reklamní partneři a ceník</a></li>
+          <li><a href="/esm-2/sponzoring/">Sponzoring</a></li>
+          <li><a href="/esm-2/investori/">Investoři</a></li>
+          <li><a href="/esm-2/partneri/">Partneři</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Účet</h2>
+        <ul>
+          <li><a href="/esm-2/registrace/">Registrace</a></li>
+          <li><a href="/esm-2/prihlaseni/">Přihlášení</a></li>
+          <li><a href="/esm-2/portal/">Ukázka portálu</a></li>
+          <li><a href="/esm-2/kontakt/">Kontakt</a></li>
+          <li><a href="/esm-2/en/portal/" lang="en">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="paticka-dolni">
+      <span>© 2026 European Sports Management · Axon Administration s.r.o., IČO 29511186</span>
+      <span>Návrh webu – ceny kromě základní reklamy a partnerských balíčků jsou ilustrační</span>
+    </div>
+  </div>
+</footer>
+<script src="/esm-2/js/main.js?v=91e92dff1f" defer></script>
+</body>
+</html>
